@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -89,7 +88,24 @@ function newGame() {
 </script>
   <button onclick="newGame()">NEW GAME</button>
 <div id="cards"></div>  
-   <!-- Firebase connection -->             
-</body>  
+ 
+</b<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getDatabase } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_AUTH_DOMAIN",
+  databaseURL: "YOUR_DATABASE_URL",
+  projectId: "card-club-mgp-sk-9c4a7",
+  appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+
+console.log("13 Cards Club Firebase Connected!");
+</script>
+>/body>  
 </html>
 
