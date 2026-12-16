@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>13 Cards Club</title>
+<title>13 Cards Club - MGP SK</title>
 
 <style>
 body {
@@ -21,24 +22,37 @@ h1 {
     color: gold;
 }
 .container {
-    padding: 30px 15px;
+    padding: 25px 10px;
 }
 .card {
     display: inline-block;
     background: white;
     color: #174b32;
-    padding: 20px;
-    margin: 8px;
-    border-radius: 12px;
-    font-size: 30px;
+    padding: 15px 12px;
+    margin: 5px;
+    border-radius: 10px;
+    font-size: 24px;
+    min-width: 35px;
+}
+.red {
+    color: red;
 }
 button {
     background: gold;
     color: black;
-    padding: 14px 28px;
+    padding: 14px 25px;
     border: none;
     border-radius: 8px;
     font-size: 18px;
+    margin: 10px;
+}
+#cards {
+    max-width: 500px;
+    margin: auto;
+}
+#status {
+    color: lightgreen;
+    font-size: 14px;
 }
 </style>
 </head>
@@ -51,61 +65,116 @@ button {
 </header>
 
 <div class="container">
-<h2>Welcome to 13 Cards Club</h2>
 
-<div class="card">A ♥</div>
-<div class="card">K ♠</div>
-<div class="card">Q ♦</div>
-<div class="card">J ♣</div>
+<h2>Welcome to 13 Cards Club</h2>
 
 <p>Welcome Players!</p>
 
-<button onclick="alert('Welcome to 13 Cards Club!')">
-ENTER CLUB
-</button>
+<button id="enterBtn">ENTER CLUB</button>
+
+<h3>Your 13 Cards</h3>
+
+<div id="cards">
+<p>Press NEW GAME to get your cards.</p>
+</div>
+
+<button id="newGameBtn">NEW GAME</button>
 
 <p>Demo Version</p>
+
+<p id="status">Connecting Firebase...</p>
+
 </div>
-<script>
-function newGame() {
-  const suits = ["♥","♦","♣","♠"];
-  const ranks = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
-  let deck = [];
 
-  suits.forEach(s => ranks.forEach(r => deck.push(r+s)));
-  deck.sort(() => Math.random() - 0.5);
+<script type="module">
 
-  const area = document.getElementById("cards");
-  area.innerHTML = "";
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
-  deck.slice(0,13).forEach(card => {
-    const div = document.createElement("div");
-    div.className = "card";
-    div.textContent = card;
-    area.appendChild(div);
-  });
-}
-</script>
-  <button onclick="newGame()">NEW GAME</button>
-<div id="cards"></div>  
- 
-</b<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-import { getDatabase } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+import { getDatabase }
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  databaseURL: "YOUR_DATABASE_URL",
+  apiKey: "AIzaSyCAtTQn53Ac9-Bc6m3yMcCn_Gje3wxfl1Q",
+  authDomain: "card-club-mgp-sk-9c4a7.firebaseapp.com",
+  databaseURL: "https://card-club-mgp-sk-9c4a7-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "card-club-mgp-sk-9c4a7",
-  appId: "YOUR_APP_ID"
+  storageBucket: "card-club-mgp-sk-9c4a7.firebasestorage.app",
+  messagingSenderId: "1057727688755",
+  appId: "1:1057727688755:web:9f55d0205ef779eef43346",
+  measurementId: "G-CR331KKF2N"
 };
 
-const app = initializeApp(firebaseConfig);
-const database = getDatabase(app);
+try {
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
 
-console.log("13 Cards Club Firebase Connected!");
+    document.getElementById("status").textContent =
+    "Firebase initialized successfully!";
+
+} catch (error) {
+    document.getElementById("status").textContent =
+    "Firebase Error: " + error.message;
+
+    console.error(error);
+}
+
+function newGame() {
+
+    const suits = ["♥", "♦", "♣", "♠"];
+
+    const ranks = [
+      "A", "2", "3", "4", "5", "6",
+      "7", "8", "9", "10", "J", "Q", "K"
+    ];
+
+    let deck = [];
+
+    suits.forEach(suit => {
+        ranks.forEach(rank => {
+            deck.push({
+                rank: rank,
+                suit: suit
+            });
+        });
+    });
+
+    // Shuffle cards
+    for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+
+    const area = document.getElementById("cards");
+    area.innerHTML = "";
+
+    // Show 13 cards
+    deck.slice(0, 13).forEach(card => {
+
+        const div = document.createElement("div");
+
+        div.className = "card";
+
+        if (card.suit === "♥" || card.suit === "♦") {
+            div.classList.add("red");
+        }
+
+        div.textContent = card.rank + " " + card.suit;
+
+        area.appendChild(div);
+    });
+}
+
+document.getElementById("newGameBtn")
+.addEventListener("click", newGame);
+
+document.getElementById("enterBtn")
+.addEventListener("click", () => {
+    document.getElementById("cards")
+    .scrollIntoView({ behavior: "smooth" });
+});
+
 </script>
->/body>  
-</html>
 
+</body>
+</html>
