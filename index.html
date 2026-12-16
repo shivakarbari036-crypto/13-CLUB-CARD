@@ -67,7 +67,26 @@ ENTER CLUB
 
 <p>Demo Version</p>
 </div>
+<script>
+function newGame() {
+  const suits = ["♥","♦","♣","♠"];
+  const ranks = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+  let deck = [];
 
+  suits.forEach(s => ranks.forEach(r => deck.push(r+s)));
+  deck.sort(() => Math.random() - 0.5);
+
+  const area = document.getElementById("cards");
+  area.innerHTML = "";
+
+  deck.slice(0,13).forEach(card => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.textContent = card;
+    area.appendChild(div);
+  });
+}
+</script>
 </body>
 </html>
 
