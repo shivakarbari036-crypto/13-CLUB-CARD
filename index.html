@@ -1,11 +1,5 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>13 Cards Club - MGP SK</title>
-
 <style>
 body {
     margin: 0;
@@ -31,7 +25,7 @@ h1 {
     padding: 15px 12px;
     margin: 5px;
     border-radius: 10px;
-    font-size: 24px;
+    nt-size: 24px;
     min-width: 35px;
 }
 .red {
@@ -42,7 +36,7 @@ button {
     color: black;
     padding: 14px 25px;
     border: none;
-    border-radius: 8px;
+   border-radius: 8px;
     font-size: 18px;
     margin: 10px;
 }
@@ -57,20 +51,7 @@ button {
 </style>
 </head>
 
-<body>
-
-<header>
-<h1>13 CARDS CLUB</h1>
-<p>MGP SK</p>
-</header>
-
-<div class="container">
-
-<h2>Welcome to 13 Cards Club</h2>
-
-<p>Welcome Players!</p>
-
-<button id="enterBtn">ENTER CLUB</button>
+<body>button>
 
 <h3>Your 13 Cards</h3>
 
@@ -82,24 +63,6 @@ button {
 
 <p>Demo Version</p>
 
-<p id="status">Connecting Firebase...</p>
-
-</div>
-
-<script type="module">
-
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
-import { getDatabase }
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyCAtTQn53Ac9-Bc6m3yMcCn_Gje3wxfl1Q",
-  authDomain: "card-club-mgp-sk-9c4a7.firebaseapp.com",
-  databaseURL: "https://card-club-mgp-sk-9c4a7-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "card-club-mgp-sk-9c4a7",
-  storageBucket: "card-club-mgp-sk-9c4a7.firebasestorage.app",
   messagingSenderId: "1057727688755",
   appId: "1:1057727688755:web:9f55d0205ef779eef43346",
   measurementId: "G-CR331KKF2N"
@@ -118,32 +81,7 @@ try {
 
     console.error(error);
 }
-
-function newGame() {
-
-    const suits = ["♥", "♦", "♣", "♠"];
-
-    const ranks = [
-      "A", "2", "3", "4", "5", "6",
-      "7", "8", "9", "10", "J", "Q", "K"
-    ];
-
-    let deck = [];
-
-    suits.forEach(suit => {
-        ranks.forEach(rank => {
-            deck.push({
-                rank: rank,
-                suit: suit
-            });
-        });
-    });
-
-    // Shuffle cards
-    for (let i = deck.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [deck[i], deck[j]] = [deck[j], deck[i]];
-    }
+m  }
 
     const area = document.getElementById("cards");
     area.innerHTML = "";
@@ -157,24 +95,3 @@ function newGame() {
 
         if (card.suit === "♥" || card.suit === "♦") {
             div.classList.add("red");
-        }
-
-        div.textContent = card.rank + " " + card.suit;
-
-        area.appendChild(div);
-    });
-}
-
-document.getElementById("newGameBtn")
-.addEventListener("click", newGame);
-
-document.getElementById("enterBtn")
-.addEventListener("click", () => {
-    document.getElementById("cards")
-    .scrollIntoView({ behavior: "smooth" });
-});
-
-</script>
-
-</body>
-</html>
