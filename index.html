@@ -5,77 +5,94 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>13 Cards Club - MGP SK</title>
+
 <style>
 body{
-   </head>
-<body>
-<div class="section">
-<h3>13 Cards Club Login</h3>
-<input type="email" id="email" placeholder="Enter Email">
-<br>
-<input type="password" id="password" placeholder="Enter Password">
-<br>
-<button id="signupBtn">SIGN UP</button>
-<button id="loginBtn">LOGIN</button>
-<p id="authStatus">Please Login</p>
-</div>
-<header>
-<h1>13 CARDS CLUB</h1>
-   <div id="auth-section">
-  <h3>13 Cards Club Login</h3>
-  <input type="email" id="email" placeholder="Enter Email">
-  <input type="password" id="password" placeholder="Enter Password">
-  <button id="signupBtn">Sign Up</button>
-  <button id="loginBtn">Login</button>
-</div> 
-margin:0;
-background:#10251c;
-color:white;
-font-family:Arial;
-text-align:center;
+  margin:0;
+  background:#10251c;
+  color:white;
+  font-family:Arial,sans-serif;
+  text-align:center;
 }
 header{
-background:#174b32;
-padding:15px;
+  background:#174b32;
+  padding:15px;
 }
 h1{color:gold;}
 .section{
-background:#174b32;
-border:1px solid #538b69;
-border-radius:12px;
-padding:15px;
-margin:15px auto;
-max-width:600px;
+  background:#174b32;
+  border:1px solid #538b69;
+  border-radius:12px;
+  padding:15px;
+  margin:15px auto;
+  max-width:600px;
+}
+input{
+  padding:12px;
+  margin:7px;
+  border-radius:7px;
+  border:1px solid #ccc;
+  width:80%;
+  max-width:300px;
 }
 button{
-background:gold;
-color:black;
-padding:12px;
-margin:5px;
-border:0;
-border-radius:8px;
-font-weight:bold;
+  background:gold;
+  color:black;
+  padding:12px;
+  margin:5px;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
 }
 .card{
-background:white;
-color:black;
-padding:12px 8px;
-margin:4px;
-border-radius:7px;
-display:inline-block;
-font-weight:bold;
+  background:white;
+  color:black;
+  padding:12px 8px;
+  margin:4px;
+  border-radius:7px;
+  display:inline-block;
+  font-weight:bold;
 }
-.selected{
-outline:3px solid gold;
-}
+.selected{outline:3px solid gold;}
 .red{color:red;}
+#club{display:none;}
 </style>
 </head>
+
 <body>
 
 <header>
 <h1>13 CARDS CLUB</h1>
 <p>MGP SK</p>
+</header>
+
+<div class="section" id="loginSection">
+<h3>13 Cards Club Login</h3>
+
+<p>अपना मोबाइल नंबर डालें</p>
+<input type="tel" id="phone" placeholder="10 Digit Mobile Number" maxlength="10">
+
+<div id="recaptcha-container"></div>
+
+<br>
+<button id="sendOtpBtn">SEND OTP</button>
+
+<div id="otpBox" style="display:none;">
+<p>OTP डालें</p>
+<input type="text" id="otp" placeholder="Enter OTP" maxlength="6">
+<br>
+<button id="verifyBtn">VERIFY OTP</button>
+</div>
+
+<p id="authStatus">Please Login</p>
+</div>
+
+<div id="club">
+
+<header>
+<h1>WELCOME TO 13 CARDS CLUB</h1>
+<p>MGP SK</p>
+<button id="logoutBtn">LOGOUT</button>
 </header>
 
 <h2>Welcome Players!</h2>
@@ -102,122 +119,22 @@ outline:3px solid gold;
 <p>13 Cards Club - Demo Version</p>
 <p>No Real Money</p>
 
-<script>
-const suits=["♥","♦","♣","♠"];
-const values=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+</div>
 
-let cards=[];
-let zone=[];
-let selected=[];
+<script type="module">
 
-const cardsBox=document.getElementById("cards");
-const zoneBox=document.getElementById("playingZone");
-const statusBox=document.getElementById("status");
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
-function render(){
-cardsBox.innerHTML="";
-zoneBox.innerHTML="";
-
-cards.forEach(card=>{
-let el=document.createElement("button");
-el.className="card";
-el.textContent=card.value+card.suit;
-
-if(selected.includes(card.id)){
-el.classList.add("selected");
+import {
+  getAuth,
+  RecaptchaVerifier,
+  signInWithPhoneNumber,
+  onAuthStateChanged,
+  signOut
 }
-if(card.suit==="♥"||card.suit==="♦"){
-el.classList.add("red");
-}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-el.onclick=()=>{
-if(selected.includes(card.id)){
-selected=selected.filter(id=>id!==card.id);
-}else{
-selected.push(card.id);
-}
-render();
-};
-cardsBox.appendChild(el);
-});
-
-zone.forEach(card=>{
-let el=document.createElement("span");
-el.className="card";
-el.textContent=card.value+card.suit;
-if(card.suit==="♥"||card.suit==="♦"){
-el.classList.add("red");
-}
-zoneBox.appendChild(el);
-});
-
-document.getElementById("cardCount").textContent="Cards: "+cards.length;
-document.getElementById("zoneCount").textContent="Zone Cards: "+zone.length;
-}
-
-document.getElementById("newGameBtn").onclick=()=>{
-let deck=[];
-suits.forEach(suit=>{
-values.forEach(value=>{
-deck.push({value,suit,id:value+suit});
-});
-});
-
-for(let i=deck.length-1;i>0;i--){
-let j=Math.floor(Math.random()*(i+1));
-[deck[i],deck[j]]=[deck[j],deck[i]];
-}
-
-cards=deck.slice(0,13);
-zone=[];
-selected=[];
-statusBox.textContent="New Demo Game Started";
-render();
-};
-
-document.getElementById("sortBtn").onclick=()=>{
-cards.sort((a,b)=>{
-let suitOrder=suits.indexOf(a.suit)-suits.indexOf(b.suit);
-return suitOrder||values.indexOf(a.value)-values.indexOf(b.value);
-});
-selected=[];
-statusBox.textContent="Cards Arranged";
-render();
-};
-
-document.getElementById("playBtn").onclick=()=>{
-let moving=cards.filter(card=>selected.includes(card.id));
-if(moving.length===0){
-statusBox.textContent="Please select cards first";
-return;
-}
-zone.push(...moving);
-cards=cards.filter(card=>!selected.includes(card.id));
-selected=[];
-statusBox.textContent="Cards moved";
-render();
-};
-
-document.getElementById("returnBtn").onclick=()=>{
-cards.push(...zone);
-zone=[];
-selected=[];
-statusBox.textContent="Cards Returned";
-render();
-};
-
-document.getElementById("enterBtn").onclick=()=>{
-statusBox.textContent="Welcome to 13 Cards Club Demo!";
-};
-</script>
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyCAtTQn53Ac9-Bc6m3yMcCn_Gje3wxfl1Q",
   authDomain: "card-club-mgp-sk-9c4a7.firebaseapp.com",
@@ -229,8 +146,221 @@ const firebaseConfig = {
   measurementId: "G-DYM228WBST"
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+const auth = getAuth(app);
+
+const loginSection = document.getElementById("loginSection");
+const club = document.getElementById("club");
+const authStatus = document.getElementById("authStatus");
+
+let confirmationResult = null;
+let recaptchaVerifier = null;
+
+function setupRecaptcha(){
+  if(!recaptchaVerifier){
+    recaptchaVerifier = new RecaptchaVerifier(
+      auth,
+      "recaptcha-container",
+      {size:"normal"}
+    );
+  }
+  return recaptchaVerifier;
+}
+
+document.getElementById("sendOtpBtn").onclick = async () => {
+  const phone = document.getElementById("phone").value.trim();
+
+  if(!/^[6-9]\d{9}$/.test(phone)){
+    authStatus.textContent = "सही 10 अंकों का मोबाइल नंबर डालें।";
+    return;
+  }
+
+  try{
+    authStatus.textContent = "OTP भेजा जा रहा है...";
+
+    const verifier = setupRecaptcha();
+
+    await verifier.render();
+
+    confirmationResult = await signInWithPhoneNumber(
+      auth,
+      "+91" + phone,
+      verifier
+    );
+
+    document.getElementById("otpBox").style.display = "block";
+    authStatus.textContent = "OTP भेज दिया गया है।";
+
+  }catch(error){
+    authStatus.textContent = "Error: " + error.message;
+
+    if(recaptchaVerifier){
+      recaptchaVerifier.clear();
+      recaptchaVerifier = null;
+    }
+  }
+};
+
+document.getElementById("verifyBtn").onclick = async () => {
+  const otp = document.getElementById("otp").value.trim();
+
+  if(!confirmationResult){
+    authStatus.textContent = "पहले SEND OTP दबाइए।";
+    return;
+  }
+
+  if(!/^\d{6}$/.test(otp)){
+    authStatus.textContent = "6 अंकों का OTP डालें।";
+    return;
+  }
+
+  try{
+    authStatus.textContent = "OTP चेक हो रहा है...";
+    await confirmationResult.confirm(otp);
+    authStatus.textContent = "Login Successful!";
+  }catch(error){
+    authStatus.textContent = "गलत OTP या Error: " + error.message;
+  }
+};
+
+onAuthStateChanged(auth, user => {
+  if(user){
+    loginSection.style.display = "none";
+    club.style.display = "block";
+    document.getElementById("status").textContent =
+      "Welcome to 13 Cards Club Demo!";
+  }else{
+    loginSection.style.display = "block";
+    club.style.display = "none";
+  }
+});
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await signOut(auth);
+};
+
+const suits = ["♥","♦","♣","♠"];
+const values = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+
+let cards = [];
+let zone = [];
+let selected = [];
+
+const cardsBox = document.getElementById("cards");
+const zoneBox = document.getElementById("playingZone");
+const statusBox = document.getElementById("status");
+
+function render(){
+  cardsBox.innerHTML = "";
+  zoneBox.innerHTML = "";
+
+  cards.forEach(card => {
+    let el = document.createElement("button");
+    el.className = "card";
+    el.textContent = card.value + card.suit;
+
+    if(selected.includes(card.id)){
+      el.classList.add("selected");
+    }
+
+    if(card.suit === "♥" || card.suit === "♦"){
+      el.classList.add("red");
+    }
+
+    el.onclick = () => {
+      if(selected.includes(card.id)){
+        selected = selected.filter(id => id !== card.id);
+      }else{
+        selected.push(card.id);
+      }
+      render();
+    };
+
+    cardsBox.appendChild(el);
+  });
+
+  zone.forEach(card => {
+    let el = document.createElement("span");
+    el.className = "card";
+    el.textContent = card.value + card.suit;
+
+    if(card.suit === "♥" || card.suit === "♦"){
+      el.classList.add("red");
+    }
+
+    zoneBox.appendChild(el);
+  });
+
+  document.getElementById("cardCount").textContent =
+    "Cards: " + cards.length;
+
+  document.getElementById("zoneCount").textContent =
+    "Zone Cards: " + zone.length;
+}
+
+document.getElementById("newGameBtn").onclick = () => {
+  let deck = [];
+
+  suits.forEach(suit => {
+    values.forEach(value => {
+      deck.push({value,suit,id:value+suit});
+    });
+  });
+
+  for(let i = deck.length-1; i > 0; i--){
+    let j = Math.floor(Math.random()*(i+1));
+    [deck[i],deck[j]] = [deck[j],deck[i]];
+  }
+
+  cards = deck.slice(0,13);
+  zone = [];
+  selected = [];
+
+  statusBox.textContent = "New Demo Game Started";
+  render();
+};
+
+document.getElementById("sortBtn").onclick = () => {
+  cards.sort((a,b) => {
+    let suitOrder = suits.indexOf(a.suit)-suits.indexOf(b.suit);
+    return suitOrder || values.indexOf(a.value)-values.indexOf(b.value);
+  });
+
+  selected = [];
+  statusBox.textContent = "Cards Arranged";
+  render();
+};
+
+document.getElementById("playBtn").onclick = () => {
+  let moving = cards.filter(card => selected.includes(card.id));
+
+  if(moving.length === 0){
+    statusBox.textContent = "Please select cards first";
+    return;
+  }
+
+  zone.push(...moving);
+  cards = cards.filter(card => !selected.includes(card.id));
+  selected = [];
+
+  statusBox.textContent = "Cards moved";
+  render();
+};
+
+document.getElementById("returnBtn").onclick = () => {
+  cards.push(...zone);
+  zone = [];
+  selected = [];
+
+  statusBox.textContent = "Cards Returned";
+  render();
+};
+
+document.getElementById("enterBtn").onclick = () => {
+  statusBox.textContent = "Welcome to 13 Cards Club Demo!";
+};
+
+</script>
+
 </body>
 </html>
