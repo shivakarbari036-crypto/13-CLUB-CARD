@@ -1,58 +1,55 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>13 Cards Club - MGP SK</title>
-
 <style>
-* {
-  box-sizing: border-box;
+body{
+margin:0;
+background:#10251c;
+color:white;
+font-family:Arial;
+text-align:center;
 }
-
-body {
-  margin: 0;
-  background: #10251c;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
+header{
+background:#174b32;
+padding:15px;
 }
-
-header {
-  background: #174b32;
-  padding: 20px;
+h1{color:gold;}
+.section{
+background:#174b32;
+border:1px solid #538b69;
+border-radius:12px;
+padding:15px;
+margin:15px auto;
+max-width:600px;
 }
-
-h1 {
-  color: gold;
+button{
+background:gold;
+color:black;
+padding:12px;
+margin:5px;
+border:0;
+border-radius:8px;
+font-weight:bold;
 }
-
-.container {
-  padding: 15px;
+.card{
+background:white;
+color:black;
+padding:12px 8px;
+margin:4px;
+border-radius:7px;
+display:inline-block;
+font-weight:bold;
 }
-
-.section {
-  background: #174b32;
-  border: 1px solid #538b69;
-  border-radius: 12px;
-  padding: 15px;
-  margin: 15px auto;
-  max-width: 600px;
+.selected{
+outline:3px solid gold;
 }
-
-button {
-  background: gold;
-  color: black;
-  padding: 12px 16px;
-  border: none;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: bold;
-  margin: 7px 3px;
-}
+.red{color:red;}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -60,29 +57,22 @@ button {
 <p>MGP SK</p>
 </header>
 
-<div class="container">
 <h2>Welcome Players!</h2>
-
 <button id="enterBtn">ENTER CLUB</button>
+
 <div class="section">
 <h3>YOUR 13 CARDS</h3>
-<p>कार्ड चुनने के लिए उन पर टैप करें।</p>
-
+<p>कार्ड चुनने के लिए टैप करें।</p>
 <div id="cards">NEW GAME दबाइए।</div>
-
 <p id="cardCount">Cards: 0</p>
-
 <button id="newGameBtn">NEW GAME</button>
 <button id="sortBtn">SORT / ARRANGE</button>
 </div>
 
 <div class="section">
 <h3>PLAYING ZONE</h3>
-
 <div id="playingZone">Playing Zone खाली है।</div>
-
 <p id="zoneCount">Zone Cards: 0</p>
-
 <button id="playBtn">MOVE TO PLAYING ZONE</button>
 <button id="returnBtn">RETURN CARDS</button>
 </div>
@@ -90,331 +80,115 @@ button {
 <p id="status">Demo Ready</p>
 <p>13 Cards Club - Demo Version</p>
 <p>No Real Money</p>
-</div>
+
 <script>
-const suits = ["♥", "♦", "♣", "♠"];
-const values = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+const suits=["♥","♦","♣","♠"];
+const values=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
 
-let cards = [];
-let zone = [];
-let selected = [];
+let cards=[];
+let zone=[];
+let selected=[];
 
-const cardsBox = document.getElementById("cards");
-const zoneBox = document.getElementById("playingZone");
+const cardsBox=document.getElementById("cards");
+const zoneBox=document.getElementById("playingZone");
+const statusBox=document.getElementById("status");
 
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>13 Cards Club - MGP SK</title>
+function render(){
+cardsBox.innerHTML="";
+zoneBox.innerHTML="";
 
-<style>
-* {
-  box-sizing: border-box;
+cards.forEach(card=>{
+let el=document.createElement("button");
+el.className="card";
+el.textContent=card.value+card.suit;
+
+if(selected.includes(card.id)){
+el.classList.add("selected");
+}
+if(card.suit==="♥"||card.suit==="♦"){
+el.classList.add("red");
 }
 
-body {
-  margin: 0;
-  background: #10251c;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
+el.onclick=()=>{
+if(selected.includes(card.id)){
+selected=selected.filter(id=>id!==card.id);
+}else{
+selected.push(card.id);
+}
+render();
+};
+cardsBox.appendChild(el);
+});
+
+zone.forEach(card=>{
+let el=document.createElement("span");
+el.className="card";
+el.textContent=card.value+card.suit;
+if(card.suit==="♥"||card.suit==="♦"){
+el.classList.add("red");
+}
+zoneBox.appendChild(el);
+});
+
+document.getElementById("cardCount").textContent="Cards: "+cards.length;
+document.getElementById("zoneCount").textContent="Zone Cards: "+zone.length;
 }
 
-header {
-  background: #174b32;
-  padding: 20px;
+document.getElementById("newGameBtn").onclick=()=>{
+let deck=[];
+suits.forEach(suit=>{
+values.forEach(value=>{
+deck.push({value,suit,id:value+suit});
+});
+});
+
+for(let i=deck.length-1;i>0;i--){
+let j=Math.floor(Math.random()*(i+1));
+[deck[i],deck[j]]=[deck[j],deck[i]];
 }
 
-h1 {
-  color: gold;
-}
-
-.container {
-  padding: 15px;
-}
-
-.section {
-  background: #174b32;
-  border: 1px solid #538b69;
-  border-radius: 12px;
-  padding: 15px;
-  margin: 15px auto;
-  max-width: 600px;
-}
-
-button {
-  background: gold;
-  color: black;
-  padding: 12px 16px;
-  border: none;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: bold;
-  margin: 7px 3px;
-}
-</style>
-</head>
-
-<body>
-
-<header>
-<h1>13 CARDS CLUB</h1>
-<p>MGP SK</p>
-</header>
-
-<div class="container">
-<h2>Welcome Players!</h2>
-
-<button id="enterBtn">ENTER CLUB</button>
-<div class="section">
-<h3>YOUR 13 CARDS</h3>
-<p>कार्ड चुनने के लिए उन पर टैप करें।</p>
-
-<div id="cards">NEW GAME दबाइए।</div>
-
-<p id="cardCount">Cards: 0</p>
-
-<button id="newGameBtn">NEW GAME</button>
-<button id="sortBtn">SORT / ARRANGE</button>
-</div>
-
-<div class="section">
-<h3>PLAYING ZONE</h3>
-
-<div id="playingZone">Playing Zone खाली है।</div>
-
-<p id="zoneCount">Zone Cards: 0</p>
-
-<button id="playBtn">MOVE TO PLAYING ZONE</button>
-<button id="returnBtn">RETURN CARDS</button>
-</div>
-
-<p id="status">Demo Ready</p>
-<p>13 Cards Club - Demo Version</p>
-<p>No Real Money</p>
-</div>
-<script>
-const suits = ["♥", "♦", "♣", "♠"];
-const values = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
-
-let cards = [];
-let zone = [];
-let selected = [];
-
-const cardsBox = document.getElementById("cards");
-const zoneBox = document.getElementById("playingZone");
-
-function createCard(value, suit) {
-  return { value, suit, id: value + suit };
-}
-
-function render() {
-  cardsBox.innerHTML = "";
-  zoneBox.innerHTML = "";
-
-  cards.forEach(card => {
-    const el = document.createElement("button");
-    el.className = "card";
-    el.textContent = card.value + card.suit;
-
-    if (selected.includes(card.id)) {
-      el.style.border = "3px solid gold";
-    }
-
-    if (card.suit === "♥" || card.suit === "♦") {
-      el.style.color = "red";
-    }
-
-    el.onclick = () => {
-      selected = selected.includes(card.id)
-        ? selected.filter(id => id !== card.id)
-        : [...selected, card.id];
-      render();
-    };
-
-    cardsBox.appendChild(el);
-  });
-
-  zone.forEach(card => {
-    const el = document.createElement("span");
-    el.className = "card";
-    el.textContent = card.value + card.suit;
-    zoneBox.appendChild(el);
-  });
-
-  document.getElementById("cardCount").textContent =
-    "Cards: " + cards.length;
-
-  document.getElementById("zoneCount").textContent =
-    "Zone Cards: " + zone.length;
-}
-
-document.getElementById("newGameBtn").onclick = () => {
-  let deck = [];
-
-  suits.forEach(suit => {
-    values.forEach(value => {
-      deck.push(createCard(value, suit));
-    });
-  });
-
-  deck.sort(() => Math.random() - 0.5);
-
-  cards = deck.slice(0, 13);
-  zone = [];
-  selected = [];
-
-  document.getElementById("status").textContent =
-    "New Demo Game Started";
-
-  render();
+cards=deck.slice(0,13);
+zone=[];
+selected=[];
+statusBox.textContent="New Demo Game Started";
+render();
 };
 
-document.getElementById("sortBtn").onclick = () => {
-  cards.sort((a, b) =>
-    values.indexOf(a.value) - values.indexOf(b.value)
-  );
-
-  selected = [];
-  render();
+document.getElementById("sortBtn").onclick=()=>{
+cards.sort((a,b)=>{
+let suitOrder=suits.indexOf(a.suit)-suits.indexOf(b.suit);
+return suitOrder||values.indexOf(a.value)-values.indexOf(b.value);
+});
+selected=[];
+statusBox.textContent="Cards Arranged";
+render();
 };
 
-document.getElementById("playBtn").onclick = () => {
-  const moving = cards.filter(card =>
-    selected.includes(card.id)
-  );
-
-  if (moving.length === 0) {
-    document.getElementById("status").textContent =
-      "Please select cards first";
-    return;
-  }
-
-  zone.push(...moving);
-  cards = cards.filter(card =>
-    !selected.includes(card.id)
-  );
-
-  selected = [];
-  render();
+document.getElementById("playBtn").onclick=()=>{
+let moving=cards.filter(card=>selected.includes(card.id));
+if(moving.length===0){
+statusBox.textContent="Please select cards first";
+return;
+}
+zone.push(...moving);
+cards=cards.filter(card=>!selected.includes(card.id));
+selected=[];
+statusBox.textContent="Cards moved";
+render();
 };
 
-document.getElementById("returnBtn").onclick = () => {
-  cards.push(...zone);
-  zone = [];
-  selected = [];
-  render();
+document.getElementById("returnBtn").onclick=()=>{
+cards.push(...zone);
+zone=[];
+selected=[];
+statusBox.textContent="Cards Returned";
+render();
 };
 
-document.getElementById("enterBtn").onclick = () => {
-  document.getElementById("status").textContent =
-    "Welcome to 13 Cards Club Demo!";
+document.getElementById("enterBtn").onclick=()=>{
+statusBox.textContent="Welcome to 13 Cards Club Demo!";
 };
-<script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyCAtTQn53Ac9-Bc6m3yMcCn_Gje3wxfl1Q",
-    authDomain: "card-club-mgp-sk-9c4a7.firebaseapp.com",
-    databaseURL: "https://card-club-mgp-sk-9c4a7-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "card-club-mgp-sk-9c4a7",
-    storageBucket: "card-club-mgp-sk-9c4a7.firebasestorage.app",
-    messagingSenderId: "1057727688755",
-    appId: "1:1057727688755:web:9f55d0205ef779eef43346",
-    measurementId: "G-CR331KKF2N"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
 </script>
-</script>
+
 </body>
 </html>
-Enterfunction createCard(value, suit) {
-  return { value, suit, id: value + suit };
-}
-
-function render() {
-  cardsBox.innerHTML = "";
-  zoneBox.innerHTML = "";
-
-  cards.forEach(card => {
-    const el = document.createElement("button");
-    el.className = "card";
-    el.textContent = card.value + card.suit;
-
-    if (selected.includes(card.id)) {
-      el.style.border = "3px solid gold";
-    }
-
-    if (card.suit === "♥" || card.suit === "♦") {
-      el.style.color = "red";
-    }
-
-    el.onclick = () => {
-      selected = selected.includes(card.id)
-        ? selected.filter(id => id !== card.id)
-        : [...selected, card.id];
-      render();
-    };
-
-    cardsBox.appendChild(el);
-  });
-
-  zone.forEach(card => {
-    const el = document.createElement("span");
-    el.className = "card";
-    el.textContent = card.value + card.suit;
-    zoneBox.appendChild(el);
-  });
-
-  document.getElementById("cardCount").textContent =
-    "Cards: " + cards.length;
-
-  document.getElementById("zoneCount").textContent =
-    "Zone Cards: " + zone.length;
-}
-
-document.getElementById("newGameBtn").onclick = () => {
-  let deck = [];
-
-  suits.forEach(suit => {
-    values.forEach(value => {
-      deck.push(createCard(value, suit));
-    });
-  });
-
-  deck.sort(() => Math.random() - 0.5);
-
-  cards = deck.slice(0, 13);
-  zone = [];
-  selected = [];
-
-  document.getElementById("status").textContent =
-    "New Demo Game Started";
-
-  render();
-};
-
-document.getElementById("sortBtn").onclick = () => {
-  cards.sort((a, b) =>
-    values.indexOf(a.value) - values.indexOf(b.value)
-  );
-
-  selected = [];
-  render();
-};
-
-document.getElementById("playBtn").onclick = () => {
-  const moving = cards.filter(card =>
-    selected.includes(card.id)
-  );
