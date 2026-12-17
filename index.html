@@ -1,85 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>13 Cards Club - MGP SK</title>
+
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
-    margin: 0;
-    background: #10251c;
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
+  margin: 0;
+  background: #10251c;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
 }
+
 header {
-    background: #174b32;
-    padding: 20px;
+  background: #174b32;
+  padding: 20px;
 }
+
 h1 {
-    color: gold;
+  color: gold;
 }
+
 .container {
-    padding: 15px 5px;
+  padding: 15px;
 }
+
 .section {
-    background: #174b32;
-    border: 1px solid #538b69;
-    border-radius: 12px;
-    padding: 12px 5px;
-    margin: 15px auto;
-    max-width: 600px;
+  background: #174b32;
+  border: 1px solid #538b69;
+  border-radius: 12px;
+  padding: 15px;
+  margin: 15px auto;
+  max-width: 600px;
 }
+
 button {
-    background: gold;
-    color: black;
-    padding: 12px 16px;
-    border: none;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: bold;
-    margin: 7px 3px;
-}
-#cards, #playingZone {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
-    padding: 12px 3px;
-    min-height: 65px;
-}
-.card {
-    background: white;
-    color: #174b32;
-    width: 53px;
-    height: 72px;
-    border-radius: 8px;
-    border: 2px solid #ddd;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    font-weight: bold;
-}
-.red {
-    color: red;
-}
-.card.selected {
-    border: 3px solid gold;
-    background: #fff1a8;
-}
-.small {
-    font-size: 13px;
-    color: #d8e8dc;
-}
-#status {
-    color: lightgreen;
-    font-size: 14px;
+  background: gold;
+  color: black;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  margin: 7px 3px;
 }
 </style>
 </head>
-        <body>
+
+<body>
+
 <header>
 <h1>13 CARDS CLUB</h1>
 <p>MGP SK</p>
@@ -87,21 +62,27 @@ button {
 
 <div class="container">
 <h2>Welcome Players!</h2>
-<button id="enterBtn">ENTER CLUB</button>
 
+<button id="enterBtn">ENTER CLUB</button>
 <div class="section">
 <h3>YOUR 13 CARDS</h3>
-<p class="small">कार्ड चुनने के लिए उन पर टैप करें।</p>
+<p>कार्ड चुनने के लिए उन पर टैप करें।</p>
+
 <div id="cards">NEW GAME दबाइए।</div>
+
 <p id="cardCount">Cards: 0</p>
+
 <button id="newGameBtn">NEW GAME</button>
 <button id="sortBtn">SORT / ARRANGE</button>
 </div>
+
 <div class="section">
 <h3>PLAYING ZONE</h3>
-<p class="small">चुने हुए कार्ड यहाँ भेजें।</p>
+
 <div id="playingZone">Playing Zone खाली है।</div>
+
 <p id="zoneCount">Zone Cards: 0</p>
+
 <button id="playBtn">MOVE TO PLAYING ZONE</button>
 <button id="returnBtn">RETURN CARDS</button>
 </div>
@@ -110,3 +91,124 @@ button {
 <p>13 Cards Club - Demo Version</p>
 <p>No Real Money</p>
 </div>
+<script>
+const suits = ["♥", "♦", "♣", "♠"];
+const values = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+
+let cards = [];
+let zone = [];
+let selected = [];
+
+const cardsBox = document.getElementById("cards");
+const zoneBox = document.getElementById("playingZone");
+
+function createCard(value, suit) {
+  return { value, suit, id: value + suit };
+}
+
+function render() {
+  cardsBox.innerHTML = "";
+  zoneBox.innerHTML = "";
+
+  cards.forEach(card => {
+    const el = document.createElement("button");
+    el.className = "card";
+    el.textContent = card.value + card.suit;
+
+    if (selected.includes(card.id)) {
+      el.style.border = "3px solid gold";
+    }
+
+    if (card.suit === "♥" || card.suit === "♦") {
+      el.style.color = "red";
+    }
+
+    el.onclick = () => {
+      selected = selected.includes(card.id)
+        ? selected.filter(id => id !== card.id)
+        : [...selected, card.id];
+      render();
+    };
+
+    cardsBox.appendChild(el);
+  });
+
+  zone.forEach(card => {
+    const el = document.createElement("span");
+    el.className = "card";
+    el.textContent = card.value + card.suit;
+    zoneBox.appendChild(el);
+  });
+
+  document.getElementById("cardCount").textContent =
+    "Cards: " + cards.length;
+
+  document.getElementById("zoneCount").textContent =
+    "Zone Cards: " + zone.length;
+}
+
+document.getElementById("newGameBtn").onclick = () => {
+  let deck = [];
+
+  suits.forEach(suit => {
+    values.forEach(value => {
+      deck.push(createCard(value, suit));
+    });
+  });
+
+  deck.sort(() => Math.random() - 0.5);
+
+  cards = deck.slice(0, 13);
+  zone = [];
+  selected = [];
+
+  document.getElementById("status").textContent =
+    "New Demo Game Started";
+
+  render();
+};
+
+document.getElementById("sortBtn").onclick = () => {
+  cards.sort((a, b) =>
+    values.indexOf(a.value) - values.indexOf(b.value)
+  );
+
+  selected = [];
+  render();
+};
+
+document.getElementById("playBtn").onclick = () => {
+  const moving = cards.filter(card =>
+    selected.includes(card.id)
+  );
+
+  if (moving.length === 0) {
+    document.getElementById("status").textContent =
+      "Please select cards first";
+    return;
+  }
+
+  zone.push(...moving);
+  cards = cards.filter(card =>
+    !selected.includes(card.id)
+  );
+
+  selected = [];
+  render();
+};
+
+document.getElementById("returnBtn").onclick = () => {
+  cards.push(...zone);
+  zone = [];
+  selected = [];
+  render();
+};
+
+document.getElementById("enterBtn").onclick = () => {
+  document.getElementById("status").textContent =
+    "Welcome to 13 Cards Club Demo!";
+};
+
+</script>
+</body>
+</html>
