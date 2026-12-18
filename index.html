@@ -34,6 +34,7 @@ input{
   border:1px solid #ccc;
   width:80%;
   max-width:300px;
+  box-sizing:border-box;
 }
 button{
   background:gold;
@@ -67,6 +68,7 @@ button{
 </header>
 
 <div class="section" id="loginSection">
+
 <h3>13 Cards Club Email Login</h3>
 
 <p>अपना ईमेल डालें</p>
@@ -76,10 +78,13 @@ button{
 <input type="password" id="password" placeholder="Enter Password">
 
 <br>
+
 <button id="createBtn">CREATE ACCOUNT</button>
 <button id="loginBtn">LOGIN</button>
+<button id="forgotBtn">FORGOT PASSWORD</button>
 
 <p id="authStatus">Please Login</p>
+
 </div>
 
 <div id="club">
@@ -125,6 +130,7 @@ import {
   getAuth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
+  sendPasswordResetEmail,
   onAuthStateChanged,
   signOut
 }
@@ -171,11 +177,12 @@ function showError(error){
     "auth/invalid-email":"सही ईमेल डालें।",
     "auth/weak-password":"पासवर्ड कम से कम 6 अक्षरों का रखें।",
     "auth/invalid-credential":"ईमेल या पासवर्ड गलत है।",
-    "auth/user-not-found":"अकाउंट नहीं मिला। पहले CREATE ACCOUNT करें।",
+    "auth/user-not-found":"अकाउंट नहीं मिला।",
     "auth/wrong-password":"पासवर्ड गलत है।",
     "auth/operation-not-allowed":"Firebase में Email/Password Login चालू करें।",
     "auth/network-request-failed":"इंटरनेट कनेक्शन चेक करें।",
-    "auth/too-many-requests":"थोड़ी देर बाद फिर कोशिश करें।"
+    "auth/too-many-requests":"थोड़ी देर बाद फिर कोशिश करें।",
+    "auth/invalid-continue-uri":"Firebase में Password Reset URL सेटिंग चेक करें।"
   };
 
   authStatus.textContent =
@@ -197,6 +204,7 @@ document.getElementById("createBtn").onclick = async () => {
     );
 
     authStatus.textContent = "Account Successful!";
+
   }catch(error){
     showError(error);
   }
@@ -217,6 +225,30 @@ document.getElementById("loginBtn").onclick = async () => {
     );
 
     authStatus.textContent = "Login Successful!";
+
+  }catch(error){
+    showError(error);
+  }
+};
+
+// FORGOT PASSWORD
+document.getElementById("forgotBtn").onclick = async () => {
+
+  const email = document.getElementById("email").value.trim();
+
+  if(!email){
+    authStatus.textContent = "पहले अपना ईमेल डालें।";
+    return;
+  }
+
+  try{
+    authStatus.textContent = "Reset Link भेजा जा रहा है...";
+
+    await sendPasswordResetEmail(auth, email);
+
+    authStatus.textContent =
+      "Password Reset Link आपके ईमेल पर भेज दिया गया है। अपना Inbox चेक करें।";
+
   }catch(error){
     showError(error);
   }
@@ -227,6 +259,7 @@ onAuthStateChanged(auth, user => {
   if(user){
     loginSection.style.display = "none";
     club.style.display = "block";
+
     document.getElementById("status").textContent =
       "Welcome to 13 Cards Club Demo!";
   }else{
