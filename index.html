@@ -1,1 +1,135 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13 Cards Club - MGP SK</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10251c;color:white;font-family:Arial;text-align:center}
+header{background:#174b32;padding:20px}
+h1{margin:5px}
+main{max-width:420px;margin:35px auto;padding:15px}
+.card{background:#174b32;padding:25px;border-radius:15px}
+input{width:100%;padding:14px;margin:9px 0;border:0;border-radius:8px;font-size:16px}
+button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:8px;background:#e8bd45;color:#17251c;font-size:16px;font-weight:bold}
+.secondary{background:#dce8df}
+.hidden{display:none}
+#message{color:#ffdc72;min-height:24px}
+</style>
+</head>
+<body>
+<header>
+<h1>13 CARDS CLUB</h1>
+<p>MGP SK</p>
+</header>
+<main>
+<div class="card" id="loginBox">
+<h2 id="formTitle">Login</h2>
+<input id="email" type="email" placeholder="Enter Email">
+<input id="password" type="password" placeholder="Enter Password">
+<button id="mainBtn">Login</button>
+<button class="secondary" id="forgotBtn">Forgot Password?</button>
+<button class="secondary" id="switchBtn">Create New Account</button>
+<p id="message"></p>
+</div>
+<div class="card hidden" id="homeBox">
+<h2>Welcome to 13 Cards Club!</h2>
+<p id="userEmail"></p>
+<p>Enjoy your club. Entertainment only.</p>
+<button id="logoutBtn">Logout</button>
+</div>
+</main>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {
+getAuth,createUserWithEmailAndPassword,
+signInWithEmailAndPassword,sendPasswordResetEmail,
+onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+const firebaseConfig={
+apiKey:"AIzaSyCAtTQn53Ac9-Bc6m3yMcCn_Gje3wxfl1Q",
+authDomain:"card-club-mgp-sk-9c4a7.firebaseapp.com",
+databaseURL:"https://card-club-mgp-sk-9c4a7-default-rtdb.asia-southeast1.firebasedatabase.app",
+projectId:"card-club-mgp-sk-9c4a7",
+storageBucket:"card-club-mgp-sk-9c4a7.firebasestorage.app",
+messagingSenderId:"1057727688755",
+appId:"1:8d5a82490ceca2cbf43346",
+measurementId:"G-DYM228WBST"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const $=id=>document.getElementById(id);
+
+let isRegister=false;
+
+function msg(t){$("message").textContent=t}
+
+$("switchBtn").onclick=()=>{
+isRegister=!isRegister;
+$("formTitle").textContent=isRegister?"Create Account":"Login";
+$("mainBtn").textContent=isRegister?"Create Account":"Login";
+$("switchBtn").textContent=isRegister?"Back to Login":"Create New Account";
+$("password").value="";
+msg("");
+};
+
+$("mainBtn").onclick=async()=>{
+const e=$("email").value.trim();
+const p=$("password").value;
+if(!e||!p){msg("Email aur Password bhariye.");return;}
+msg("Please wait...");
+try{
+if(isRegister){
+await createUserWithEmailAndPassword(auth,e,p);
+}else{
+await signInWithEmailAndPassword(auth,e,p);
+}
+}catch(err){
+const errors={
+"auth/invalid-email":"Email galat hai.",
+"auth/user-not-found":"Account nahi mila.",
+"auth/wrong-password":"Password galat hai.",
+"auth/invalid-credential":"Email ya Password galat hai.",
+"auth/email-already-in-use":"Email pehle se registered hai.",
+"auth/weak-password":"Password kam se kam 6 characters ka rakhein.",
+"auth/network-request-failed":"Internet check karein."
+};
+msg(errors[err.code]||err.message);
+}
+};
+
+$("forgotBtn").onclick=async()=>{
+const e=$("email").value.trim();
+if(!e){msg("Pehle Email likhiye.");return;}
+try{
+await sendPasswordResetEmail(auth,e);
+msg("Password reset link email par bhej diya gaya hai.");
+}catch(err){
+msg("Error: "+err.message);
+}
+};
+
+onAuthStateChanged(auth,user=>{
+if(user){
+$("loginBox").classList.add("hidden");
+$("homeBox").classList.remove("hidden");
+$("userEmail").textContent=user.email;
+}else{
+$("homeBox").classList.add("hidden");
+$("loginBox").classList.remove("hidden");
+}
+});
+
+$("logoutBtn").onclick=async()=>{
+try{await signOut(auth);msg("Logout successful.");}
+catch(err){msg(err.message);}
+};
+</script>
+</body>
+</html>
+
