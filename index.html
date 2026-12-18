@@ -5,49 +5,118 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>13 Cards Club - MGP SK</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10251c;color:white;font-family:Arial;text-align:center}
-header{background:#174b32;padding:20px}
+body{
+margin:0;
+background:#10251c;
+color:white;
+font-family:Arial,sans-serif;
+text-align:center;
+}
+header{
+background:#174b32;
+padding:20px;
+}
 h1{margin:5px}
-main{max-width:420px;margin:35px auto;padding:15px}
-.card{background:#174b32;padding:25px;border-radius:15px}
-input{width:100%;padding:14px;margin:9px 0;border:0;border-radius:8px;font-size:16px}
-button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:8px;background:#e8bd45;color:#17251c;font-size:16px;font-weight:bold}
+main{
+max-width:420px;
+margin:25px auto;
+padding:15px;
+}
+.card{
+background:#174b32;
+padding:22px;
+border-radius:15px;
+margin-bottom:15px;
+}
+input{
+width:100%;
+padding:14px;
+margin:9px 0;
+border:0;
+border-radius:8px;
+font-size:16px;
+}
+button{
+width:100%;
+padding:14px;
+margin:7px 0;
+border:0;
+border-radius:8px;
+background:#e8bd45;
+color:#17251c;
+font-size:16px;
+font-weight:bold;
+}
 .secondary{background:#dce8df}
-.hidden{display:none}
+.hidden{display:none!important}
 #message{color:#ffdc72;min-height:24px}
+.menu-title{color:#ffdc72}
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>13 CARDS CLUB</h1>
 <p>MGP SK</p>
 </header>
+
 <main>
+
 <div class="card" id="loginBox">
 <h2 id="formTitle">Login</h2>
+
 <input id="email" type="email" placeholder="Enter Email">
 <input id="password" type="password" placeholder="Enter Password">
+
 <button id="mainBtn">Login</button>
 <button class="secondary" id="forgotBtn">Forgot Password?</button>
 <button class="secondary" id="switchBtn">Create New Account</button>
+
 <p id="message"></p>
 </div>
-<div class="card hidden" id="homeBox">
+
+<div id="homeBox" class="hidden">
+
+<div class="card">
 <h2>Welcome to 13 Cards Club!</h2>
 <p id="userEmail"></p>
-<p>Enjoy your club. Entertainment only.</p>
-<button id="logoutBtn">Logout</button>
+<p>Entertainment Only - No Money</p>
 </div>
+
+<div class="card">
+<h2 class="menu-title">GAME DASHBOARD</h2>
+<button id="createBtn">CREATE ROOM</button>
+<button id="joinBtn">JOIN ROOM</button>
+<button id="profileBtn">MY PROFILE</button>
+<button id="logoutBtn">LOGOUT</button>
+</div>
+
+<div class="card hidden" id="infoBox">
+<h2 id="infoTitle"></h2>
+<p id="infoText"></p>
+<button class="secondary" id="backBtn">BACK</button>
+</div>
+
+</div>
+
 </main>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
 import {
-getAuth,createUserWithEmailAndPassword,
-signInWithEmailAndPassword,sendPasswordResetEmail,
-onAuthStateChanged,signOut
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+sendPasswordResetEmail,
+onAuthStateChanged,
+signOut
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 const firebaseConfig={
@@ -63,33 +132,70 @@ measurementId:"G-DYM228WBST"
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
+
 const $=id=>document.getElementById(id);
 
 let isRegister=false;
 
-function msg(t){$("message").textContent=t}
+function msg(text){
+$("message").textContent=text;
+}
+
+function showDashboard(user){
+$("loginBox").classList.add("hidden");
+$("homeBox").classList.remove("hidden");
+$("userEmail").textContent="Login: "+(user.email||"");
+}
+
+function showLogin(){
+$("homeBox").classList.add("hidden");
+$("loginBox").classList.remove("hidden");
+}
 
 $("switchBtn").onclick=()=>{
 isRegister=!isRegister;
-$("formTitle").textContent=isRegister?"Create Account":"Login";
-$("mainBtn").textContent=isRegister?"Create Account":"Login";
-$("switchBtn").textContent=isRegister?"Back to Login":"Create New Account";
+
+$("formTitle").textContent=
+isRegister?"Create Account":"Login";
+
+$("mainBtn").textContent=
+isRegister?"Create Account":"Login";
+
+$("switchBtn").textContent=
+isRegister?"Back to Login":"Create New Account";
+
 $("password").value="";
 msg("");
 };
 
 $("mainBtn").onclick=async()=>{
-const e=$("email").value.trim();
-const p=$("password").value;
-if(!e||!p){msg("Email aur Password bhariye.");return;}
-msg("Please wait...");
-try{
-if(isRegister){
-await createUserWithEmailAndPassword(auth,e,p);
-}else{
-await signInWithEmailAndPassword(auth,e,p);
+const email=$("email").value.trim();
+const password=$("password").value;
+
+if(!email||!password){
+msg("Email aur Password bhariye.");
+return;
 }
+
+msg("Please wait...");
+
+try{
+let result;
+
+if(isRegister){
+result=await createUserWithEmailAndPassword(
+auth,email,password
+);
+}else{
+result=await signInWithEmailAndPassword(
+auth,email,password
+);
+}
+
+showDashboard(result.user);
+
 }catch(err){
+
 const errors={
 "auth/invalid-email":"Email galat hai.",
 "auth/user-not-found":"Account nahi mila.",
@@ -99,15 +205,21 @@ const errors={
 "auth/weak-password":"Password kam se kam 6 characters ka rakhein.",
 "auth/network-request-failed":"Internet check karein."
 };
+
 msg(errors[err.code]||err.message);
 }
 };
 
 $("forgotBtn").onclick=async()=>{
-const e=$("email").value.trim();
-if(!e){msg("Pehle Email likhiye.");return;}
+const email=$("email").value.trim();
+
+if(!email){
+msg("Pehle Email likhiye.");
+return;
+}
+
 try{
-await sendPasswordResetEmail(auth,e);
+await sendPasswordResetEmail(auth,email);
 msg("Password reset link email par bhej diya gaya hai.");
 }catch(err){
 msg("Error: "+err.message);
@@ -116,20 +228,51 @@ msg("Error: "+err.message);
 
 onAuthStateChanged(auth,user=>{
 if(user){
-$("loginBox").classList.add("hidden");
-$("homeBox").classList.remove("hidden");
-$("userEmail").textContent=user.email;
+showDashboard(user);
 }else{
-$("homeBox").classList.add("hidden");
-$("loginBox").classList.remove("hidden");
+showLogin();
 }
 });
 
-$("logoutBtn").onclick=async()=>{
-try{await signOut(auth);msg("Logout successful.");}
-catch(err){msg(err.message);}
+function showInfo(title,text){
+$("infoTitle").textContent=title;
+$("infoText").textContent=text;
+$("infoBox").classList.remove("hidden");
+}
+
+$("createBtn").onclick=()=>{
+showInfo(
+"CREATE ROOM",
+"Room creation will be added in the next step."
+);
 };
+
+$("joinBtn").onclick=()=>{
+showInfo(
+"JOIN ROOM",
+"Room joining will be added in the next step."
+);
+};
+
+$("profileBtn").onclick=()=>{
+showInfo(
+"MY PROFILE",
+"Email: "+(auth.currentUser?.email||"")
+);
+};
+
+$("backBtn").onclick=()=>{
+$("infoBox").classList.add("hidden");
+};
+
+$("logoutBtn").onclick=async()=>{
+try{
+await signOut(auth);
+}catch(err){
+alert(err.message);
+}
+};
+
 </script>
 </body>
 </html>
-
