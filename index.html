@@ -233,7 +233,77 @@ showDashboard(user);
 showLogin();
 }
 });
+// 13 CARDS CLUB - CARD DECK
 
+const suits = ["♥","♦","♣","♠"];
+const ranks = [
+"A","2","3","4","5","6","7",
+"8","9","10","J","Q","K"
+];
+
+function createDeck(){
+  let deck = [];
+
+  for(let d=0; d<2; d++){
+    suits.forEach(suit=>{
+      ranks.forEach(rank=>{
+        deck.push({
+          suit:suit,
+          rank:rank
+        });
+      });
+    });
+    deck.push({suit:"★",rank:"JOKER"});
+  }
+
+  return deck;
+}
+
+function shuffleDeck(deck){
+  for(let i=deck.length-1;i>0;i--){
+    let j=Math.floor(Math.random()*(i+1));
+    [deck[i],deck[j]]=[deck[j],deck[i]];
+  }
+  return deck;
+}
+
+function dealCards(){
+  let deck=shuffleDeck(createDeck());
+  let playerCards=deck.splice(0,13);
+  return playerCards;
+}
+  // CARD DISPLAY
+
+function displayCards(cards){
+  let area=document.getElementById("cardArea");
+
+  if(!area){
+    area=document.createElement("div");
+    area.id="cardArea";
+    area.style.cssText=
+      "display:flex;overflow-x:auto;gap:4px;padding:12px 2px;";
+
+    document.querySelector("main").appendChild(area);
+  }
+
+  area.innerHTML="";
+
+  cards.forEach(card=>{
+    const item=document.createElement("div");
+
+    item.style.cssText=
+      "background:white;color:"+
+      (card.suit==="♥"||card.suit==="♦"?"red":"black")+
+      ";border-radius:7px;min-width:48px;height:75px;"+
+      "display:flex;flex-direction:column;justify-content:center;"+
+      "align-items:center;font-weight:bold;font-size:16px;";
+
+    item.innerHTML=
+      "<div>"+card.rank+"</div><div>"+card.suit+"</div>";
+
+    area.appendChild(item);
+  });
+    }
 function showInfo(title,text){
 $("infoTitle").textContent=title;
 $("infoText").textContent=text;
