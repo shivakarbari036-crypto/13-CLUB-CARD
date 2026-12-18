@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<Add 13 Cards Game System="hi">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,7 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
 margin:0;
 background:#10251c;
@@ -15,30 +16,36 @@ color:white;
 font-family:Arial,sans-serif;
 text-align:center;
 }
+
 header{
 background:#174b32;
-padding:20px;
+padding:18px;
 }
+
 h1{margin:5px}
+
 main{
-max-width:420px;
-margin:25px auto;
-padding:15px;
+max-width:480px;
+margin:20px auto;
+padding:12px;
 }
+
 .card{
 background:#174b32;
-padding:22px;
+padding:18px;
 border-radius:15px;
 margin-bottom:15px;
 }
+
 input{
 width:100%;
 padding:14px;
-margin:9px 0;
+margin:8px 0;
 border:0;
 border-radius:8px;
 font-size:16px;
 }
+
 button{
 width:100%;
 padding:14px;
@@ -49,11 +56,54 @@ background:#e8bd45;
 color:#17251c;
 font-size:16px;
 font-weight:bold;
+cursor:pointer;
 }
+
 .secondary{background:#dce8df}
+
 .hidden{display:none!important}
-#message{color:#ffdc72;min-height:24px}
+
+#message,#gameMessage{
+color:#ffdc72;
+min-height:22px;
+}
+
 .menu-title{color:#ffdc72}
+
+#cardArea{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:6px;
+padding:12px 0;
+}
+
+.playing-card{
+background:white;
+color:black;
+width:48px;
+height:75px;
+border-radius:7px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+font-weight:bold;
+font-size:16px;
+border:2px solid #ddd;
+}
+
+.red{color:#d71920}
+
+.playing-card.selected{
+border:3px solid #e8bd45;
+transform:translateY(-6px);
+}
+
+.small{
+font-size:13px;
+color:#dce8df;
+}
 </style>
 </head>
 
@@ -67,16 +117,25 @@ font-weight:bold;
 <main>
 
 <div class="card" id="loginBox">
+
 <h2 id="formTitle">Login</h2>
 
 <input id="email" type="email" placeholder="Enter Email">
+
 <input id="password" type="password" placeholder="Enter Password">
 
 <button id="mainBtn">Login</button>
-<button class="secondary" id="forgotBtn">Forgot Password?</button>
-<button class="secondary" id="switchBtn">Create New Account</button>
+
+<button class="secondary" id="forgotBtn">
+Forgot Password?
+</button>
+
+<button class="secondary" id="switchBtn">
+Create New Account
+</button>
 
 <p id="message"></p>
+
 </div>
 
 <div id="homeBox" class="hidden">
@@ -87,18 +146,68 @@ font-weight:bold;
 <p>Entertainment Only - No Money</p>
 </div>
 
-<div class="card">
+<div class="card" id="dashboardBox">
+
 <h2 class="menu-title">GAME DASHBOARD</h2>
+
 <button id="createBtn">CREATE ROOM</button>
+
 <button id="joinBtn">JOIN ROOM</button>
+
 <button id="profileBtn">MY PROFILE</button>
+
 <button id="logoutBtn">LOGOUT</button>
+
 </div>
 
-<div class="card hidden" id="infoBox">
-<h2 id="infoTitle"></h2>
-<p id="infoText"></p>
-<button class="secondary" id="backBtn">BACK</button>
+<div class="card hidden" id="joinBox">
+
+<h2>JOIN ROOM</h2>
+
+<input id="roomInput" placeholder="Enter Room Code">
+
+<button id="confirmJoinBtn">JOIN</button>
+
+<button class="secondary" id="cancelJoinBtn">BACK</button>
+
+<p id="joinMessage"></p>
+
+</div>
+
+<div class="card hidden" id="gameBox">
+
+<h2 class="menu-title">GAME TABLE</h2>
+
+<p id="roomNumber"></p>
+
+<p>आपके 13 कार्ड</p>
+
+<div id="cardArea"></div>
+
+<p class="small">
+कार्ड चुनने के लिए उन पर टैप करें।
+</p>
+
+<p id="gameMessage"></p>
+
+<button id="newGameBtn">NEW GAME</button>
+
+<button class="secondary" id="exitGameBtn">
+EXIT ROOM
+</button>
+
+</div>
+
+<div class="card hidden" id="profileBox">
+
+<h2>MY PROFILE</h2>
+
+<p id="profileEmail"></p>
+
+<button class="secondary" id="profileBackBtn">
+BACK
+</button>
+
 </div>
 
 </div>
@@ -136,6 +245,7 @@ const auth=getAuth(app);
 const $=id=>document.getElementById(id);
 
 let isRegister=false;
+let playerCards=[];
 
 function msg(text){
 $("message").textContent=text;
@@ -169,6 +279,7 @@ msg("");
 };
 
 $("mainBtn").onclick=async()=>{
+
 const email=$("email").value.trim();
 const password=$("password").value;
 
@@ -180,6 +291,7 @@ return;
 msg("Please wait...");
 
 try{
+
 let result;
 
 if(isRegister){
@@ -207,10 +319,12 @@ const errors={
 };
 
 msg(errors[err.code]||err.message);
+
 }
 };
 
 $("forgotBtn").onclick=async()=>{
+
 const email=$("email").value.trim();
 
 if(!email){
@@ -219,130 +333,226 @@ return;
 }
 
 try{
+
 await sendPasswordResetEmail(auth,email);
+
 msg("Password reset link email par bhej diya gaya hai.");
+
 }catch(err){
+
 msg("Error: "+err.message);
+
 }
 };
 
 onAuthStateChanged(auth,user=>{
+
 if(user){
 showDashboard(user);
 }else{
 showLogin();
 }
-});
-// 13 CARDS CLUB - CARD DECK
 
-const suits = ["♥","♦","♣","♠"];
-const ranks = [
+});
+
+// CARD DECK
+
+const suits=["♥","♦","♣","♠"];
+
+const ranks=[
 "A","2","3","4","5","6","7",
 "8","9","10","J","Q","K"
 ];
 
 function createDeck(){
-  let deck = [];
 
-  for(let d=0; d<2; d++){
-    suits.forEach(suit=>{
-      ranks.forEach(rank=>{
-        deck.push({
-          suit:suit,
-          rank:rank
-        });
-      });
-    });
-    deck.push({suit:"★",rank:"JOKER"});
-  }
+let deck=[];
 
-  return deck;
+for(let d=0;d<2;d++){
+
+suits.forEach(suit=>{
+
+ranks.forEach(rank=>{
+
+deck.push({
+suit:suit,
+rank:rank
+});
+
+});
+
+});
+
+deck.push({suit:"★",rank:"JOKER"});
+
+}
+
+return deck;
+
 }
 
 function shuffleDeck(deck){
-  for(let i=deck.length-1;i>0;i--){
-    let j=Math.floor(Math.random()*(i+1));
-    [deck[i],deck[j]]=[deck[j],deck[i]];
-  }
-  return deck;
+
+for(let i=deck.length-1;i>0;i--){
+
+let j=Math.floor(Math.random()*(i+1));
+
+[deck[i],deck[j]]=[deck[j],deck[i]];
+
+}
+
+return deck;
+
 }
 
 function dealCards(){
-  let deck=shuffleDeck(createDeck());
-  let playerCards=deck.splice(0,13);
-  return playerCards;
+
+let deck=shuffleDeck(createDeck());
+
+return deck.splice(0,13);
+
 }
-  // CARD DISPLAY
+
+// DISPLAY CARDS
 
 function displayCards(cards){
-  let area=document.getElementById("cardArea");
 
-  if(!area){
-    area=document.createElement("div");
-    area.id="cardArea";
-    area.style.cssText=
-      "display:flex;overflow-x:auto;gap:4px;padding:12px 2px;";
+const area=$("cardArea");
 
-    document.querySelector("main").appendChild(area);
-  }
+area.innerHTML="";
 
-  area.innerHTML="";
+cards.forEach((card,index)=>{
 
-  cards.forEach(card=>{
-    const item=document.createElement("div");
+const item=document.createElement("div");
 
-    item.style.cssText=
-      "background:white;color:"+
-      (card.suit==="♥"||card.suit==="♦"?"red":"black")+
-      ";border-radius:7px;min-width:48px;height:75px;"+
-      "display:flex;flex-direction:column;justify-content:center;"+
-      "align-items:center;font-weight:bold;font-size:16px;";
+item.className="playing-card";
 
-    item.innerHTML=
-      "<div>"+card.rank+"</div><div>"+card.suit+"</div>";
+if(card.suit==="♥"||card.suit==="♦"){
+item.classList.add("red");
+}
 
-    area.appendChild(item);
-  });
-    }
-function showInfo(title,text){
-$("infoTitle").textContent=title;
-$("infoText").textContent=text;
-$("infoBox").classList.remove("hidden");
+const rank=document.createElement("div");
+rank.textContent=card.rank;
+
+const suit=document.createElement("div");
+suit.textContent=card.suit;
+
+item.appendChild(rank);
+item.appendChild(suit);
+
+item.onclick=()=>{
+item.classList.toggle("selected");
+};
+
+area.appendChild(item);
+
+});
+
+}
+
+// START GAME
+
+function startGame(){
+
+playerCards=dealCards();
+
+displayCards(playerCards);
+
+$("dashboardBox").classList.add("hidden");
+$("joinBox").classList.add("hidden");
+$("profileBox").classList.add("hidden");
+
+$("gameBox").classList.remove("hidden");
+
+$("roomNumber").textContent=
+"Demo Room: MGP-"+Math.floor(1000+Math.random()*9000);
+
+$("gameMessage").textContent=
+"13 cards successfully distributed!";
+
 }
 
 $("createBtn").onclick=()=>{
-showInfo(
-"CREATE ROOM",
-"Room creation will be added in the next step."
-);
+startGame();
 };
+
+// JOIN SCREEN
 
 $("joinBtn").onclick=()=>{
-showInfo(
-"JOIN ROOM",
-"Room joining will be added in the next step."
-);
+
+$("dashboardBox").classList.add("hidden");
+$("joinBox").classList.remove("hidden");
+
+$("joinMessage").textContent="";
+
 };
+
+$("confirmJoinBtn").onclick=()=>{
+
+const code=$("roomInput").value.trim();
+
+if(!code){
+$("joinMessage").textContent="Room Code bhariye.";
+return;
+}
+
+$("joinMessage").textContent=
+"Yeh demo room system hai. Online room connection abhi setup nahi hai.";
+
+};
+
+$("cancelJoinBtn").onclick=()=>{
+$("joinBox").classList.add("hidden");
+$("dashboardBox").classList.remove("hidden");
+};
+
+// NEW GAME
+
+$("newGameBtn").onclick=()=>{
+startGame();
+};
+
+// EXIT ROOM
+
+$("exitGameBtn").onclick=()=>{
+
+$("gameBox").classList.add("hidden");
+$("dashboardBox").classList.remove("hidden");
+
+};
+
+// PROFILE
 
 $("profileBtn").onclick=()=>{
-showInfo(
-"MY PROFILE",
-"Email: "+(auth.currentUser?.email||"")
-);
+
+$("dashboardBox").classList.add("hidden");
+$("profileBox").classList.remove("hidden");
+
+$("profileEmail").textContent=
+"Email: "+(auth.currentUser?.email||"");
+
 };
 
-$("backBtn").onclick=()=>{
-$("infoBox").classList.add("hidden");
+$("profileBackBtn").onclick=()=>{
+
+$("profileBox").classList.add("hidden");
+$("dashboardBox").classList.remove("hidden");
+
 };
+
+// LOGOUT
 
 $("logoutBtn").onclick=async()=>{
+
 try{
 await signOut(auth);
 }catch(err){
 alert(err.message);
 }
+
 };
 
 </script>
+
 </body>
 </html>
