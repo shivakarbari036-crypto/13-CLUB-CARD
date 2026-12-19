@@ -5,215 +5,113 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>13 Cards Club - MGP SK</title>
-
 <style>
 *{box-sizing:border-box}
-
 body{
-margin:0;
-background:#10251c;
-color:white;
-font-family:Arial,sans-serif;
-text-align:center;
+margin:0;background:#10251c;color:white;
+font-family:Arial,sans-serif;text-align:center;
 }
-
-header{
-background:#174b32;
-padding:18px;
-}
-
+header{background:#174b32;padding:18px}
 h1{margin:5px}
-
-main{
-max-width:480px;
-margin:20px auto;
-padding:12px;
-}
-
+main{max-width:480px;margin:20px auto;padding:12px}
 .card{
-background:#174b32;
-padding:18px;
-border-radius:15px;
-margin-bottom:15px;
+background:#174b32;padding:18px;
+border-radius:15px;margin-bottom:15px;
 }
-
 input{
-width:100%;
-padding:14px;
-margin:8px 0;
-border:0;
-border-radius:8px;
-font-size:16px;
+width:100%;padding:14px;margin:8px 0;
+border:0;border-radius:8px;font-size:16px;
 }
-
 button{
-width:100%;
-padding:14px;
-margin:7px 0;
-border:0;
-border-radius:8px;
-background:#e8bd45;
-color:#17251c;
-font-size:16px;
-font-weight:bold;
-cursor:pointer;
+width:100%;padding:14px;margin:7px 0;
+border:0;border-radius:8px;
+background:#e8bd45;color:#17251c;
+font-size:16px;font-weight:bold;cursor:pointer;
 }
-
 .secondary{background:#dce8df}
-
 .hidden{display:none!important}
-
-#message,#gameMessage{
-color:#ffdc72;
-min-height:22px;
+#message,#gameMessage,#joinMessage{
+color:#ffdc72;min-height:22px;
 }
-
 .menu-title{color:#ffdc72}
-
 #cardArea{
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:6px;
-padding:12px 0;
+display:flex;flex-wrap:wrap;
+justify-content:center;gap:6px;padding:12px 0;
 }
-
 .playing-card{
-background:white;
-color:black;
-width:48px;
-height:75px;
-border-radius:7px;
-display:flex;
-flex-direction:column;
-justify-content:center;
-align-items:center;
-font-weight:bold;
-font-size:16px;
-border:2px solid #ddd;
+background:white;color:black;width:48px;height:75px;
+border-radius:7px;display:flex;flex-direction:column;
+justify-content:center;align-items:center;
+font-weight:bold;font-size:16px;border:2px solid #ddd;
 }
-
 .red{color:#d71920}
-
 .playing-card.selected{
 border:3px solid #e8bd45;
 transform:translateY(-6px);
 }
-
-.small{
-font-size:13px;
-color:#dce8df;
+.small{font-size:13px;color:#dce8df}
+.player-id{
+color:#ffdc72;font-weight:bold;
+overflow-wrap:anywhere;
 }
 </style>
 </head>
-
 <body>
-
 <header>
 <h1>13 CARDS CLUB</h1>
 <p>MGP SK</p>
 </header>
-
 <main>
-
 <div class="card" id="loginBox">
-
 <h2 id="formTitle">Login</h2>
-
 <input id="email" type="email" placeholder="Enter Email">
-
 <input id="password" type="password" placeholder="Enter Password">
-
 <button id="mainBtn">Login</button>
-
-<button class="secondary" id="forgotBtn">
-Forgot Password?
-</button>
-
-<button class="secondary" id="switchBtn">
-Create New Account
-</button>
-
+<button class="secondary" id="forgotBtn">Forgot Password?</button>
+<button class="secondary" id="switchBtn">Create New Account</button>
 <p id="message"></p>
-
 </div>
 
 <div id="homeBox" class="hidden">
-
 <div class="card">
 <h2>Welcome to 13 Cards Club!</h2>
 <p id="userEmail"></p>
+<p class="player-id" id="playerId"></p>
 <p>Entertainment Only - No Money</p>
 </div>
-
 <div class="card" id="dashboardBox">
-
 <h2 class="menu-title">GAME DASHBOARD</h2>
-
 <button id="createBtn">CREATE ROOM</button>
-
 <button id="joinBtn">JOIN ROOM</button>
-
 <button id="profileBtn">MY PROFILE</button>
-
 <button id="logoutBtn">LOGOUT</button>
-
 </div>
-
 <div class="card hidden" id="joinBox">
-
 <h2>JOIN ROOM</h2>
-
 <input id="roomInput" placeholder="Enter Room Code">
-
 <button id="confirmJoinBtn">JOIN</button>
-
 <button class="secondary" id="cancelJoinBtn">BACK</button>
-
 <p id="joinMessage"></p>
-
 </div>
-
 <div class="card hidden" id="gameBox">
-
 <h2 class="menu-title">GAME TABLE</h2>
-
 <p id="roomNumber"></p>
-
 <p>आपके 13 कार्ड</p>
-
 <div id="cardArea"></div>
-
-<p class="small">
-कार्ड चुनने के लिए उन पर टैप करें।
-</p>
-
+<p class="small">कार्ड चुनने के लिए उन पर टैप करें।</p>
 <p id="gameMessage"></p>
-
 <button id="newGameBtn">NEW GAME</button>
-
-<button class="secondary" id="exitGameBtn">
-EXIT ROOM
-</button>
-
+<button class="secondary" id="exitGameBtn">EXIT ROOM</button>
 </div>
-
 <div class="card hidden" id="profileBox">
-
 <h2>MY PROFILE</h2>
-
 <p id="profileEmail"></p>
-
-<button class="secondary" id="profileBackBtn">
-BACK
-</button>
-
+<p class="player-id" id="profilePlayerId"></p>
+<button class="secondary" id="profileBackBtn">BACK</button>
 </div>
-
 </div>
-
 </main>
-
+  
 <script type="module">
 
 import {initializeApp}
@@ -247,14 +145,25 @@ const $=id=>document.getElementById(id);
 let isRegister=false;
 let playerCards=[];
 
+// PLAYER ID SYSTEM
+function getPlayerID(user){
+return "MGP-"+user.uid.toUpperCase();
+}
+
 function msg(text){
 $("message").textContent=text;
 }
 
 function showDashboard(user){
+
 $("loginBox").classList.add("hidden");
 $("homeBox").classList.remove("hidden");
+
 $("userEmail").textContent="Login: "+(user.email||"");
+
+$("playerId").textContent=
+"Player ID: "+getPlayerID(user);
+
 }
 
 function showLogin(){
@@ -355,8 +264,8 @@ showLogin();
 
 });
 
-// CARD DECK
 
+// CARD DECK
 const suits=["♥","♦","♣","♠"];
 
 const ranks=[
@@ -371,16 +280,9 @@ let deck=[];
 for(let d=0;d<2;d++){
 
 suits.forEach(suit=>{
-
 ranks.forEach(rank=>{
-
-deck.push({
-suit:suit,
-rank:rank
+deck.push({suit:suit,rank:rank});
 });
-
-});
-
 });
 
 deck.push({suit:"★",rank:"JOKER"});
@@ -414,17 +316,14 @@ return deck.splice(0,13);
 }
 
 // DISPLAY CARDS
-
 function displayCards(cards){
 
 const area=$("cardArea");
-
 area.innerHTML="";
 
-cards.forEach((card,index)=>{
+cards.forEach(card=>{
 
 const item=document.createElement("div");
-
 item.className="playing-card";
 
 if(card.suit==="♥"||card.suit==="♦"){
@@ -451,7 +350,6 @@ area.appendChild(item);
 }
 
 // START GAME
-
 function startGame(){
 
 playerCards=dealCards();
@@ -476,8 +374,7 @@ $("createBtn").onclick=()=>{
 startGame();
 };
 
-// JOIN SCREEN
-
+// JOIN ROOM
 $("joinBtn").onclick=()=>{
 
 $("dashboardBox").classList.add("hidden");
@@ -507,13 +404,11 @@ $("dashboardBox").classList.remove("hidden");
 };
 
 // NEW GAME
-
 $("newGameBtn").onclick=()=>{
 startGame();
 };
 
 // EXIT ROOM
-
 $("exitGameBtn").onclick=()=>{
 
 $("gameBox").classList.add("hidden");
@@ -522,14 +417,18 @@ $("dashboardBox").classList.remove("hidden");
 };
 
 // PROFILE
-
 $("profileBtn").onclick=()=>{
 
 $("dashboardBox").classList.add("hidden");
 $("profileBox").classList.remove("hidden");
 
+const user=auth.currentUser;
+
 $("profileEmail").textContent=
-"Email: "+(auth.currentUser?.email||"");
+"Email: "+(user?.email||"");
+
+$("profilePlayerId").textContent=
+user?"Player ID: "+getPlayerID(user):"";
 
 };
 
@@ -541,7 +440,6 @@ $("dashboardBox").classList.remove("hidden");
 };
 
 // LOGOUT
-
 $("logoutBtn").onclick=async()=>{
 
 try{
@@ -553,6 +451,5 @@ alert(err.message);
 };
 
 </script>
-
 </body>
 </html>
