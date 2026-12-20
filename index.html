@@ -112,7 +112,7 @@ button{
 <h2 class="menu-title">ROOM LOBBY</h2>
 <p>Room Code</p>
 <div class="room-code" id="roomCodeText"></div>
-<h2 id="playerCount">Players: 0 / 4</h2>
+<h2 id="playerCount">Players: 0 / 6</h2>
 <div class="player-list" id="playerList"></div>
 <p id="roomMessage"></p>
 <button id="startGameBtn">DEAL MY 13 CARDS</button>
@@ -161,7 +161,7 @@ const firebaseConfig={
  projectId:"card-club-mgp-sk-9c4a7",
  storageBucket:"card-club-mgp-sk-9c4a7.firebasestorage.app",
  messagingSenderId:"1057727688755",
- appId:"1:8d5a82490ceca2cbf43346",
+ appId:"1:1057727688755:web:8d5a82490ceca2cbf43346",
  measurementId:"G-DYM228WBST"
 };
 
@@ -253,9 +253,13 @@ function listenRoom(code){
   const room=snapshot.val();
   const players=room.players||{};
   const list=Object.values(players);
-  $("playerCount").textContent="Players: "+list.length+" / "+(room.maxPlayers||4);
+  const maxPlayers=room.maxPlayers||6;
+
+  $("playerCount").textContent=
+   "Players: "+list.length+" / "+maxPlayers;
+
   $("gameRoomStatus").textContent=
-   "Room: "+code+" | Players: "+list.length+" / "+(room.maxPlayers||4);
+   "Room: "+code+" | Players: "+list.length+" / "+maxPlayers;
 
   $("playerList").innerHTML="";
   list.forEach(player=>{
@@ -292,7 +296,7 @@ async function enterRoom(code){
  }
 }
 
-// CREATE ROOM
+// CREATE ROOM - MAX 6 PLAYERS
 $("createBtn").onclick=async()=>{
  const user=auth.currentUser;
  if(!user){alert("Please login first.");return;}
@@ -310,7 +314,7 @@ $("createBtn").onclick=async()=>{
     if(current===null){
      return {
       hostUid:user.uid,
-      maxPlayers:4,
+      maxPlayers:6,
       createdAt:Date.now(),
       players:{
        [user.uid]:{
@@ -341,7 +345,7 @@ $("createBtn").onclick=async()=>{
  }
 };
 
-// JOIN ROOM
+// JOIN ROOM - MAX 6 PLAYERS
 $("joinBtn").onclick=()=>{
  $("dashboardBox").classList.add("hidden");
  $("joinBox").classList.remove("hidden");
@@ -372,10 +376,12 @@ $("confirmJoinBtn").onclick=async()=>{
    }
    const players=current.players||{};
    if(players[user.uid]) return current;
-   if(Object.keys(players).length >= (current.maxPlayers||4)){
+
+   if(Object.keys(players).length >= (current.maxPlayers||6)){
     reason="Room full hai.";
     return;
    }
+
    players[user.uid]={
     uid:user.uid,
     playerId:getPlayerID(user),
