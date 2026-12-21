@@ -51,14 +51,28 @@ body.game-active .playing-card{height:74px}body.game-active .game-actions{flex:0
 body.game-active .game-actions button{min-height:32px;padding:7px 2px;font-size:9px}body.game-active #practiceDealBtn{flex:0 0 auto}
 body.game-active #gameBox>.small{display:none!important}body.game-active #gameMessage{flex:0 0 auto;min-height:15px;margin:1px 0;font-size:10px}
 @media(orientation:landscape) and (max-height:600px){
-body.game-active main{padding:2px 5px}body.game-active #gameBox{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:18px 14px minmax(100px,1fr) 16px 84px 34px 34px 16px;align-content:stretch;gap:1px;padding:2px 5px}
-body.game-active #gameBox>h2{grid-row:1;font-size:14px;margin:0}body.game-active #gameRoomStatus{grid-row:2;font-size:9px}
-body.game-active .table-wrap{grid-row:3;min-height:0;height:100%;padding:0}body.game-active .oval-table{width:min(65vw,620px);height:100%;max-height:190px;aspect-ratio:2.3/1;border-width:5px}
-body.game-active .table-brand{top:8%;font-size:10px}body.game-active .table-center{top:53%;gap:9px}body.game-active .pile{width:39px;height:55px;font-size:9px}
-body.game-active .pile-label{font-size:8px}body.game-active .seat{font-size:8px;padding:3px 5px;min-width:48px}body.game-active .seat-cards{font-size:8px}
-body.game-active .hand-label{grid-row:4;margin:0;font-size:11px}body.game-active .card-zone{grid-row:5;min-height:0;max-height:none;height:84px;padding:4px 2px;justify-content:center}
-body.game-active .playing-card{height:72px}body.game-active .playing-card.group-start{margin-left:5px}body.game-active #handActions{grid-row:6;margin:0}
-body.game-active #practiceDealBtn{grid-row:7;margin:0;padding:4px}body.game-active #gameMessage{grid-row:8;margin:0}body.game-active #gameBox>.game-actions:last-child{display:none}
+body.game-active main{padding:env(safe-area-inset-top) 5px env(safe-area-inset-bottom)}
+body.game-active #gameBox{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:16px 12px minmax(65px,1fr) 14px 76px 30px 25px 14px 30px;align-content:stretch;gap:1px;padding:2px 5px;min-height:0;height:100%;overflow:hidden}
+body.game-active #gameBox>h2{grid-row:1;font-size:13px;margin:0;line-height:16px}
+body.game-active #gameRoomStatus{grid-row:2;font-size:8px;line-height:12px;min-height:0}
+body.game-active .table-wrap{grid-row:3;min-height:0;height:100%;padding:0;align-self:stretch}
+body.game-active .oval-table{width:min(65vw,620px);height:100%;max-height:170px;min-height:0;aspect-ratio:2.3/1;border-width:5px}
+body.game-active .table-brand{top:8%;font-size:9px}
+body.game-active .table-center{top:53%;gap:8px}
+body.game-active .pile{width:36px;height:50px;font-size:8px}
+body.game-active .pile-label{font-size:7px}
+body.game-active .seat{font-size:7px;padding:2px 4px;min-width:42px}
+body.game-active .seat-cards{font-size:7px}
+body.game-active .hand-label{grid-row:4;margin:0;font-size:10px;line-height:14px}
+body.game-active .card-zone{grid-row:5;min-height:0;max-height:none;height:76px;padding:2px;justify-content:center}
+body.game-active .playing-card{height:70px}
+body.game-active .playing-card.group-start{margin-left:5px}
+body.game-active #handActions{grid-row:6;margin:0;min-height:30px}
+body.game-active #handActions button{min-height:29px;padding:4px 1px;font-size:8px}
+body.game-active #practiceDealBtn{grid-row:7;margin:0;padding:3px;font-size:9px;min-height:23px}
+body.game-active #gameMessage{grid-row:8;margin:0;min-height:14px;font-size:9px;line-height:14px}
+body.game-active #gameBox>.game-actions:last-child{grid-row:9;display:flex!important;margin:0;min-height:30px;gap:4px}
+body.game-active #gameBox>.game-actions:last-child button{min-height:29px;padding:4px 1px;font-size:8px}
 }
 </style>
 </head>
