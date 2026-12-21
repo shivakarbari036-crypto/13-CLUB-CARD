@@ -44,11 +44,11 @@ button:disabled{opacity:.5}
 }
 .player-row{padding:7px;border-bottom:1px solid #456}
 
-/* GAME TABLE */
+/* ROYAL GREEN GAME TABLE */
 #gameBox{padding:10px 4px;overflow:hidden}
 .table-wrap{
  width:100%;display:flex;justify-content:center;
- align-items:center;padding:12px 0
+ align-items:center;padding:15px 0
 }
 .oval-table{
  position:relative;width:min(100%,690px);
@@ -95,9 +95,9 @@ button:disabled{opacity:.5}
  position:absolute;min-width:65px;max-width:29%;
  padding:5px 8px;
  border:1px solid rgba(255,220,114,.75);
- border-radius:9px;background:rgba(7,28,18,.9);
+ border-radius:9px;background:rgba(7,28,18,.95);
  color:#ffe08a;font-size:clamp(9px,2.5vw,12px);
- overflow-wrap:anywhere
+ overflow-wrap:anywhere;z-index:2
 }
 .seat-name{display:block;color:white;font-weight:bold}
 .seat-cards{display:block;color:#cfe2d4;font-size:10px}
@@ -108,35 +108,76 @@ button:disabled{opacity:.5}
 .seat-upper-left{left:15%;top:9%}
 .seat-upper-right{right:15%;top:9%}
 
-/* 13 CARDS SINGLE ROW */
+/* OVERLAPPING 13 CARDS */
+.hand-label{font-weight:bold;margin:12px 0 0}
+
 #cardArea{
- display:flex;flex-wrap:nowrap;
- justify-content:flex-start;align-items:center;
- gap:2px;padding:12px 2px;
- width:100%;overflow-x:auto;overflow-y:hidden;
- scrollbar-width:thin;touch-action:pan-x
+ display:flex;
+ flex-wrap:nowrap;
+ justify-content:flex-start;
+ align-items:flex-start;
+ width:100%;
+ min-height:112px;
+ overflow-x:auto;
+ overflow-y:hidden;
+ padding:16px 28px 18px 8px;
+ scrollbar-width:thin;
+ touch-action:pan-x;
+ -webkit-overflow-scrolling:touch;
 }
+
 .playing-card{
- flex:0 0 calc((100% - 24px)/13);
- min-width:0;max-width:43px;height:clamp(48px,14vw,64px);
- background:white;color:#111;border-radius:5px;
- display:flex;flex-direction:column;
- justify-content:center;align-items:center;
- font-weight:bold;font-size:clamp(9px,2.8vw,14px);
- border:1px solid #ddd;
- box-shadow:0 2px 4px #07150f;
- cursor:grab;touch-action:none;
- user-select:none;-webkit-user-select:none
+ position:relative;
+ flex:0 0 clamp(48px,14vw,58px);
+ width:clamp(48px,14vw,58px);
+ height:clamp(72px,21vw,88px);
+ margin-left:-25px;
+ border-radius:7px;
+ background:linear-gradient(145deg,#fff,#f0f0ed);
+ color:#111;
+ border:1px solid #bbb;
+ box-shadow:1px 3px 5px #07150f;
+ display:flex;
+ flex-direction:column;
+ align-items:flex-start;
+ justify-content:flex-start;
+ padding:5px 4px;
+ font-weight:bold;
+ font-size:13px;
+ cursor:grab;
+ user-select:none;
+ -webkit-user-select:none;
+ touch-action:none;
+ transition:transform .12s;
+}
+
+.playing-card:first-child{margin-left:0}
+
+.playing-card .rank{
+ font-size:clamp(12px,3.5vw,16px);
+ line-height:1.1
+}
+.playing-card .suit{
+ font-size:clamp(13px,3.8vw,18px);
+ line-height:1.2
 }
 .red{color:#d71920}
+
 .playing-card.selected{
+ transform:translateY(-9px);
  border:2px solid #e8bd45;
- transform:translateY(-5px)
+ z-index:30;
+ box-shadow:0 5px 12px #07150f
 }
 .playing-card.dragging{
- opacity:.65;z-index:5;cursor:grabbing
+ transform:translateY(-13px) scale(1.04);
+ opacity:.92;
+ z-index:50;
+ cursor:grabbing;
+ border:2px solid #e8bd45
 }
-.hand-label{font-weight:bold;margin:8px 0 0}
+.playing-card:active{cursor:grabbing}
+
 .game-actions{max-width:420px;margin:8px auto}
 .small{font-size:12px;color:#dce8df}
 .notice{
@@ -148,7 +189,7 @@ button:disabled{opacity:.5}
 @media(max-width:360px){
  .oval-table{border-width:6px}
  .seat{padding:4px 5px;min-width:53px}
- .playing-card{font-size:9px}
+ .playing-card{font-size:12px}
 }
 @media(orientation:landscape) and (max-height:600px){
  header{padding:6px}
@@ -158,8 +199,8 @@ button:disabled{opacity:.5}
  .table-wrap{padding:4px 0}
  .oval-table{width:min(78vh,760px);aspect-ratio:1.35/1}
  .table-brand{top:13%}
- .playing-card{height:48px}
- #cardArea{padding:5px 2px}
+ #cardArea{min-height:90px;padding-top:10px}
+ .playing-card{height:68px}
  .game-actions{display:flex;gap:8px;max-width:560px}
 }
 </style>
@@ -172,6 +213,7 @@ button:disabled{opacity:.5}
 </header>
 
 <main>
+
 <div class="card" id="loginBox">
 <h2 id="formTitle">Login</h2>
 <input id="email" type="email" placeholder="Enter Email">
@@ -183,6 +225,7 @@ button:disabled{opacity:.5}
 </div>
 
 <div id="homeBox" class="hidden">
+
 <div class="card">
 <h2>Welcome to 13 Cards Club!</h2>
 <p id="userEmail"></p>
@@ -226,30 +269,58 @@ button:disabled{opacity:.5}
 
 <div class="table-wrap">
 <div class="oval-table">
+
 <div class="table-brand">13 CARDS CLUB · MGP SK</div>
 
 <div id="tableSeats">
-<div class="seat seat-top"><span class="seat-name">PLAYER 1</span><span class="seat-cards">13 Cards</span></div>
-<div class="seat seat-upper-left"><span class="seat-name">PLAYER 2</span><span class="seat-cards">13 Cards</span></div>
-<div class="seat seat-upper-right"><span class="seat-name">PLAYER 3</span><span class="seat-cards">13 Cards</span></div>
-<div class="seat seat-left"><span class="seat-name">PLAYER 4</span><span class="seat-cards">13 Cards</span></div>
-<div class="seat seat-right"><span class="seat-name">PLAYER 5</span><span class="seat-cards">13 Cards</span></div>
-<div class="seat seat-bottom"><span class="seat-name">YOU</span><span class="seat-cards">Your Hand</span></div>
+<div class="seat seat-top">
+<span class="seat-name">PLAYER 1</span>
+<span class="seat-cards">13 Cards</span>
+</div>
+<div class="seat seat-upper-left">
+<span class="seat-name">PLAYER 2</span>
+<span class="seat-cards">13 Cards</span>
+</div>
+<div class="seat seat-upper-right">
+<span class="seat-name">PLAYER 3</span>
+<span class="seat-cards">13 Cards</span>
+</div>
+<div class="seat seat-left">
+<span class="seat-name">PLAYER 4</span>
+<span class="seat-cards">13 Cards</span>
+</div>
+<div class="seat seat-right">
+<span class="seat-name">PLAYER 5</span>
+<span class="seat-cards">13 Cards</span>
+</div>
+<div class="seat seat-bottom">
+<span class="seat-name">YOU</span>
+<span class="seat-cards">Your Hand</span>
+</div>
 </div>
 
 <div class="table-center">
 <div class="pile back">DECK</div>
 <div class="pile">♠<br>PILE</div>
 </div>
+
 </div>
 </div>
 
 <p class="hand-label">आपके 13 कार्ड</p>
 <div id="cardArea"></div>
 
-<button id="practiceDealBtn" class="hidden">PRACTICE: DEAL AGAIN</button>
+<button id="practiceDealBtn" class="hidden">
+PRACTICE: DEAL AGAIN
+</button>
+
 <button id="sortBtn">SORT CARDS</button>
-<p class="small">पत्तों को उंगली से पकड़कर अपनी पसंद की जगह रखें। SORT से पत्ते सूट और क्रम में लगेंगे।</p>
+
+<p class="small">
+कार्ड को दबाकर ऊपर उठाएँ और उंगली से खींचकर दूसरी जगह रखें।
+SORT से पत्ते क्रम में लगेंगे।
+</p>
+
 <p id="gameMessage"></p>
 
 <div class="game-actions">
@@ -264,11 +335,14 @@ button:disabled{opacity:.5}
 <p class="player-id" id="profilePlayerId"></p>
 <button class="secondary" id="profileBackBtn">BACK</button>
 </div>
+
 </div>
 </main>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
 import {
  getAuth,createUserWithEmailAndPassword,
@@ -295,6 +369,7 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getDatabase(app);
+
 const $=id=>document.getElementById(id);
 
 const ROOM_KEY="mgpsk_13cards_active_room";
@@ -303,6 +378,7 @@ let isRegister=false;
 let playerCards=[];
 let currentRoomCode=null;
 let roomListener=null;
+let listeningRoomCode=null;
 let practiceMode=false;
 
 function getPlayerID(user){
@@ -318,6 +394,7 @@ function showDashboard(user){
  $("homeBox").classList.remove("hidden");
  $("userEmail").textContent="Login: "+(user.email||"");
  $("playerId").textContent="Player ID: "+getPlayerID(user);
+
  $("resumeBtn").classList.toggle(
   "hidden",!localStorage.getItem(ROOM_KEY)
  );
@@ -349,10 +426,11 @@ $("mainBtn").onclick=async()=>{
  msg("Please wait...");
 
  try{
-  if(isRegister)
+  if(isRegister){
    await createUserWithEmailAndPassword(auth,email,password);
-  else
+  }else{
    await signInWithEmailAndPassword(auth,email,password);
+  }
  }catch(err){
   msg(err.message);
  }
@@ -375,25 +453,80 @@ $("forgotBtn").onclick=async()=>{
 };
 
 onAuthStateChanged(auth,user=>{
- if(user)showDashboard(user);
- else{
-  if(currentRoomCode)stopRoomListener();
+ if(user){
+  showDashboard(user);
+ }else{
+  stopRoomListener();
   currentRoomCode=null;
   showLogin();
  }
 });
 
 function stopRoomListener(){
- if(roomListener&&currentRoomCode){
-  off(ref(db,"rooms/"+currentRoomCode),"value",roomListener);
+ if(roomListener&&listeningRoomCode){
+  off(ref(db,"rooms/"+listeningRoomCode),"value",roomListener);
  }
  roomListener=null;
+ listeningRoomCode=null;
 }
+
+/* PLAYER SEATS */
+
+function renderTableSeats(players){
+ const area=$("tableSeats");
+ area.innerHTML="";
+
+ const user=auth.currentUser;
+
+ const positions=[
+  "seat-top",
+  "seat-upper-left",
+  "seat-upper-right",
+  "seat-left",
+  "seat-right",
+  "seat-bottom"
+ ];
+
+ let others=players.filter(p=>p.uid!==user?.uid);
+ let me=players.find(p=>p.uid===user?.uid);
+
+ if(me){
+  const div=document.createElement("div");
+  div.className="seat seat-bottom";
+  const name=document.createElement("span");
+  name.className="seat-name";
+  name.textContent="YOU";
+  const count=document.createElement("span");
+  count.className="seat-cards";
+  count.textContent="Your Hand";
+  div.append(name,count);
+  area.appendChild(div);
+ }
+
+ others.forEach((p,index)=>{
+  const div=document.createElement("div");
+  div.className="seat "+positions[index%5];
+
+  const name=document.createElement("span");
+  name.className="seat-name";
+  name.textContent=p.playerId||("PLAYER "+(index+1));
+
+  const count=document.createElement("span");
+  count.className="seat-cards";
+  count.textContent="13 Cards";
+
+  div.append(name,count);
+  area.appendChild(div);
+ });
+}
+
+/* ROOM LISTENER */
 
 function listenRoom(code){
  stopRoomListener();
 
  const roomRef=ref(db,"rooms/"+code);
+ listeningRoomCode=code;
 
  roomListener=snapshot=>{
   if(!snapshot.exists()){
@@ -421,6 +554,8 @@ function listenRoom(code){
     (player.uid===room.hostUid?" (Host)":"");
    $("playerList").appendChild(row);
   });
+
+  renderTableSeats(players);
 
   if(room.game&&room.game.started){
    $("roomMessage").textContent="इस डील के पत्ते पहले से तय हैं।";
@@ -508,6 +643,8 @@ async function addOrRestorePlayer(code,user){
  await enterRoom(code);
 }
 
+/* CREATE ROOM */
+
 $("createBtn").onclick=async()=>{
  const user=auth.currentUser;
 
@@ -567,6 +704,8 @@ $("createBtn").onclick=async()=>{
  }
 };
 
+/* RESUME ROOM */
+
 $("resumeBtn").onclick=async()=>{
  const code=localStorage.getItem(ROOM_KEY);
  const user=auth.currentUser;
@@ -585,6 +724,8 @@ $("resumeBtn").onclick=async()=>{
   $("resumeBtn").disabled=false;
  }
 };
+
+/* JOIN ROOM */
 
 $("joinBtn").onclick=()=>{
  $("dashboardBox").classList.add("hidden");
@@ -624,7 +765,7 @@ $("cancelJoinBtn").onclick=()=>{
  $("dashboardBox").classList.remove("hidden");
 };
 
-/* TWO DECKS + TWO JOKERS */
+/* TWO DECKS AND TWO JOKERS */
 
 const suits=["♥","♦","♣","♠"];
 const ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
@@ -653,13 +794,13 @@ function shuffleDeck(deck){
  return deck;
 }
 
-/* DISPLAY AND DRAG CARDS */
+/* DISPLAY OVERLAPPING CARDS */
 
 function displayCards(cards){
  const area=$("cardArea");
  area.innerHTML="";
 
- cards.forEach(card=>{
+ cards.forEach((card,index)=>{
   const item=document.createElement("div");
   item.className="playing-card";
 
@@ -668,13 +809,14 @@ function displayCards(cards){
   }
 
   const rank=document.createElement("div");
-  const suit=document.createElement("div");
-
+  rank.className="rank";
   rank.textContent=card.rank;
+
+  const suit=document.createElement("div");
+  suit.className="suit";
   suit.textContent=card.suit;
 
-  item.appendChild(rank);
-  item.appendChild(suit);
+  item.append(rank,suit);
   item._card=card;
 
   let startX=0;
@@ -700,6 +842,7 @@ function displayCards(cards){
    if(!dragging&&(Math.abs(dx)>5||Math.abs(dy)>5)){
     dragging=true;
     item.classList.add("dragging");
+    item.classList.remove("selected");
    }
 
    if(!dragging)return;
@@ -708,17 +851,27 @@ function displayCards(cards){
     ...area.querySelectorAll(".playing-card")
    ].filter(el=>el!==item);
 
-   const target=siblings.find(el=>{
-    const r=el.getBoundingClientRect();
+   if(!siblings.length)return;
 
-    return e.clientX>=r.left&&e.clientX<=r.right&&
-           e.clientY>=r.top&&e.clientY<=r.bottom;
+   let target=null;
+   let nearest=Infinity;
+
+   siblings.forEach(el=>{
+    const rect=el.getBoundingClientRect();
+    const center=rect.left+rect.width/2;
+    const distance=Math.abs(e.clientX-center);
+
+    if(distance<nearest){
+     nearest=distance;
+     target=el;
+    }
    });
 
    if(target){
-    const r=target.getBoundingClientRect();
+    const rect=target.getBoundingClientRect();
+    const center=rect.left+rect.width/2;
 
-    if(e.clientX<r.left+r.width/2){
+    if(e.clientX<center){
      area.insertBefore(item,target);
     }else{
      area.insertBefore(item,target.nextSibling);
@@ -740,8 +893,7 @@ function displayCards(cards){
      ...area.querySelectorAll(".playing-card")
     ].map(el=>el._card);
 
-    $("gameMessage").textContent=
-     "कार्ड की जगह बदल दी गई।";
+    $("gameMessage").textContent="कार्ड की जगह बदल दी गई।";
    }else{
     item.classList.toggle("selected");
    }
@@ -786,6 +938,7 @@ $("practiceBtn").onclick=()=>{
 
  $("gameBox").classList.remove("hidden");
  $("practiceDealBtn").classList.remove("hidden");
+
  $("backToLobbyBtn").textContent="BACK TO DASHBOARD";
 
  dealPractice();
@@ -933,6 +1086,8 @@ $("backToLobbyBtn").onclick=()=>{
  $("gameBox").classList.add("hidden");
  $("roomLobbyBox").classList.remove("hidden");
 };
+
+/* LEAVE ROOM */
 
 async function leaveRoom(){
  const user=auth.currentUser;
