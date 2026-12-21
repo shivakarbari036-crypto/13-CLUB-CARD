@@ -100,7 +100,7 @@ button:disabled{opacity:.5}
  z-index:100;border:2px solid #e8bd45
 }
 
-/* COMPACT BUTTONS UNDER CARDS */
+/* BUTTONS */
 .game-actions{
  width:100%;max-width:100%;margin:7px auto;
  display:flex;gap:5px;align-items:center;justify-content:center;
@@ -114,7 +114,7 @@ button:disabled{opacity:.5}
 .small{font-size:12px;color:#dce8df}
 .notice{font-size:12px;line-height:1.5;color:#dce8df;text-align:left;background:#10251c;padding:10px;border-radius:8px}
 
-/* FIXED GAME SCREEN: PAGE DOES NOT MOVE OR ZOOM */
+/* FULL SCREEN GAME */
 body.game-active{
  position:fixed;
  inset:0;
@@ -123,7 +123,7 @@ body.game-active{
  height:100dvh;
  overflow:hidden;
  overscroll-behavior:none;
- touch-action:none;
+ touch-action:pan-x;
 }
 body.game-active header{display:none}
 body.game-active main{
@@ -134,66 +134,142 @@ body.game-active main{
  height:100vh;
  height:100dvh;
  margin:0;
- padding:8px 5px;
+ padding:env(safe-area-inset-top) 5px env(safe-area-inset-bottom);
  overflow:hidden;
 }
+body.game-active #homeBox{
+ width:100%;
+ height:100%;
+ margin:0;
+ padding:0;
+}
+
+/* WELCOME, DASHBOARD AND OTHER BOXES HIDE */
+body.game-active #homeBox>:not(#gameBox){
+ display:none!important;
+}
+
+/* GAME FITS PHONE SCREEN */
 body.game-active #gameBox{
  display:flex;
  flex-direction:column;
  align-items:stretch;
+ justify-content:flex-start;
  width:100%;
  height:100%;
  min-height:0;
  margin:0;
- padding:5px 4px;
+ padding:4px;
  overflow:hidden;
- touch-action:none;
-}
-body.game-active #gameBox>h2{
- flex:0 0 auto;
- margin:3px 0;
-}
-body.game-active #gameRoomStatus{
- flex:0 0 auto;
- margin:2px 0;
-}
-body.game-active .table-wrap{
- flex:0 0 auto;
- padding:5px 0;
-}
-body.game-active .oval-table{
- width:min(100%,560px);
- max-height:35vh;
-}
-body.game-active .hand-label{
- flex:0 0 auto;
- margin:5px 0;
-}
-body.game-active .card-zone{
- flex:0 0 auto;
- min-height:112px;
- max-height:125px;
- overflow-x:auto;
- overflow-y:hidden;
+ border-radius:0;
+ gap:0;
  touch-action:pan-x;
 }
+
+/* GAME TITLE */
+body.game-active #gameBox>h2{
+ flex:0 0 auto;
+ margin:2px 0 3px;
+ padding:2px;
+ font-size:19px;
+}
+
+/* ROOM STATUS */
+body.game-active #gameRoomStatus{
+ flex:0 0 auto;
+ margin:1px 0 3px;
+ min-height:14px;
+ font-size:10px;
+}
+
+/* TABLE SIZE CONTROL */
+body.game-active .table-wrap{
+ flex:0 0 auto;
+ width:100%;
+ padding:3px 0;
+}
+body.game-active .oval-table{
+ width:min(100%,440px);
+ height:clamp(145px,27dvh,220px);
+ aspect-ratio:auto;
+ flex:0 0 auto;
+ border-width:7px;
+}
+
+/* CARD LABEL */
+body.game-active .hand-label{
+ flex:0 0 auto;
+ margin:4px 0;
+ font-size:13px;
+}
+
+/* CARD ROW */
+body.game-active .card-zone{
+ flex:0 0 112px;
+ min-height:112px;
+ max-height:112px;
+ overflow-x:auto;
+ overflow-y:hidden;
+ padding:10px 10px 8px 7px;
+ touch-action:pan-x;
+}
+
+/* KEEP CARD SIZE */
+body.game-active .playing-card{
+ flex:0 0 58px;
+ width:58px;
+ height:88px;
+ margin-left:-28px;
+ padding:5px 4px;
+}
+
+/* GROUP GAP */
+body.game-active .playing-card.group-start{
+ margin-left:10px;
+}
+
+/* ACTION BUTTONS */
 body.game-active .game-actions{
  flex:0 0 auto;
- margin:5px auto;
+ width:100%;
+ margin:4px auto;
+ gap:5px;
 }
-body.game-active #gameBox>.small{
+body.game-active .game-actions button{
+ min-height:35px;
+ padding:8px 2px;
+ font-size:10px;
+}
+
+/* PRACTICE DEAL BUTTON */
+body.game-active #practiceDealBtn{
  flex:0 0 auto;
+ width:100%;
  margin:3px 0;
+ padding:8px;
+ font-size:11px;
 }
+
+/* HIDE LONG INSTRUCTIONS TO SAVE SPACE */
+body.game-active #gameBox>.small{
+ display:none!important;
+}
+
+/* GAME MESSAGE */
 body.game-active #gameMessage{
  flex:0 0 auto;
+ min-height:17px;
  margin:2px 0;
+ font-size:11px;
 }
+
+/* BACK AND EXIT BUTTONS */
 body.game-active #backToLobbyBtn,
 body.game-active #exitGameBtn{
  touch-action:manipulation;
 }
 
+/* SMALL PHONE */
 @media(max-width:360px){
  header{padding:8px}
  header h1{font-size:21px}
@@ -208,7 +284,13 @@ body.game-active #exitGameBtn{
  .card-zone{min-height:112px;padding-top:12px}
  .game-actions{gap:4px}
  .game-actions button{font-size:9px;padding:10px 2px}
+
+ body.game-active .oval-table{
+  height:clamp(135px,25dvh,195px);
+ }
 }
+
+/* LANDSCAPE PHONE */
 @media(orientation:landscape) and (max-height:600px){
  header{padding:6px}header h1{font-size:19px}
  main{max-width:100%;margin:4px auto;padding:4px}
@@ -217,7 +299,16 @@ body.game-active #exitGameBtn{
  .table-brand{top:13%}
  .card-zone{min-height:105px;padding-top:8px}
  .playing-card{height:76px}
- body.game-active .oval-table{width:min(65vh,760px);max-height:40vh}
+ body.game-active .oval-table{
+  width:min(65vh,760px);
+  height:35dvh;
+ }
+ body.game-active .card-zone{
+  flex-basis:100px;
+  min-height:100px;
+  max-height:100px;
+ }
+ body.game-active .playing-card{height:76px}
 }
 </style>
 </head>
@@ -810,7 +901,6 @@ $("practiceBtn").onclick=()=>{
  $("gameBox").classList.remove("hidden");
  setGameScreen(true);
  $("practiceDealBtn").classList.remove("hidden");
- $("backToLobbyBtn").textContent="BACK TO DASHBOARD";
  dealPractice();
 };
 $("practiceDealBtn").onclick=dealPractice;
