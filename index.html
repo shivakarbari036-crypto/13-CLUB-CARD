@@ -3,12 +3,16 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>13 Cards Club - MGP SK</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10251c;color:white;font-family:Arial,sans-serif;text-align:center}
+html,body{
+ margin:0;width:100%;min-height:100%;
+ overscroll-behavior:none;
+}
+body{background:#10251c;color:white;font-family:Arial,sans-serif;text-align:center}
 header{background:#174b32;padding:12px}
 h1{margin:5px;font-size:25px}
 main{max-width:760px;margin:15px auto;padding:8px}
@@ -77,8 +81,6 @@ button:disabled{opacity:.5}
  touch-action:none;transition:transform .1s;z-index:1;
 }
 .playing-card:first-child{margin-left:0}
-
-/* GROUP START: SMALL GAP, SAME ROW */
 .playing-card.group-start{margin-left:12px}
 .playing-card.in-group{
  border:2px solid #d6a832;
@@ -112,6 +114,86 @@ button:disabled{opacity:.5}
 .small{font-size:12px;color:#dce8df}
 .notice{font-size:12px;line-height:1.5;color:#dce8df;text-align:left;background:#10251c;padding:10px;border-radius:8px}
 
+/* FIXED GAME SCREEN: PAGE DOES NOT MOVE OR ZOOM */
+body.game-active{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100vh;
+ height:100dvh;
+ overflow:hidden;
+ overscroll-behavior:none;
+ touch-action:none;
+}
+body.game-active header{display:none}
+body.game-active main{
+ position:fixed;
+ inset:0;
+ width:100%;
+ max-width:none;
+ height:100vh;
+ height:100dvh;
+ margin:0;
+ padding:8px 5px;
+ overflow:hidden;
+}
+body.game-active #gameBox{
+ display:flex;
+ flex-direction:column;
+ align-items:stretch;
+ width:100%;
+ height:100%;
+ min-height:0;
+ margin:0;
+ padding:5px 4px;
+ overflow:hidden;
+ touch-action:none;
+}
+body.game-active #gameBox>h2{
+ flex:0 0 auto;
+ margin:3px 0;
+}
+body.game-active #gameRoomStatus{
+ flex:0 0 auto;
+ margin:2px 0;
+}
+body.game-active .table-wrap{
+ flex:0 0 auto;
+ padding:5px 0;
+}
+body.game-active .oval-table{
+ width:min(100%,560px);
+ max-height:35vh;
+}
+body.game-active .hand-label{
+ flex:0 0 auto;
+ margin:5px 0;
+}
+body.game-active .card-zone{
+ flex:0 0 auto;
+ min-height:112px;
+ max-height:125px;
+ overflow-x:auto;
+ overflow-y:hidden;
+ touch-action:pan-x;
+}
+body.game-active .game-actions{
+ flex:0 0 auto;
+ margin:5px auto;
+}
+body.game-active #gameBox>.small{
+ flex:0 0 auto;
+ margin:3px 0;
+}
+body.game-active #gameMessage{
+ flex:0 0 auto;
+ margin:2px 0;
+}
+body.game-active #backToLobbyBtn,
+body.game-active #exitGameBtn{
+ touch-action:manipulation;
+}
+
 @media(max-width:360px){
  header{padding:8px}
  header h1{font-size:21px}
@@ -135,6 +217,7 @@ button:disabled{opacity:.5}
  .table-brand{top:13%}
  .card-zone{min-height:105px;padding-top:8px}
  .playing-card{height:76px}
+ body.game-active .oval-table{width:min(65vh,760px);max-height:40vh}
 }
 </style>
 </head>
@@ -276,11 +359,18 @@ let practiceMode=false;
 let dragCard=null;
 let dragStartX=0,dragStartY=0,dragMoved=false;
 let dragTargetGroup=null;
+let dragPointerId=null;
+
+/* GAME SCREEN LOCK */
+function setGameScreen(active){
+ document.body.classList.toggle("game-active",active);
+}
 
 function getPlayerID(user){return "MGP-"+user.uid.toUpperCase()}
 function msg(text){$("message").textContent=text}
 
 function showDashboard(user){
+ setGameScreen(false);
  $("loginBox").classList.add("hidden");
  $("homeBox").classList.remove("hidden");
  $("userEmail").textContent="Login: "+(user.email||"");
@@ -288,6 +378,7 @@ function showDashboard(user){
  $("resumeBtn").classList.toggle("hidden",!localStorage.getItem(ROOM_KEY));
 }
 function showLogin(){
+ setGameScreen(false);
  $("homeBox").classList.add("hidden");
  $("loginBox").classList.remove("hidden");
 }
@@ -380,6 +471,7 @@ function listenRoom(code){
 async function enterRoom(code){
  currentRoomCode=code;practiceMode=false;
  localStorage.setItem(ROOM_KEY,code);
+ setGameScreen(false);
  ["dashboardBox","joinBox","profileBox","gameBox"].forEach(id=>$(id).classList.add("hidden"));
  $("roomLobbyBox").classList.remove("hidden");
  $("roomCodeText").textContent=code;
@@ -593,7 +685,7 @@ $("sortBtn").onclick=()=>{
  $("gameMessage").textContent="बिना ग्रुप वाले कार्ड क्रम में लग गए।";
 };
 
-/* DRAG CARDS WITHIN THE SAME LINE */
+/* DRAG CARDS: ONLY THE SELECTED CARD MOVES */
 const arrangement=$("gameBox");
 
 arrangement.addEventListener("pointerdown",e=>{
@@ -601,15 +693,20 @@ arrangement.addEventListener("pointerdown",e=>{
  if(!card)return;
  if(e.pointerType==="mouse"&&e.button!==0)return;
 
+ e.preventDefault();
+
  dragCard=card;
+ dragPointerId=e.pointerId;
  dragStartX=e.clientX;
  dragStartY=e.clientY;
  dragMoved=false;
  dragTargetGroup=card.dataset.groupId||null;
+
+ try{card.setPointerCapture(e.pointerId)}catch(err){}
 });
 
 document.addEventListener("pointermove",e=>{
- if(!dragCard)return;
+ if(!dragCard||e.pointerId!==dragPointerId)return;
 
  const dx=e.clientX-dragStartX;
  const dy=e.clientY-dragStartY;
@@ -663,8 +760,8 @@ document.addEventListener("pointermove",e=>{
  }
 },{passive:false});
 
-document.addEventListener("pointerup",()=>{
- if(!dragCard)return;
+document.addEventListener("pointerup",e=>{
+ if(!dragCard||e.pointerId!==dragPointerId)return;
 
  dragCard.classList.remove("dragging");
 
@@ -679,10 +776,11 @@ document.addEventListener("pointerup",()=>{
  dragCard=null;
  dragMoved=false;
  dragTargetGroup=null;
+ dragPointerId=null;
 });
 
-document.addEventListener("pointercancel",()=>{
- if(dragCard){
+document.addEventListener("pointercancel",e=>{
+ if(dragCard&&e.pointerId===dragPointerId){
   dragCard.classList.remove("dragging");
   syncCardState();
   renderArrangement();
@@ -690,6 +788,7 @@ document.addEventListener("pointercancel",()=>{
  dragCard=null;
  dragMoved=false;
  dragTargetGroup=null;
+ dragPointerId=null;
 });
 
 /* PRACTICE GAME */
@@ -709,6 +808,7 @@ $("practiceBtn").onclick=()=>{
  practiceMode=true;currentRoomCode=null;stopRoomListener();
  ["dashboardBox","joinBox","roomLobbyBox","profileBox"].forEach(id=>$(id).classList.add("hidden"));
  $("gameBox").classList.remove("hidden");
+ setGameScreen(true);
  $("practiceDealBtn").classList.remove("hidden");
  $("backToLobbyBtn").textContent="BACK TO DASHBOARD";
  dealPractice();
@@ -755,6 +855,7 @@ async function loadOrDealCards(){
 
   $("roomLobbyBox").classList.add("hidden");
   $("gameBox").classList.remove("hidden");
+  setGameScreen(true);
   $("practiceDealBtn").classList.add("hidden");
   $("backToLobbyBtn").textContent="BACK TO ROOM";
   $("gameRoomStatus").textContent="Room: "+code+" | Players: "+players.length+" / 6";
@@ -769,6 +870,7 @@ async function loadOrDealCards(){
 $("startGameBtn").onclick=loadOrDealCards;
 
 $("backToLobbyBtn").onclick=()=>{
+ setGameScreen(false);
  if(practiceMode){
   practiceMode=false;
   $("gameBox").classList.add("hidden");
@@ -794,6 +896,7 @@ async function leaveRoom(){
   alert("Leave Room Error: "+err.message);
  }
 
+ setGameScreen(false);
  stopRoomListener();
  currentRoomCode=null;
  localStorage.removeItem(ROOM_KEY);
@@ -806,6 +909,7 @@ $("leaveRoomBtn").onclick=leaveRoom;
 
 $("exitGameBtn").onclick=()=>{
  if(practiceMode){
+  setGameScreen(false);
   practiceMode=false;
   resetGroups();
   $("gameBox").classList.add("hidden");
@@ -830,6 +934,7 @@ $("profileBackBtn").onclick=()=>{
 /* LOGOUT */
 $("logoutBtn").onclick=async()=>{
  if(currentRoomCode)await leaveRoom();
+ setGameScreen(false);
  try{await signOut(auth)}catch(err){alert(err.message)}
 };
 </script>
