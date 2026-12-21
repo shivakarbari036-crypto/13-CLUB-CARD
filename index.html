@@ -66,7 +66,7 @@ button:disabled{opacity:.5}
  flex:0 0 clamp(58px,17vw,68px);
  width:clamp(58px,17vw,68px);
  height:clamp(88px,26vw,98px);
- margin-left:-42px;
+ margin-left:-28px;
  border-radius:7px;
  background:linear-gradient(145deg,#fff,#f0f0ed);
  color:#111;border:1px solid #bbb;
@@ -120,7 +120,7 @@ button:disabled{opacity:.5}
  .seat{padding:4px 5px;min-width:53px}
  .playing-card{
   flex-basis:58px;width:58px;height:88px;
-  margin-left:-42px;padding:5px 4px
+  margin-left:-28px;padding:5px 4px
  }
  .playing-card.group-start{margin-left:10px}
  .card-zone{min-height:112px;padding-top:12px}
@@ -268,9 +268,6 @@ const $=id=>document.getElementById(id);
 
 const ROOM_KEY="mgpsk_13cards_active_room";
 let isRegister=false;
-
-/* Every card stays in one common row.
-   groupId=null means an ungrouped card. */
 let handItems=[];
 let currentRoomCode=null;
 let roomListener=null;
@@ -654,8 +651,6 @@ document.addEventListener("pointermove",e=>{
  });
 
  if(closest){
-  /* Dropping onto a grouped card joins that group.
-     Dropping onto an ungrouped card removes group membership. */
   dragTargetGroup=closest.dataset.groupId||null;
   dragCard.dataset.groupId=dragTargetGroup||"";
 
