@@ -51,8 +51,8 @@ body.game-active .playing-card{height:74px}body.game-active .game-actions{flex:0
 body.game-active .game-actions button{min-height:32px;padding:7px 2px;font-size:9px}body.game-active #practiceDealBtn{flex:0 0 auto}
 body.game-active #gameBox>.small{display:none!important}body.game-active #gameMessage{flex:0 0 auto;min-height:15px;margin:1px 0;font-size:10px}
 @media(orientation:landscape) and (max-height:600px){
-body.game-active main{padding:env(safe-area-inset-top) 5px env(safe-area-inset-bottom)}
-body.game-active #gameBox{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:16px 12px minmax(65px,1fr) 14px 76px 30px 25px 14px 30px;align-content:stretch;gap:1px;padding:2px 5px;min-height:0;height:100%;overflow:hidden}
+body.game-active main{padding:env(safe-area-inset-top) 5px env(safe-area-inset-bottom);height:100dvh}
+body.game-active #gameBox{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:16px 12px minmax(55px,1fr) 14px 72px 29px 22px 14px;align-content:stretch;gap:1px;padding:2px 5px 42px;min-height:0;height:100%;overflow:hidden}
 body.game-active #gameBox>h2{grid-row:1;font-size:13px;margin:0;line-height:16px}
 body.game-active #gameRoomStatus{grid-row:2;font-size:8px;line-height:12px;min-height:0}
 body.game-active .table-wrap{grid-row:3;min-height:0;height:100%;padding:0;align-self:stretch}
@@ -71,8 +71,8 @@ body.game-active #handActions{grid-row:6;margin:0;min-height:30px}
 body.game-active #handActions button{min-height:29px;padding:4px 1px;font-size:7px}
 body.game-active #practiceDealBtn{grid-row:7;margin:0;padding:3px;font-size:9px;min-height:23px}
 body.game-active #gameMessage{grid-row:8;margin:0;min-height:14px;font-size:9px;line-height:14px}
-body.game-active #gameBox>.game-actions:last-child{grid-row:9;display:flex!important;margin:0;min-height:30px;gap:4px}
-body.game-active #gameBox>.game-actions:last-child button{min-height:29px;padding:4px 1px;font-size:8px}
+body.game-active #gameBox>.game-actions:last-child{position:fixed;left:5px;right:5px;bottom:calc(env(safe-area-inset-bottom) + 2px);z-index:9999;display:flex!important;width:auto;margin:0;min-height:34px;padding:3px 4px;gap:4px;background:#10251c;border:1px solid rgba(255,220,114,.45);border-radius:8px;box-shadow:0 -3px 12px rgba(0,0,0,.35)}
+body.game-active #gameBox>.game-actions:last-child button{flex:1 1 0;min-width:0;min-height:29px;padding:4px 1px;font-size:8px;margin:0}
 }
 </style>
 </head>
