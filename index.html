@@ -31,12 +31,8 @@ button:disabled{opacity:.45}
 .oval-table{
  position:relative;width:min(100%,690px);aspect-ratio:1.62/1;
  border-radius:50%;border:8px solid #c99b32;
- background:radial-gradient(ellipse at center,#26714b 0%,#174b32 65%,#103522 100%);
- box-shadow:inset 0 0 0 4px #f2d477,inset 0 0 24px #071a11,0 8px 22px #07150f;
-}
-.oval-table:before{
- content:"";position:absolute;inset:7px;border:1px solid rgba(255,220,114,.55);
- border-radius:50%;pointer-events:none
+ background:#1b5b3a;
+ box-shadow:0 8px 22px #07150f;
 }
 .table-brand{
  position:absolute;left:50%;top:13%;transform:translateX(-50%);
@@ -146,6 +142,7 @@ body.game-active .oval-table{
  width:min(100%,440px);height:clamp(130px,27dvh,210px);
  aspect-ratio:auto;flex:0 0 auto;border-width:6px
 }
+body.game-active .table-brand{top:9%;font-size:10px}
 body.game-active .hand-label{flex:0 0 auto;margin:3px 0;font-size:12px}
 body.game-active .card-zone{
  flex:0 0 103px;min-height:103px;max-height:103px;
@@ -194,7 +191,7 @@ body.game-active #exitGameBtn{touch-action:manipulation}
  }
  body.game-active .playing-card{height:82px;flex-basis:54px;width:54px}
  body.game-active .playing-card.group-start{margin-left:8px}
- body.game-active .game-actions:nth-of-type(1){grid-row:6;margin:0}
+ body.game-active #handActions{grid-row:6;margin:0}
  body.game-active #practiceDealBtn{grid-row:7;margin:0;padding:4px}
  body.game-active #gameMessage{grid-row:8;margin:0}
  body.game-active #gameBox>.game-actions:last-child{display:none}
@@ -266,7 +263,7 @@ body.game-active #exitGameBtn{touch-action:manipulation}
 </div>
 <p class="hand-label">आपके कार्ड</p>
 <div id="cardArea" class="card-zone" data-zone="hand"></div>
-<div class="game-actions">
+<div class="game-actions" id="handActions">
  <button id="makeGroupBtn">MAKE GROUP</button>
  <button id="sortBtn" class="secondary">SORT</button>
  <button id="clearSelectBtn" class="secondary">CLEAR</button>
