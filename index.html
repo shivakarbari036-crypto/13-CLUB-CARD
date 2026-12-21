@@ -124,12 +124,11 @@ $("confirmJoinBtn").onclick=async()=>{
  if(!user){$("joinMessage").textContent="Please login first.";return}
  $("confirmJoinBtn").disabled=true;$("joinMessage").textContent="Checking room...";
  try{
-  const roomRef=ref(db,"rooms/"+code);
-  const roomSnapshot=await get(roomRef);
+  const roomRef=ref(db,"rooms/"+code),roomSnapshot=await get(roomRef);
   if(!roomSnapshot.exists()){$("joinMessage").textContent="Room nahi mila. Code dobara check karein.";return}
-  const room=roomSnapshot.val();
-  const playersNow=room.players||{};
+  const room=roomSnapshot.val(),playersNow=room.players||{};
   if(playersNow[user.uid]){await enterRoom(code);return}
+  if(room.game&&room.game.started){$("joinMessage").textContent="Game shuru ho chuka hai. Is room mein ab join nahi kar sakte.";return}
   const playersRef=ref(db,"rooms/"+code+"/players");
   const result=await runTransaction(playersRef,currentPlayers=>{
    const players=currentPlayers||{};
@@ -139,23 +138,47 @@ $("confirmJoinBtn").onclick=async()=>{
    return players;
   });
   const finalPlayers=result.snapshot.val()||{};
-  if(!result.committed&&!finalPlayers[user.uid]){
-   $("joinMessage").textContent=Object.keys(finalPlayers).length>=(room.maxPlayers||6)?"Room full hai.":"Room join nahi ho paya. Dobara try karein.";
-   return;
-  }
+  if(!result.committed&&!finalPlayers[user.uid]){$("joinMessage").textContent=Object.keys(finalPlayers).length>=(room.maxPlayers||6)?"Room full hai.":"Room join nahi ho paya. Dobara try karein.";return}
   await enterRoom(code);
- }catch(err){
-  $("joinMessage").textContent="Join Error: "+(err.message||"Firebase connection error");
- }
+ }catch(err){$("joinMessage").textContent="Join Error: "+(err.message||"Firebase connection error")}
  finally{$("confirmJoinBtn").disabled=false}
 };
 $("cancelJoinBtn").onclick=()=>{$("joinBox").classList.add("hidden");$("dashboardBox").classList.remove("hidden")};
 const suits=["♥","♦","♣","♠"],ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
 function createDeck(){let deck=[];for(let d=0;d<2;d++){suits.forEach(suit=>ranks.forEach(rank=>deck.push({suit,rank})));deck.push({suit:"★",rank:"JOKER"})}return deck}
 function shuffleDeck(deck){for(let i=deck.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}return deck}
-function dealCards(){return shuffleDeck(createDeck()).splice(0,13)}
+function makeDeal(players){
+ const deck=shuffleDeck(createDeck()),hands={};
+ players.forEach((player,index)=>{hands[player.uid]=deck.slice(index*13,index*13+13)});
+ return {started:true,startedAt:Date.now(),playerUids:players.map(p=>p.uid),hands};
+}
 function displayCards(cards){const area=$("cardArea");area.innerHTML="";cards.forEach(card=>{const item=document.createElement("div");item.className="playing-card";if(card.suit==="♥"||card.suit==="♦")item.classList.add("red");const rank=document.createElement("div"),suit=document.createElement("div");rank.textContent=card.rank;suit.textContent=card.suit;item.appendChild(rank);item.appendChild(suit);item.onclick=()=>item.classList.toggle("selected");area.appendChild(item)})}
-$("startGameBtn").onclick=()=>{playerCards=dealCards();displayCards(playerCards);$("roomLobbyBox").classList.add("hidden");$("gameBox").classList.remove("hidden");$("gameMessage").textContent="Your 13 demo cards are ready."};
+async function loadOrDealCards(){
+ const user=auth.currentUser,code=currentRoomCode;
+ if(!user||!code){$("gameMessage").textContent="Room se connection nahi hai.";return}
+ $("startGameBtn").disabled=true;$("gameMessage").textContent="Firebase se cards load ho rahe hain...";
+ try{
+  const roomRef=ref(db,"rooms/"+code),roomSnap=await get(roomRef);
+  if(!roomSnap.exists())throw new Error("Room nahi mila.");
+  const room=roomSnap.val(),playersObject=room.players||{},players=Object.values(playersObject);
+  if(players.length<2){$("gameMessage").textContent="Deal ke liye kam se kam 2 players chahiye.";return}
+  if(players.length>6)throw new Error("Room mein 6 se zyada players hain.");
+  const gameRef=ref(db,"rooms/"+code+"/game");
+  const result=await runTransaction(gameRef,currentGame=>{
+   if(currentGame!==null)return;
+   return makeDeal(players);
+  });
+  const game=result.snapshot.val();
+  if(!game||!game.started)throw new Error("Cards deal nahi ho paaye. Dobara try karein.");
+  const myHand=game.hands&&game.hands[user.uid];
+  if(!myHand){$("gameMessage").textContent="Game pehle shuru ho chuka hai; aapka hand is deal mein nahi hai.";return}
+  playerCards=myHand;displayCards(playerCards);
+  $("roomLobbyBox").classList.add("hidden");$("gameBox").classList.remove("hidden");
+  $("gameMessage").textContent="Aapke 13 cards Firebase mein save hain. Wapas aane par yehi cards milenge.";
+ }catch(err){$("gameMessage").textContent="Deal Error: "+(err.message||"Firebase error")}
+ finally{$("startGameBtn").disabled=false}
+}
+$("startGameBtn").onclick=loadOrDealCards;
 $("backToLobbyBtn").onclick=()=>{$("gameBox").classList.add("hidden");$("roomLobbyBox").classList.remove("hidden")};
 async function leaveRoom(){const user=auth.currentUser;if(!currentRoomCode||!user)return;const code=currentRoomCode;try{const playerRef=ref(db,"rooms/"+code+"/players/"+user.uid);await onDisconnect(playerRef).cancel();await remove(playerRef)}catch(err){alert("Leave Room Error: "+err.message)}stopRoomListener();currentRoomCode=null;$("roomLobbyBox").classList.add("hidden");$("gameBox").classList.add("hidden");$("dashboardBox").classList.remove("hidden")}
 $("leaveRoomBtn").onclick=leaveRoom;$("exitGameBtn").onclick=leaveRoom;
