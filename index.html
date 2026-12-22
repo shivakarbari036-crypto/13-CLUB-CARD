@@ -1,11 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>13 Cards Club - MGP SK</title>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#091b14;color:#f5e6b0;font-family:Arial,sans-serif}
@@ -26,87 +24,24 @@ button:disabled{opacity:.4}
 #gameBox{overflow:hidden}
 .game-top{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap}
 .chip{background:#09291c;border:1px solid #d7b34d;border-radius:20px;padding:7px 12px;font-size:12px}
-
-.table-area{
-position:relative;
-background:radial-gradient(ellipse,#23734b,#06301f 72%);
-border:5px solid #d0aa43;
-border-radius:48%;
-min-height:270px;
-margin:12px 0;
-padding:55px 10px 15px;
-box-shadow:inset 0 0 22px #00180e,0 0 8px #000
-}
-#tableSeats{
-position:absolute;top:7px;left:5px;right:5px;
-display:flex;justify-content:center;flex-wrap:wrap;gap:4px
-}
-.seat{
-background:#174b32;border:1px solid #d6b34d;
-border-radius:10px;padding:6px 8px;
-font-size:11px;text-align:center;min-width:72px
-}
+.table-area{position:relative;background:radial-gradient(ellipse,#23734b,#06301f 72%);border:5px solid #d0aa43;border-radius:48%;min-height:270px;margin:12px 0;padding:55px 10px 15px;box-shadow:inset 0 0 22px #00180e,0 0 8px #000}
+#tableSeats{position:absolute;top:7px;left:5px;right:5px;display:flex;justify-content:center;flex-wrap:wrap;gap:4px}
+.seat{background:#174b32;border:1px solid #d6b34d;border-radius:10px;padding:6px 8px;font-size:11px;text-align:center;min-width:72px}
 .seat strong{display:block;color:#ffe18a}
 .piles{display:flex;justify-content:center;gap:25px;margin:20px auto 8px}
-.pile{
-background:#f5f0dc;color:#18271f;border:2px solid #c9a33b;
-border-radius:7px;width:58px;height:78px;
-display:flex;align-items:center;justify-content:center;
-font-weight:bold;font-size:12px;text-align:center;cursor:pointer
-}
+.pile{background:#f5f0dc;color:#18271f;border:2px solid #c9a33b;border-radius:7px;width:58px;height:78px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:12px;text-align:center;cursor:pointer}
 #showArea{min-height:35px;text-align:center;color:#ffe18a;font-size:12px}
-
-/* PLAYER CARDS - ONE ROW */
-#cardArea{
-display:flex;
-gap:0;
-overflow-x:auto;
-white-space:nowrap;
-padding:13px 12px 18px;
-min-height:105px;
-align-items:center;
-flex-wrap:nowrap;
-touch-action:pan-x;
-scrollbar-width:thin;
--webkit-overflow-scrolling:touch
-}
-.playing-card{
-flex:0 0 43px;
-width:43px;height:68px;
-background:#fff;color:#111;
-border:1px solid #aaa;border-radius:6px;
-display:flex;align-items:center;justify-content:center;
-font-size:15px;font-weight:bold;
-cursor:grab;user-select:none;
-position:relative;margin-left:-12px;
-box-shadow:0 2px 4px #00180e
-}
+#cardArea{display:flex;gap:0;overflow-x:auto;white-space:nowrap;padding:13px 12px 18px;min-height:105px;align-items:center;flex-wrap:nowrap;touch-action:pan-x;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.playing-card{flex:0 0 43px;width:43px;height:68px;background:#fff;color:#111;border:1px solid #aaa;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:bold;cursor:grab;user-select:none;position:relative;margin-left:-12px;box-shadow:0 2px 4px #00180e}
 .playing-card:first-child{margin-left:0}
 .playing-card.red-card{color:#d21e2b}
-.playing-card.selected{
-outline:3px solid #e8bd45;
-transform:translateY(-9px);z-index:20
-}
+.playing-card.selected{outline:3px solid #e8bd45;transform:translateY(-9px);z-index:20}
 .playing-card.dragging{opacity:.45;z-index:30}
-#groupArea{
-border:1px dashed #d5b34b;
-border-radius:8px;padding:8px;
-min-height:40px;text-align:center;
-font-size:12px;overflow-x:auto
-}
-.group-card{
-display:inline-block;background:#fff;color:#111;
-border-radius:4px;padding:6px 8px;margin:3px;font-weight:bold
-}
+#groupArea{border:1px dashed #d5b34b;border-radius:8px;padding:8px;min-height:40px;text-align:center;font-size:12px;overflow-x:auto}
+.group-card{display:inline-block;background:#fff;color:#111;border-radius:4px;padding:6px 8px;margin:3px;font-weight:bold}
 .group-card.red-card{color:#d21e2b}
-.actions{
-display:flex;gap:2px;
-justify-content:space-between;flex-wrap:nowrap
-}
-.actions button{
-flex:1;min-width:0;padding:10px 2px;
-font-size:10px;margin:2px
-}
+.actions{display:flex;gap:2px;justify-content:space-between;flex-wrap:nowrap}
+.actions button{flex:1;min-width:0;padding:10px 2px;font-size:10px;margin:2px}
 @media(max-width:420px){
 .playing-card{flex-basis:43px;width:43px;height:66px;font-size:14px}
 .table-area{min-height:245px}
@@ -117,18 +52,10 @@ header{padding:3px}
 header h1{font-size:17px}
 header p{display:none}
 main{padding:2px}
-#gameBox{
-height:calc(100dvh - 43px);
-display:flex;flex-direction:column;
-overflow:hidden;padding:5px;margin:3px 0
-}
+#gameBox{height:calc(100dvh - 43px);display:flex;flex-direction:column;overflow:hidden;padding:5px;margin:3px 0}
 .game-top{flex:0 0 auto}
 .chip{padding:4px 8px;font-size:10px}
-.table-area{
-flex:1 1 auto;min-height:105px;
-margin:3px 0;padding:40px 5px 5px;
-border-width:4px;border-radius:35%
-}
+.table-area{flex:1 1 auto;min-height:105px;margin:3px 0;padding:40px 5px 5px;border-width:4px;border-radius:35%}
 #tableSeats{top:3px;left:3px;right:3px;gap:3px}
 .seat{min-width:55px;padding:3px 5px;font-size:9px}
 .piles{margin:5px auto 2px;gap:18px}
@@ -137,41 +64,23 @@ border-width:4px;border-radius:35%
 #showArea{min-height:18px;font-size:10px}
 #gameInstruction{margin:2px;font-size:10px}
 #groupArea{min-height:23px;padding:3px;font-size:10px}
-#cardArea{
-flex:0 0 auto;width:100%;min-width:0;
-min-height:58px;height:64px;padding:5px 10px;
-gap:0;overflow-x:auto;justify-content:flex-start;
-align-items:center
-}
-.playing-card{
-flex:0 0 clamp(29px,5vw,40px);
-width:clamp(29px,5vw,40px);
-height:clamp(42px,10vh,55px);
-margin-left:clamp(-11px,-1.4vw,-7px);
-font-size:clamp(9px,1.8vw,13px)
-}
+#cardArea{flex:0 0 auto;width:100%;min-width:0;min-height:58px;height:64px;padding:5px 10px;gap:0;overflow-x:auto;justify-content:flex-start;align-items:center}
+.playing-card{flex:0 0 clamp(29px,5vw,40px);width:clamp(29px,5vw,40px);height:clamp(42px,10vh,55px);margin-left:clamp(-11px,-1.4vw,-7px);font-size:clamp(9px,1.8vw,13px)}
 .playing-card:first-child{margin-left:0}
 .playing-card.selected{transform:translateY(-4px)}
 .actions{flex:0 0 auto;gap:2px}
-.actions button{
-padding:7px 1px;
-font-size:clamp(8px,1.8vw,10px);
-margin:1px
-}
+.actions button{padding:7px 1px;font-size:clamp(8px,1.8vw,10px);margin:1px}
 #gameMessage{min-height:17px;padding:1px;font-size:10px}
 #exitGameBtn{padding:5px;margin:1px}
 }
 </style>
 </head>
-
 <body>
 <header>
 <h1>13 CARDS CLUB</h1>
 <p>MGP SK</p>
 </header>
-
 <main>
-
 <section id="loginBox" class="card">
 <h2>LOGIN / REGISTER</h2>
 <input id="email" type="email" placeholder="Email address">
@@ -183,41 +92,33 @@ margin:1px
 </div>
 <div id="loginMessage" class="small"></div>
 </section>
-
 <section id="homeBox" class="hidden">
-
 <div id="dashboardBox" class="card">
 <h2>WELCOME TO 13 CARDS CLUB</h2>
 <p id="welcome" class="small"></p>
-
 <button id="practiceBtn" style="width:100%">PRACTICE GAME</button>
-
 <h3>ONLINE GAMES</h3>
 <div class="btnrow">
 <button data-game="POOL RUMMY">POOL RUMMY</button>
 <button data-game="POINTS RUMMY">POINTS RUMMY</button>
 <button data-game="DEALS RUMMY">DEALS RUMMY</button>
 </div>
-
 <div class="btnrow">
 <button id="myTablesBtn">MY TABLES</button>
 <button id="profileBtn">PROFILE</button>
 <button id="logoutBtn">LOGOUT</button>
 </div>
 </div>
-
 <div id="tablesBox" class="card hidden">
 <h2 id="tableHeading">SELECT TABLE</h2>
 <div id="tableOptions"></div>
 <button id="tablesBackBtn">BACK</button>
 </div>
-
 <div id="myTablesBox" class="card hidden">
 <h2>MY TABLES</h2>
 <div id="myTablesList"></div>
 <button id="myTablesBackBtn">BACK</button>
 </div>
-
 <div id="lobbyBox" class="card hidden">
 <h2>WAITING ROOM</h2>
 <p id="roomInfo" class="small"></p>
@@ -227,52 +128,31 @@ margin:1px
 <button id="leaveBtn">LEAVE ROOM</button>
 </div>
 </div>
-
 <div id="profileBox" class="card hidden">
 <h2>PROFILE</h2>
 <p id="profileEmail" class="small"></p>
 <p id="profilePlayerId" class="small"></p>
 <button id="profileBackBtn">BACK</button>
 </div>
-
 <div id="gameBox" class="card hidden">
-
 <div class="game-top">
 <span class="chip" id="gameTitle">PRACTICE RUMMY</span>
 <span class="chip" id="chipDisplay">CHIPS: 0</span>
 <span class="chip" id="roundDisplay">ROUND: 1</span>
 </div>
-
 <div class="table-area">
 <div id="tableSeats"></div>
-
 <div>
 <div class="piles">
-<div>
-<div class="pile" id="deckPile">DECK</div>
-<div class="small">DRAW</div>
+<div><div class="pile" id="deckPile">DECK</div><div class="small">DRAW</div></div>
+<div><div class="pile" id="discardPile">EMPTY</div><div class="small">DISCARD</div></div>
 </div>
-
-<div>
-<div class="pile" id="discardPile">EMPTY</div>
-<div class="small">DISCARD</div>
-</div>
-</div>
-
 <div id="showArea">SHOW HERE</div>
 </div>
 </div>
-
-<p id="gameInstruction" class="small">
-अपनी बारी में एक कार्ड उठाएँ और एक कार्ड छोड़ें।
-</p>
-
-<div id="groupArea">
-MAKE GROUP: कार्ड चुनकर MAKE GROUP दबाएँ।
-</div>
-
+<p id="gameInstruction" class="small">अपनी बारी में एक कार्ड उठाएँ और एक कार्ड छोड़ें।</p>
+<div id="groupArea">MAKE GROUP: कार्ड चुनकर MAKE GROUP दबाएँ।</div>
 <div id="cardArea"></div>
-
 <div class="actions">
 <button id="makeGroupBtn">MAKE GROUP</button>
 <button id="sortBtn">SORT</button>
@@ -280,982 +160,844 @@ MAKE GROUP: कार्ड चुनकर MAKE GROUP दबाएँ।
 <button id="discardBtn">DISCARD</button>
 <button id="finishBtn" disabled>FINISH</button>
 </div>
-
 <div id="gameMessage" class="small"></div>
-
 <button id="exitGameBtn" style="width:100%">EXIT GAME</button>
-
 </div>
 </section>
-
 <div id="message"></div>
 </main>
-
-<!--
- 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import {getDatabase,ref,get,set,update,runTransaction,onValue,off,remove} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {
+  getAuth, createUserWithEmailAndPassword,
+  signInWithEmailAndPassword, sendPasswordResetEmail,
+  onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import {
+  getDatabase, ref, set, get, update, remove,
+  onValue, runTransaction, push
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
 
-const firebaseConfig={
-apiKey:"AIzaSyCAtTQn53Ac9-Bc6m3yMcCn_Gje3wxfl1Q",
-authDomain:"card-club-mgp-sk-9c4a7.firebaseapp.com",
-databaseURL:"https://card-club-mgp-sk-9c4a7-default-rtdb.asia-southeast1.firebasedatabase.app",
-projectId:"card-club-mgp-sk-9c4a7",
-storageBucket:"card-club-mgp-sk-9c4a7.firebasestorage.app",
-messagingSenderId:"1057727688755",
-appId:"1:1057727688755:web:8d5a82490ceca2cbf43346",
-measurementId:"G-DYM228WBST"
+/* FIREBASE CONNECTION */
+const firebaseConfig = {
+  apiKey: "AIzaSyCAtTQn53Ac9-Bc6m3yMcCn_Gje3wxfl1Q",
+  authDomain: "card-club-mgp-sk-9c4a7.firebaseapp.com",
+  databaseURL: "https://card-club-mgp-sk-9c4a7-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "card-club-mgp-sk-9c4a7",
+  appId: "1:1057727688755:web:9f55d0205ef779eef43346"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getDatabase(app);
-const $=id=>document.getElementById(id);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
 
-let uid=null,userName="Player",selectedGame="POOL RUMMY";
-let activeTable=null,tableListener=null,onlineListener=null;
-let hand=[],deck=[],discard=[],selected=[];
-let practicePlayers=[],practiceHands=[],turn=0;
-let hasDrawn=false,practiceMode=false,onlineState=null;
-let botTimer=null,roundNumber=1,groupCards=[];
-let dragFrom=null,dragStart=null,dragMoved=false,dropDone=false;
+/* COMMON VARIABLES */
+const $ = id => document.getElementById(id);
+let currentUser = null;
+let currentGame = "POOL RUMMY";
+let currentTableId = "";
+let currentTablePath = "";
+let tableListener = null;
+let lobbyListener = null;
+let onlineState = null;
+let practiceMode = false;
+let gameMode = "101";
+let selectedCards = [];
+let hand = [];
+let practicePlayers = [];
+let deck = [];
+let discard = [];
+let currentTurn = 0;
+let roundNumber = 1;
+let chips = 1000;
+let hasDrawn = false;
+let dropStatus = {};
+let gameStarted = false;
+let draggedCardIndex = null;
 
-function msg(t){$("message").textContent=t||""}
-function loginMsg(t){$("loginMessage").textContent=t||""}
-function sayGame(t){$("gameMessage").textContent=t||""}
-function playerId(x){return "MGP-"+x.slice(0,7).toUpperCase()}
-
-function showOnly(id){
-$("loginBox").classList.add("hidden");
-$("homeBox").classList.add("hidden");
-["dashboardBox","tablesBox","myTablesBox","lobbyBox","profileBox","gameBox"].forEach(x=>$(x).classList.add("hidden"));
-if(id==="loginBox"){
-$("loginBox").classList.remove("hidden");
-return;
+/* SCREEN HELPERS */
+function show(id) {
+  $(id)?.classList.remove("hidden");
 }
-$("homeBox").classList.remove("hidden");
-$(id==="homeBox"?"dashboardBox":id).classList.remove("hidden");
+function hide(id) {
+  $(id)?.classList.add("hidden");
+}
+function message(text) {
+  $("message").textContent = text || "";
+}
+function loginMessage(text) {
+  $("loginMessage").textContent = text || "";
+}
+function gameMessage(text) {
+  $("gameMessage").textContent = text || "";
+}
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  })[ch]);
+}
+function showDashboard() {
+  show("homeBox");
+  show("dashboardBox");
+  hide("tablesBox");
+  hide("myTablesBox");
+  hide("lobbyBox");
+  hide("profileBox");
+  hide("gameBox");
+}
+function setBusy(button, busy, label) {
+  if (!button) return;
+  button.disabled = busy;
+  if (label) button.textContent = label;
 }
 
-$("loginBtn").onclick=async()=>{
-try{
-loginMsg("कृपया इंतजार करें...");
-await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
-loginMsg("");
-}catch(e){loginMsg("Login Error: "+e.message)}
-};
-
-$("registerBtn").onclick=async()=>{
-try{
-loginMsg("कृपया इंतजार करें...");
-await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
-loginMsg("Account बन गया।");
-}catch(e){loginMsg("Register Error: "+e.message)}
-};
-
-$("resetBtn").onclick=async()=>{
-try{
-await sendPasswordResetEmail(auth,$("email").value.trim());
-loginMsg("Password reset email भेज दिया गया।");
-}catch(e){loginMsg(e.message)}
-};
-
-$("logoutBtn").onclick=()=>signOut(auth);
-
-onAuthStateChanged(auth,user=>{
-if(user){
-uid=user.uid;
-userName=user.email?.split("@")[0]||"Player";
-$("welcome").textContent="Player: "+userName;
-$("profileEmail").textContent="Email: "+(user.email||"");
-$("profilePlayerId").textContent="Player ID: "+playerId(uid);
-showOnly("homeBox");
-set(ref(db,"users/"+uid),{
-email:user.email||"",
-playerId:playerId(uid),
-lastLogin:Date.now()
-}).catch(e=>msg("Profile update: "+e.message));
-}else{
-uid=null;
-activeTable=null;
-onlineState=null;
-showOnly("loginBox");
-}
+/* LOGIN */
+$("loginBtn").addEventListener("click", async () => {
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  if (!email || !password) {
+    loginMessage("Email और Password भरिए।");
+    return;
+  }
+  setBusy($("loginBtn"), true, "PLEASE WAIT...");
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    loginMessage("Login सफल हुआ।");
+  } catch (error) {
+    loginMessage(error.message);
+  } finally {
+    setBusy($("loginBtn"), false, "LOGIN");
+  }
 });
 
-$("practiceBtn").onclick=startPractice;
-
-document.querySelectorAll("[data-game]").forEach(b=>{
-b.onclick=()=>{
-selectedGame=b.dataset.game;
-$("tableHeading").textContent=selectedGame+" - SELECT TABLE";
-buildTableChoices();
-showOnly("tablesBox");
-};
+$("registerBtn").addEventListener("click", async () => {
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  if (!email || !password) {
+    loginMessage("Email और Password भरिए।");
+    return;
+  }
+  if (password.length < 6) {
+    loginMessage("Password कम से कम 6 अक्षर का रखें।");
+    return;
+  }
+  setBusy($("registerBtn"), true, "PLEASE WAIT...");
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    loginMessage("Account बन गया।");
+  } catch (error) {
+    loginMessage(error.message);
+  } finally {
+    setBusy($("registerBtn"), false, "REGISTER");
+  }
 });
 
-$("tablesBackBtn").onclick=()=>showOnly("homeBox");
-$("profileBtn").onclick=()=>showOnly("profileBox");
-$("profileBackBtn").onclick=()=>showOnly("homeBox");
-$("myTablesBackBtn").onclick=()=>showOnly("homeBox");
-
-function buildTableChoices(){
-const box=$("tableOptions");
-box.innerHTML="";
-[100,500,1000].forEach(n=>{
-const div=document.createElement("div");
-div.className="table-choice";
-const title=document.createElement("b");
-title.textContent=n+" VIRTUAL POINTS TABLE";
-div.append(title,document.createElement("br"));
-const c=document.createElement("button");
-const j=document.createElement("button");
-c.textContent="CREATE TABLE";
-j.textContent="JOIN TABLE";
-c.onclick=()=>createTable(n);
-j.onclick=()=>joinTable();
-div.append(c,j);
-box.append(div);
-});
-}
-
-function tablePath(game,n){
-return "tables/"+game.toLowerCase().replaceAll(" ","_")+"/"+n;
-}
-
-async function createTable(n){
-if(!uid)return;
-try{
-const base=tablePath(selectedGame,n);
-const id="T"+Date.now().toString(36).toUpperCase();
-await set(ref(db,base+"/"+id),{
-roomId:id,
-game:selectedGame,
-denomination:n,
-host:uid,
-maxPlayers:6,
-status:"waiting",
-createdAt:Date.now(),
-players:{
-[uid]:{
-name:userName,
-joinedAt:Date.now(),
-points:0
-}
-}
-});
-activeTable={base,id,host:true};
-openLobby();
-msg("Room बन गया। Room ID: "+id);
-}catch(e){msg("Room बनाने में समस्या: "+e.message)}
-}
-
-async function findRoomById(id){
-for(const n of [100,500,1000]){
-const base=tablePath(selectedGame,n);
-const snap=await get(ref(db,base+"/"+id));
-if(snap.exists())return {base,id};
-}
-return null;
-}
-
-async function joinTable(){
-const id=prompt("Room ID डालें:");
-if(!id)return;
-try{
-msg("Room खोज रहे हैं...");
-const found=await findRoomById(id.trim().toUpperCase());
-if(!found){
-msg("Room नहीं मिला। गेम का नाम और Room ID जाँचें।");
-return;
-}
-let error="";
-const result=await runTransaction(ref(db,found.base+"/"+found.id),current=>{
-if(!current){error="ROOM NOT FOUND";return;}
-if(current.status!=="waiting"){error="GAME START हो चुका है";return;}
-const players=current.players||{};
-if(!players[uid]&&Object.keys(players).length>=6){
-error="ROOM FULL";
-return;
-}
-players[uid]={
-name:userName,
-joinedAt:Date.now(),
-points:0
-};
-current.players=players;
-return current;
-});
-if(error){msg(error);return;}
-if(!result.committed){
-msg("Room में शामिल नहीं हो पाए।");
-return;
-}
-activeTable=found;
-openLobby();
-msg("आप Room में शामिल हो गए।");
-}catch(e){msg("Join error: "+e.message)}
-}
-
-function stopTableListener(){
-if(tableListener&&activeTable){
-off(ref(db,activeTable.base+"/"+activeTable.id),"value",tableListener);
-}
-tableListener=null;
-}
-
-function stopOnlineListener(){
-if(onlineListener&&activeTable){
-off(ref(db,activeTable.base+"/"+activeTable.id+"/gameState"),"value",onlineListener);
-}
-onlineListener=null;
-}
-
-function openLobby(){
-stopTableListener();
-stopOnlineListener();
-showOnly("lobbyBox");
-tableListener=snap=>{
-const t=snap.val();
-if(!t){
-$("roomInfo").textContent="Room नहीं मिला";
-return;
-}
-const players=Object.entries(t.players||{});
-$("roomInfo").textContent="Room ID: "+t.roomId+" | Players: "+players.length+"/6";
-$("lobbyPlayers").innerHTML="";
-players.forEach(([id,p])=>{
-const seat=document.createElement("div");
-seat.className="seat";
-seat.textContent=(p.name||"Player")+(id===t.host?" (HOST)":"");
-$("lobbyPlayers").append(seat);
-});
-$("startBtn").classList.toggle("hidden",uid!==t.host||players.length<2||t.status==="playing");
-if(t.status==="playing"&&t.gameState)startListeningToGame();
-};
-onValue(ref(db,activeTable.base+"/"+activeTable.id),tableListener);
-}
-
-$("startBtn").onclick=startOnlineGame;
-
-function dealRoundRobin(players,d){
-const hands={};
-players.forEach(p=>hands[p.uid]=[]);
-for(let cardNo=0;cardNo<13;cardNo++){
-for(const p of players){
-if(d.length)hands[p.uid].push(d.pop());
-}
-}
-return hands;
-}
-
-async function startOnlineGame(){
-if(!activeTable)return;
-try{
-const r=ref(db,activeTable.base+"/"+activeTable.id);
-const snap=await get(r);
-const t=snap.val();
-if(!t||Object.keys(t.players||{}).length<2){
-msg("कम से कम 2 खिलाड़ी चाहिए।");
-return;
-}
-if(t.host!==uid){
-msg("केवल HOST गेम शुरू कर सकता है।");
-return;
-}
-if(t.status==="playing"){
-msg("गेम पहले ही शुरू हो चुका है।");
-return;
-}
-
-let d=shuffle(makeDeck());
-let players=Object.entries(t.players).map(([id,p])=>({
-uid:id,
-name:p.name||"Player",
-points:p.points||0
-}));
-
-players.forEach(p=>p.open=d.pop());
-players.sort((a,b)=>b.open.rank-a.open.rank);
-
-const headUid=players[0].uid;
-const hands=dealRoundRobin(players,d);
-
-const state={
-players,
-hands,
-deck:d,
-discard:[],
-currentTurn:headUid,
-headUid,
-hasDrawn:false,
-started:true,
-round:1,
-dropStatus:{},
-dealOrder:players.map(p=>p.uid),
-createdAt:Date.now()
-};
-
-await update(r,{status:"playing",gameState:state});
-startListeningToGame();
-}catch(e){msg("Start error: "+e.message)}
-}
-
-function startListeningToGame(){
-if(!activeTable||onlineListener)return;
-stopTableListener();
-const r=ref(db,activeTable.base+"/"+activeTable.id+"/gameState");
-onlineListener=snap=>{
-const state=snap.val();
-if(state)loadOnlineGame(state);
-};
-onValue(r,onlineListener);
-}
-
-function loadOnlineGame(state){
-onlineState=state;
-practiceMode=false;
-if(!state.hands||!state.hands[uid])return;
-hand=state.hands[uid]||[];
-deck=state.deck||[];
-discard=state.discard||[];
-turn=state.players.findIndex(p=>p.uid===state.currentTurn);
-hasDrawn=!!state.hasDrawn;
-dropDone=!!state.dropStatus?.[uid];
-selected=[];
-$("gameTitle").textContent=activeTable?.game||selectedGame;
-$("roundDisplay").textContent="ROUND: "+(state.round||1);
-showOnly("gameBox");
-renderGame();
-}
-
-$("leaveBtn").onclick=async()=>{
-stopTableListener();
-stopOnlineListener();
-if(activeTable){
-try{
-const r=ref(db,activeTable.base+"/"+activeTable.id);
-const s=await get(r);
-const t=s.val();
-if(t&&t.players){
-delete t.players[uid];
-if(!Object.keys(t.players).length)await remove(r);
-else await update(r,{players:t.players});
-}
-}catch(e){msg("Leave error: "+e.message)}
-}
-activeTable=null;
-onlineState=null;
-showOnly("homeBox");
-};
-
-$("myTablesBtn").onclick=()=>{
-showOnly("myTablesBox");
-$("myTablesList").textContent="आपकी टेबल की जानकारी उपलब्ध होने पर यहाँ दिखाई देगी।";
-};
-
-function makeDeck(){
-const suits=["♠","♥","♦","♣"];
-const d=[];
-for(let pack=0;pack<2;pack++){
-for(const s of suits){
-for(let r=1;r<=13;r++){
-d.push({id:pack+"-"+s+"-"+r,suit:s,rank:r});
-}
-}
-d.push({id:"joker-"+pack,suit:"★",rank:0,joker:true});
-}
-return d;
-}
-
-function shuffle(a){
-a=[...a];
-for(let i=a.length-1;i>0;i--){
-const j=Math.floor(Math.random()*(i+1));
-[a[i],a[j]]=[a[j],a[i]];
-}
-return a;
-}
-
-function cardName(c){
-if(!c)return "EMPTY";
-if(c.joker)return "JOKER";
-return (c.rank===1?"A":c.rank===11?"J":c.rank===12?"Q":c.rank===13?"K":c.rank)+c.suit;
-}
-
-function modeTitle(){
-return practiceMode?"PRACTICE RUMMY":(activeTable?.game||selectedGame);
-}
-
-function escapeHTML(s){
-return String(s).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-}
-<!-- -->
-
-function renderGame(){
-const players=practiceMode?practicePlayers:(onlineState?.players||[]);
-$("tableSeats").innerHTML="";
-
-players.forEach((p,i)=>{
-const seat=document.createElement("div");
-seat.className="seat";
-const active=practiceMode?i===turn:p.uid===onlineState?.currentTurn;
-const isHead=!practiceMode&&p.uid===onlineState?.headUid;
-seat.innerHTML="<strong>"+escapeHTML(p.name||"Player")+(active?" ★":"")+(isHead?" HEAD":"")+"</strong>POINTS: "+(p.points||0);
-$("tableSeats").append(seat);
+$("resetBtn").addEventListener("click", async () => {
+  const email = $("email").value.trim();
+  if (!email) {
+    loginMessage("पहले Email address भरिए।");
+    return;
+  }
+  try {
+    await sendPasswordResetEmail(auth, email);
+    loginMessage("Password reset email भेज दिया गया है।");
+  } catch (error) {
+    loginMessage(error.message);
+  }
 });
 
-$("gameTitle").textContent=modeTitle();
-$("chipDisplay").textContent="CHIPS: 0";
-$("cardArea").innerHTML="";
-
-if(dropDone){
-$("cardArea").innerHTML='<div class="small">आपने DROP किया है। आपके पत्ते बंद हैं।</div>';
-}else{
-hand.forEach((c,i)=>{
-const el=document.createElement("div");
-el.className="playing-card"+(("♥♦").includes(c.suit)?" red-card":"")+(selected.includes(i)?" selected":"");
-el.textContent=cardName(c);
-el.dataset.index=i;
-el.draggable=true;
-
-el.ondragstart=()=>{
-dragFrom=i;
-el.classList.add("dragging");
-};
-el.ondragend=()=>el.classList.remove("dragging");
-el.ondragover=e=>e.preventDefault();
-el.ondrop=e=>{
-e.preventDefault();
-moveCard(dragFrom,i);
-};
-
-el.onpointerdown=e=>{
-dragFrom=i;
-dragStart={x:e.clientX,y:e.clientY};
-dragMoved=false;
-try{el.setPointerCapture(e.pointerId)}catch(_){}
-};
-
-el.onpointermove=e=>{
-if(dragStart&&Math.hypot(e.clientX-dragStart.x,e.clientY-dragStart.y)>9){
-dragMoved=true;
-el.classList.add("dragging");
-}
-};
-
-el.onpointerup=e=>{
-if(dragStart&&dragMoved){
-const target=document.elementFromPoint(e.clientX,e.clientY)?.closest(".playing-card");
-if(target){
-const to=Number(target.dataset.index);
-moveCard(dragFrom,to);
-}
-}
-el.classList.remove("dragging");
-dragStart=null;
-};
-
-el.onclick=()=>{
-if(dragMoved){
-dragMoved=false;
-return;
-}
-toggleCard(i);
-};
-
-$("cardArea").append(el);
-});
-}
-
-$("discardPile").textContent=discard.length?cardName(discard[discard.length-1]):"EMPTY";
-$("deckPile").textContent="DECK "+deck.length;
-
-$("gameInstruction").textContent=
-dropDone?"आपने इस राउंड में DROP कर दिया है।":
-(currentIsUser()?(hasDrawn?"आपकी बारी: अब एक कार्ड DISCARD करें।":"आपकी बारी: DECK या DISCARD से कार्ड उठाएँ।"):"दूसरे खिलाड़ी की बारी।");
-
-$("finishBtn").disabled=!(hand.length===13&&validateHand(hand))||dropDone;
-$("dropBtn").disabled=dropDone;
-}
-
-function toggleCard(i){
-if(dropDone)return;
-selected=selected.includes(i)?selected.filter(x=>x!==i):[...selected,i];
-renderGame();
-}
-
-function moveCard(from,to){
-if(dropDone||from===null||from===undefined||from<0||to<0||from===to)return;
-const c=hand.splice(from,1)[0];
-hand.splice(to,0,c);
-selected=[];
-savePracticeHand();
-if(!practiceMode)sayGame("कार्ड की जगह बदली गई।");
-renderGame();
-dragFrom=null;
-}
-
-function currentIsUser(){
-return practiceMode?practicePlayers[turn]?.uid==="me":onlineState?.currentTurn===uid;
-}
-
-function savePracticeHand(){
-const ix=practicePlayers.findIndex(p=>p.uid==="me");
-if(ix>=0)practiceHands[ix]=[...hand];
-}
-
-function startPractice(){
-if(botTimer)clearTimeout(botTimer);
-
-practiceMode=true;
-activeTable=null;
-onlineState=null;
-selected=[];
-roundNumber=1;
-dropDone=false;
-
-practicePlayers=[
-{uid:"me",name:userName,points:0},
-...Array.from({length:5},(_,i)=>({
-uid:"bot"+i,
-name:"BOT "+(i+1),
-points:0
-}))
-];
-
-let d=shuffle(makeDeck());
-
-practicePlayers.forEach(p=>p.open=d.pop());
-practicePlayers.sort((a,b)=>b.open.rank-a.open.rank);
-
-practiceHands=dealRoundRobin(practicePlayers,d);
-turn=practicePlayers.findIndex(p=>p.uid==="me");
-hand=[...practiceHands[turn]];
-deck=d;
-discard=[];
-hasDrawn=false;
-
-$("roundDisplay").textContent="ROUND: 1";
-
-sayGame("OPEN कार्ड के आधार पर HEAD चुना गया। HEAD को पहला पत्ता मिला; फिर सभी को बारी-बारी से 13 पत्ते बाँटे गए।");
-
-showOnly("gameBox");
-renderGame();
-
-if(practicePlayers[turn].uid!=="me")botTurn();
-}
-
-async function onlineMove(action){
-if(!activeTable||!onlineState)return false;
-
-const r=ref(db,activeTable.base+"/"+activeTable.id+"/gameState");
-let error="";
-
-try{
-const result=await runTransaction(r,s=>{
-if(!s||s.currentTurn!==uid){
-error="अभी आपकी बारी नहीं है।";
-return;
-}
-
-s.hands=s.hands||{};
-s.hands[uid]=s.hands[uid]||[];
-s.deck=s.deck||[];
-s.discard=s.discard||[];
-
-if(action==="drawDeck"){
-if(s.hasDrawn){error="आप कार्ड उठा चुके हैं।";return}
-if(!s.deck.length){error="Deck खाली है।";return}
-s.hands[uid].push(s.deck.pop());
-s.hasDrawn=true;
-}
-
-if(action==="drawDiscard"){
-if(s.hasDrawn){error="आप कार्ड उठा चुके हैं।";return}
-if(!s.discard.length){error="Discard pile खाली है।";return}
-s.hands[uid].push(s.discard.pop());
-s.hasDrawn=true;
-}
-
-if(action==="discard"){
-if(!s.hasDrawn){error="पहले कार्ड उठाएँ।";return}
-if(selected.length!==1){error="एक कार्ड चुनें।";return}
-const ix=selected[0];
-if(ix<0||ix>=s.hands[uid].length){
-error="कार्ड फिर से चुनें।";
-return;
-}
-s.discard.push(s.hands[uid].splice(ix,1)[0]);
-s.hasDrawn=false;
-const pi=s.players.findIndex(p=>p.uid===uid);
-s.currentTurn=s.players[(pi+1)%s.players.length].uid;
-}
-
-return s;
+$("logoutBtn").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    message(error.message);
+  }
 });
 
-if(error){sayGame(error);return false}
-if(!result.committed){
-sayGame("चाल अपडेट नहीं हुई।");
-return false;
-}
-return true;
+/* LOGIN STATE AND PROFILE */
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+  if (!user) {
+    hide("homeBox");
+    show("loginBox");
+    loginMessage("");
+    return;
+  }
 
-}catch(e){
-sayGame("नेटवर्क समस्या: "+e.message);
-return false;
-}
-}
+  hide("loginBox");
+  show("homeBox");
+  showDashboard();
+  $("welcome").textContent = "Welcome: " + user.email;
+  $("profileEmail").textContent = "Email: " + user.email;
+  $("profilePlayerId").textContent = "Player ID: " + user.uid;
 
-async function drawCard(){
-if(!currentIsUser()){sayGame("अभी आपकी बारी नहीं है।");return}
-if(dropDone){sayGame("आप DROP कर चुके हैं।");return}
-if(hasDrawn){sayGame("आप एक कार्ड उठा चुके हैं। अब DISCARD करें।");return}
-
-if(practiceMode){
-if(!deck.length){sayGame("Deck खाली है।");return}
-hand.push(deck.pop());
-hasDrawn=true;
-selected=[];
-savePracticeHand();
-renderGame();
-}else{
-selected=[];
-await onlineMove("drawDeck");
-}
-}
-
-$("deckPile").onclick=drawCard;
-
-$("discardPile").onclick=async()=>{
-if(!currentIsUser()){sayGame("अभी आपकी बारी नहीं है।");return}
-if(dropDone)return;
-if(hasDrawn){sayGame("आप कार्ड उठा चुके हैं। अब DISCARD करें।");return}
-
-if(practiceMode){
-if(!discard.length){sayGame("Discard pile खाली है।");return}
-hand.push(discard.pop());
-hasDrawn=true;
-selected=[];
-savePracticeHand();
-renderGame();
-}else{
-selected=[];
-await onlineMove("drawDiscard");
-}
-};
-
-$("discardBtn").onclick=async()=>{
-if(!currentIsUser()){sayGame("अभी आपकी बारी नहीं है।");return}
-if(dropDone)return;
-
-if(!hasDrawn||selected.length!==1){
-sayGame("एक कार्ड चुनें और पहले कार्ड उठाएँ।");
-return;
-}
-
-if(practiceMode){
-discard.push(hand.splice(selected[0],1)[0]);
-selected=[];
-hasDrawn=false;
-savePracticeHand();
-nextPracticeTurn();
-renderGame();
-}else{
-await onlineMove("discard");
-}
-};
-
-function nextPracticeTurn(){
-turn=(turn+1)%practicePlayers.length;
-
-if(practicePlayers[turn].uid==="me"){
-hand=[...practiceHands[turn]];
-sayGame("आपकी बारी। एक कार्ड उठाएँ।");
-renderGame();
-return;
-}
-
-sayGame(practicePlayers[turn].name+" की बारी।");
-botTimer=setTimeout(botTurn,800);
-}
-
-function botTurn(){
-if(!practiceMode)return;
-
-if(practicePlayers[turn]?.uid==="me"){
-hand=[...practiceHands[turn]];
-renderGame();
-sayGame("आपकी बारी। एक कार्ड उठाएँ।");
-return;
-}
-
-if(deck.length)practiceHands[turn].push(deck.pop());
-
-const h=practiceHands[turn];
-if(h.length)discard.push(h.pop());
-
-turn=(turn+1)%practicePlayers.length;
-
-if(practicePlayers[turn].uid==="me"){
-hand=[...practiceHands[turn]];
-sayGame("आपकी बारी। एक कार्ड उठाएँ।");
-renderGame();
-}else{
-renderGame();
-botTimer=setTimeout(botTurn,800);
-}
-}
-
-$("sortBtn").onclick=()=>{
-if(dropDone)return;
-hand.sort((a,b)=>a.suit.localeCompare(b.suit)||a.rank-b.rank);
-selected=[];
-savePracticeHand();
-renderGame();
-sayGame("कार्ड सूट और रैंक के अनुसार सजाए गए।");
-};
-
-function isSequence(cards){
-const normal=cards.filter(c=>!c.joker);
-const jokers=cards.length-normal.length;
-
-if(normal.length<2||normal.some(c=>c.suit!==normal[0].suit))return false;
-
-const ranks=normal.map(c=>c.rank).sort((a,b)=>a-b);
-if(new Set(ranks).size!==ranks.length)return false;
-
-const variants=[
-ranks,
-ranks.map(r=>r===1?14:r).sort((a,b)=>a-b)
-];
-
-return variants.some(rs=>{
-const span=rs[rs.length-1]-rs[0]+1;
-return span<=cards.length&&span>=normal.length&&span-normal.length<=jokers;
-});
-}
-
-function isPureSequence(cards){
-return cards.length>=3&&cards.every(c=>!c.joker)&&isSequence(cards);
-}
-
-function isSet(cards){
-if(cards.length<3||cards.length>4)return false;
-
-const normal=cards.filter(c=>!c.joker);
-if(!normal.length||!normal.every(c=>c.rank===normal[0].rank))return false;
-
-return new Set(normal.map(c=>c.suit)).size===normal.length;
-}
-
-function isValidGroup(cards){
-return isSequence(cards)||isSet(cards);
-}
-
-function validateHand(cards){
-if(cards.length!==13)return false;
-
-const n=cards.length,groups=[];
-
-for(let mask=1;mask<(1<<n);mask++){
-const subset=[];
-for(let i=0;i<n;i++)if(mask&(1<<i))subset.push(cards[i]);
-
-if(subset.length>=3&&isValidGroup(subset)){
-groups.push({
-mask,
-seq:isSequence(subset),
-pure:isPureSequence(subset)
-});
-}
-}
-
-const byFirst=Array.from({length:n},()=>[]);
-
-groups.forEach(g=>{
-for(let i=0;i<n;i++){
-if(g.mask&(1<<i)){
-byFirst[i].push(g);
-break;
-}
-}
+  try {
+    await update(ref(db, "users/" + user.uid), {
+      email: user.email || "",
+      playerId: user.uid,
+      lastLogin: Date.now()
+    });
+  } catch (error) {
+    message("Profile update: " + error.message);
+  }
 });
 
-const full=(1<<n)-1;
-const memo=new Map();
-
-function solve(mask,seqCount,pureFound){
-if(mask===full)return seqCount>=2&&pureFound;
-
-const key=mask+"-"+seqCount+"-"+pureFound;
-if(memo.has(key))return false;
-
-let i=0;
-while(mask&(1<<i))i++;
-
-for(const g of byFirst[i]){
-if((g.mask&mask)!==0)continue;
-
-if(solve(
-mask|g.mask,
-Math.min(2,seqCount+(g.seq?1:0)),
-pureFound||g.pure
-))return true;
-}
-
-memo.set(key,false);
-return false;
-}
-
-return solve(0,0,false);
-}
-
-$("makeGroupBtn").onclick=()=>{
-if(dropDone){
-sayGame("DROP के बाद ग्रुप नहीं बनाया जा सकता।");
-return;
-}
-
-if(selected.length<2){
-sayGame("ग्रुप बनाने के लिए कम-से-कम 2 पत्ते चुनें।");
-return;
-}
-
-groupCards=selected.map(i=>hand[i]);
-
-$("groupArea").innerHTML=
-"आपका चुना हुआ अस्थायी ग्रुप: "+
-groupCards.map(c=>
-'<span class="group-card '+(("♥♦").includes(c.suit)?"red-card":"")+'">'+escapeHTML(cardName(c))+'</span>'
-).join("");
-
-sayGame("ग्रुप बनाया गया। यह अस्थायी ग्रुप है; जीतने के लिए सही रम्मी नियम पूरे होने चाहिए।");
-};
-
-async function doDrop(){
-if(!currentIsUser()){
-sayGame("अभी आपकी बारी नहीं है।");
-return;
-}
-
-if(dropDone){
-sayGame("आप इस राउंड में DROP कर चुके हैं। 20 पॉइंट दोबारा नहीं जुड़ेंगे।");
-return;
-}
-
-if(practiceMode){
-practicePlayers[turn].points=(practicePlayers[turn].points||0)+20;
-dropDone=true;
-selected=[];
-sayGame("DROP पूरा। केवल 20 पॉइंट एक बार जोड़े गए। आपके पत्ते बंद कर दिए गए।");
-renderGame();
-return;
-}
-
-if(!activeTable||!onlineState)return;
-
-const r=ref(db,activeTable.base+"/"+activeTable.id+"/gameState");
-let error="";
-
-try{
-const result=await runTransaction(r,s=>{
-if(!s||s.currentTurn!==uid){
-error="अभी आपकी बारी नहीं है.";
-return;
-}
-
-s.dropStatus=s.dropStatus||{};
-
-if(s.dropStatus[uid]){
-error="आप पहले ही DROP कर चुके हैं।";
-return;
-}
-
-s.dropStatus[uid]=true;
-
-s.players=(s.players||[]).map(p=>
-p.uid===uid?{...p,points:(p.points||0)+20}:p
-);
-
-const ix=s.players.findIndex(p=>p.uid===uid);
-
-if(ix>=0)s.currentTurn=s.players[(ix+1)%s.players.length].uid;
-
-s.hasDrawn=false;
-return s;
+/* PROFILE AND NAVIGATION */
+$("profileBtn").addEventListener("click", () => {
+  hide("dashboardBox");
+  show("profileBox");
+});
+$("profileBackBtn").addEventListener("click", showDashboard);
+$("tablesBackBtn").addEventListener("click", showDashboard);
+$("myTablesBackBtn").addEventListener("click", showDashboard);
+$("practiceBtn").addEventListener("click", () => {
+  practiceMode = true;
+  currentGame = "PRACTICE RUMMY";
+  startPracticeGame();
 });
 
-if(error){sayGame(error);return}
-
-if(result.committed){
-sayGame("DROP पूरा। केवल 20 पॉइंट एक बार जोड़े गए। आपके पत्ते बंद कर दिए गए।");
-}else{
-sayGame("DROP अपडेट नहीं हुआ।");
-}
-
-}catch(e){
-sayGame("DROP error: "+e.message);
-}
-}
-
-$("dropBtn").onclick=doDrop;
-
-$("finishBtn").onclick=async()=>{
-if(dropDone)return;
-
-if(hand.length!==13){
-sayGame("FINISH के लिए 13 कार्ड होने चाहिए।");
-return;
-}
-
-if(!validateHand(hand)){
-sayGame("रम्मी अभी पूरी नहीं है। 2 Sequence और 1 Pure Sequence जरूरी हैं।");
-return;
-}
-
-if(practiceMode){
-sayGame("बधाई! आपकी रम्मी वैध है। आपने Practice Round जीता।");
-$("finishBtn").disabled=true;
-}else{
-try{
-const r=ref(db,activeTable.base+"/"+activeTable.id);
-await update(r,{
-status:"finished",
-winner:uid,
-winnerName:userName
+/* TABLE OPTIONS */
+document.querySelectorAll("[data-game]").forEach(button => {
+  button.addEventListener("click", () => {
+    currentGame = button.dataset.game;
+    $("tableHeading").textContent = currentGame + " - SELECT TABLE";
+    hide("dashboardBox");
+    hide("myTablesBox");
+    hide("lobbyBox");
+    show("tablesBox");
+    renderTableOptions();
+  });
 });
-sayGame("बधाई! आपकी रम्मी वैध है। गेम समाप्त।");
-}catch(e){
-sayGame("Finish update error: "+e.message);
-}
-}
-};
 
-$("exitGameBtn").onclick=()=>{
-if(botTimer){
-clearTimeout(botTimer);
-botTimer=null;
+function renderTableOptions() {
+  const box = $("tableOptions");
+  box.innerHTML = "";
+
+  [100, 500, 1000].forEach(points => {
+    const item = document.createElement("div");
+    item.className = "table-choice";
+    item.innerHTML = `
+      <strong>${points} POINTS TABLE</strong>
+      <p class="small">2 से 6 खिलाड़ी</p>
+      <button type="button" data-create="${points}">CREATE TABLE</button>
+    `;
+    box.appendChild(item);
+  });
+
+  const joinBox = document.createElement("div");
+  joinBox.className = "table-choice";
+  joinBox.innerHTML = `
+    <strong>JOIN TABLE</strong>
+    <input id="joinRoomCode" placeholder="Room ID डालें">
+    <button type="button" id="joinRoomBtn">JOIN ROOM</button>
+  `;
+  box.appendChild(joinBox);
+
+  box.querySelectorAll("[data-create]").forEach(button => {
+    button.addEventListener("click", () => {
+      createTable(Number(button.dataset.create));
+    });
+  });
+  $("joinRoomBtn").addEventListener("click", () => {
+    joinTable($("joinRoomCode").value.trim());
+  });
 }
 
-if(practiceMode){
-practiceMode=false;
-showOnly("homeBox");
-}else{
-stopTableListener();
-stopOnlineListener();
-activeTable=null;
-onlineState=null;
-showOnly("homeBox");
-}
-};
+/* CREATE ONLINE ROOM */
+async function createTable(points) {
+  if (!currentUser) return;
+  message("Room बनाया जा रहा है...");
+  const safeGame = currentGame.replace(/\s+/g, "_");
+  const tableRef = push(ref(db, "tables/" + safeGame + "/" + points));
+  const id = tableRef.key;
 
+  const roomData = {
+    id,
+    game: currentGame,
+    points,
+    hostUid: currentUser.uid,
+    hostName: currentUser.email || "Player",
+    maxPlayers: 6,
+    status: "waiting",
+    createdAt: Date.now(),
+    players: {
+      [currentUser.uid]: {
+        uid: currentUser.uid,
+        name: currentUser.email || "Player",
+        joinedAt: Date.now()
+      }
+    }
+  };
+
+  try {
+    await set(tableRef, roomData);
+    currentTableId = id;
+    currentTablePath = "tables/" + safeGame + "/" + points + "/" + id;
+    openLobby();
+    message("");
+  } catch (error) {
+    message("Room create error: " + error.message);
+  }
+}
+
+/* JOIN ONLINE ROOM */
+async function joinTable(roomId) {
+  if (!currentUser || !roomId) {
+    message("Room ID डालिए।");
+    return;
+  }
+
+  message("Room खोजा जा रहा है...");
+  const games = ["POOL_RUMMY", "POINTS_RUMMY", "DEALS_RUMMY"];
+  const pointsList = [100, 500, 1000];
+
+  try {
+    let foundPath = "";
+    let foundRoom = null;
+
+    for (const game of games) {
+      for (const points of pointsList) {
+        const path = "tables/" + game + "/" + points + "/" + roomId;
+        const snapshot = await get(ref(db, path));
+        if (snapshot.exists()) {
+          foundPath = path;
+          foundRoom = snapshot.val();
+          break;
+        }
+      }
+      if (foundRoom) break;
+    }
+
+    if (!foundRoom) {
+      message("Room नहीं मिला। Room ID जाँचिए।");
+      return;
+    }
+    if (foundRoom.status !== "waiting") {
+      message("यह Room शुरू हो चुका है।");
+      return;
+    }
+
+    const players = foundRoom.players || {};
+    if (!players[currentUser.uid] && Object.keys(players).length >= 6) {
+      message("Room में 6 खिलाड़ी पूरे हो चुके हैं।");
+      return;
+    }
+
+    const playerRef = ref(db, foundPath + "/players/" + currentUser.uid);
+    await set(playerRef, {
+      uid: currentUser.uid,
+      name: currentUser.email || "Player",
+      joinedAt: Date.now()
+    });
+
+    currentTableId = roomId;
+    currentTablePath = foundPath;
+    currentGame = foundRoom.game || currentGame;
+    openLobby();
+    message("");
+  } catch (error) {
+    message("Join error: " + error.message);
+  }
+}
+
+/* LOBBY */
+function openLobby() {
+  hide("dashboardBox");
+  hide("tablesBox");
+  hide("myTablesBox");
+  hide("profileBox");
+  hide("gameBox");
+  show("lobbyBox");
+
+  if (lobbyListener) lobbyListener();
+  lobbyListener = onValue(ref(db, currentTablePath), snapshot => {
+    if (!snapshot.exists()) {
+      $("roomInfo").textContent = "Room उपलब्ध नहीं है।";
+      return;
+    }
+    const room = snapshot.val();
+    const players = Object.values(room.players || {});
+    $("roomInfo").textContent =
+      "Room ID: " + room.id + " | Players: " +
+      players.length + "/6 | " + room.game;
+
+    $("lobbyPlayers").innerHTML = players.map((player, index) =>
+      `<div class="table-choice">Player ${index + 1}: ${escapeHTML(player.name)}</div>`
+    ).join("");
+
+    const isHost = room.hostUid === currentUser?.uid;
+    $("startBtn").classList.toggle("hidden", !isHost || players.length < 2);
+    if (room.status === "playing" && room.gameState) {
+      onlineState = room.gameState;
+      practiceMode = false;
+      startOnlineDisplay();
+    }
+  });
+}
+
+$("leaveBtn").addEventListener("click", async () => {
+  if (!currentTablePath || !currentUser) return;
+  try {
+    if (lobbyListener) lobbyListener();
+    await remove(ref(db, currentTablePath + "/players/" + currentUser.uid));
+    currentTableId = "";
+    currentTablePath = "";
+    showDashboard();
+  } catch (error) {
+    message("Leave error: " + error.message);
+  }
+});
+
+/* MY TABLES */
+$("myTablesBtn").addEventListener("click", () => {
+  hide("dashboardBox");
+  show("myTablesBox");
+  $("myTablesList").innerHTML =
+    '<p class="small">अपने Room देखने के लिए नीचे दिए गए विकल्प का उपयोग करें।</p>';
+});
+ /* ================================
+   PART 3/3 - GAME FUNCTIONS
+================================ */
+
+/* CARD DECK */
+const SUITS = ["♠", "♥", "♦", "♣"];
+const VALUES = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+
+function makeDeck() {
+  const cards = [];
+  let id = 0;
+
+  for (let pack = 0; pack < 2; pack++) {
+    for (const suit of SUITS) {
+      for (let value = 1; value <= 13; value++) {
+        cards.push({
+          id: "c" + (++id),
+          suit,
+          value,
+          label: VALUES[value - 1] + suit,
+          red: suit === "♥" || suit === "♦"
+        });
+      }
+    }
+    cards.push({
+      id: "j" + pack,
+      suit: "J",
+      value: 0,
+      label: "JOKER",
+      red: false,
+      joker: true
+    });
+  }
+  return cards;
+}
+
+function shuffleCards(cards) {
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  return cards;
+}
+
+function sortCards(cards) {
+  return [...cards].sort((a, b) => {
+    if (a.joker) return 1;
+    if (b.joker) return -1;
+    if (a.suit !== b.suit) {
+      return SUITS.indexOf(a.suit) - SUITS.indexOf(b.suit);
+    }
+    return a.value - b.value;
+  });
+}
+
+/* PRACTICE GAME */
+function startPracticeGame() {
+  practiceMode = true;
+  gameStarted = true;
+  selectedCards = [];
+  roundNumber = 1;
+  currentTurn = 0;
+  hasDrawn = false;
+  dropStatus = {};
+
+  const names = [
+    currentUser?.email || "You",
+    "BOT 1", "BOT 2", "BOT 3", "BOT 4", "BOT 5"
+  ];
+
+  practicePlayers = names.map((name, index) => ({
+    uid: index === 0 ? currentUser?.uid : "bot" + index,
+    name,
+    points: 0,
+    isBot: index !== 0
+  }));
+
+  const cards = shuffleCards(makeDeck());
+  practicePlayers.forEach(player => {
+    player.hand = cards.splice(0, 13);
+  });
+
+  deck = cards;
+  discard = [deck.pop()];
+  hand = practicePlayers[0].hand;
+
+  $("gameTitle").textContent = "PRACTICE RUMMY";
+  $("chipDisplay").textContent = "POINTS: " + chips;
+  $("roundDisplay").textContent = "ROUND: " + roundNumber;
+
+  hide("dashboardBox");
+  hide("tablesBox");
+  hide("myTablesBox");
+  hide("lobbyBox");
+  hide("profileBox");
+  show("gameBox");
+
+  gameMessage("आपकी बारी है। DECK या DISCARD से कार्ड उठाएँ।");
+  renderGame();
+}
+
+/* ONLINE GAME SAFETY */
+$("startBtn").addEventListener("click", () => {
+  gameMessage(
+    "ऑनलाइन गेम शुरू करने से पहले कार्डों की निजी सुरक्षा के लिए Firebase नियम और डेटा संरचना ठीक करनी होगी। अभी ऑनलाइन हाथ साझा करना सुरक्षित नहीं है।"
+  );
+});
+
+/* ONLINE DISPLAY */
+function startOnlineDisplay() {
+  hide("lobbyBox");
+  show("gameBox");
+  $("gameTitle").textContent = currentGame;
+  gameMessage(
+    "ऑनलाइन गेम का कार्ड वितरण अभी सुरक्षा जाँच के बाद चालू किया जाएगा।"
+  );
+}
+
+/* DISPLAY GAME */
+function renderGame() {
+  if (!practiceMode) return;
+
+  hand = practicePlayers[0].hand;
+  const seats = $("tableSeats");
+  seats.innerHTML = "";
+
+  practicePlayers.forEach((player, index) => {
+    const seat = document.createElement("div");
+    seat.className = "seat";
+
+    const active = index === currentTurn;
+    seat.innerHTML =
+      `<strong>${escapeHTML(player.name)}</strong>` +
+      `${player.hand.length} Cards` +
+      (active ? "<br>YOUR TURN" : "");
+
+    seats.appendChild(seat);
+  });
+
+  $("cardArea").innerHTML = "";
+
+  hand.forEach((card, index) => {
+    const element = document.createElement("div");
+    element.className = "playing-card";
+    if (card.red) element.classList.add("red-card");
+    if (selectedCards.includes(card.id)) {
+      element.classList.add("selected");
+    }
+
+    element.textContent = card.label;
+    element.draggable = true;
+
+    element.addEventListener("click", () => {
+      toggleCardSelection(card.id);
+    });
+
+    element.addEventListener("dragstart", () => {
+      draggedCardIndex = index;
+      element.classList.add("dragging");
+    });
+
+    element.addEventListener("dragend", () => {
+      element.classList.remove("dragging");
+    });
+
+    element.addEventListener("dragover", event => {
+      event.preventDefault();
+    });
+
+    element.addEventListener("drop", event => {
+      event.preventDefault();
+      if (draggedCardIndex === null) return;
+
+      const moved = hand.splice(draggedCardIndex, 1)[0];
+      hand.splice(index, 0, moved);
+      draggedCardIndex = null;
+      selectedCards = [];
+      renderGame();
+    });
+
+    $("cardArea").appendChild(element);
+  });
+
+  const topCard = discard[discard.length - 1];
+  $("discardPile").textContent = topCard ? topCard.label : "EMPTY";
+  $("deckPile").textContent = "DECK";
+
+  $("roundDisplay").textContent = "ROUND: " + roundNumber;
+  $("chipDisplay").textContent = "POINTS: " + chips;
+
+  $("finishBtn").disabled = hand.length !== 13;
+  $("dropBtn").disabled = dropStatus[currentUser?.uid] === true;
+
+  if (hand.length === 0) {
+    $("cardArea").innerHTML = "आपके पास कार्ड नहीं हैं।";
+  }
+}
+
+/* SELECT CARDS */
+function toggleCardSelection(id) {
+  if (selectedCards.includes(id)) {
+    selectedCards = selectedCards.filter(item => item !== id);
+  } else {
+    selectedCards.push(id);
+  }
+  renderGame();
+}
+
+/* DRAW CARD */
+function drawCard(fromDiscard = false) {
+  if (!practiceMode || !gameStarted) return;
+  if (currentTurn !== 0) {
+    gameMessage("अभी आपकी बारी नहीं है।");
+    return;
+  }
+  if (hasDrawn) {
+    gameMessage("आप इस बारी में कार्ड उठा चुके हैं।");
+    return;
+  }
+
+  let card;
+
+  if (fromDiscard) {
+    card = discard.pop();
+    if (!card) {
+      gameMessage("DISCARD में कार्ड नहीं है।");
+      return;
+    }
+  } else {
+    if (deck.length === 0) {
+      gameMessage("DECK खत्म हो गया।");
+      return;
+    }
+    card = deck.pop();
+  }
+
+  hand.push(card);
+  hasDrawn = true;
+  selectedCards = [];
+  gameMessage("अब एक कार्ड DISCARD कीजिए।");
+  renderGame();
+}
+
+/* DISCARD CARD */
+function discardSelected() {
+  if (!practiceMode || !gameStarted) return;
+  if (currentTurn !== 0) return;
+
+  if (!hasDrawn) {
+    gameMessage("पहले DECK से कार्ड उठाइए।");
+    return;
+  }
+
+  if (selectedCards.length !== 1) {
+    gameMessage("एक कार्ड चुनकर DISCARD दबाइए।");
+    return;
+  }
+
+  const index = hand.findIndex(card =>
+    card.id === selectedCards[0]
+  );
+
+  if (index < 0) return;
+
+  const card = hand.splice(index, 1)[0];
+  discard.push(card);
+  selectedCards = [];
+  hasDrawn = false;
+
+  renderGame();
+  gameMessage("आपकी बारी पूरी हुई।");
+
+  setTimeout(botTurn, 700);
+}
+
+/* BOT TURN */
+function botTurn() {
+  if (!practiceMode || !gameStarted) return;
+
+  currentTurn = 1 + Math.floor(Math.random() * 5);
+  renderGame();
+
+  const player = practicePlayers[currentTurn];
+
+  setTimeout(() => {
+    if (!deck.length) {
+      deck = shuffleCards(discard.slice(0, -1));
+      discard = discard.slice(-1);
+    }
+
+    if (deck.length) {
+      player.hand.push(deck.pop());
+    }
+
+    if (player.hand.length > 13) {
+      const removed = player.hand.pop();
+      discard.push(removed);
+    }
+
+    currentTurn = 0;
+    hasDrawn = false;
+    roundNumber++;
+
+    renderGame();
+    gameMessage("अब आपकी बारी है। कार्ड उठाइए।");
+  }, 900);
+}
+
+/* SORT BUTTON */
+$("sortBtn").addEventListener("click", () => {
+  if (!practiceMode) return;
+  hand = sortCards(hand);
+  practicePlayers[0].hand = hand;
+  selectedCards = [];
+  renderGame();
+  gameMessage("कार्ड SORT हो गए।");
+});
+
+/* MAKE GROUP */
+$("makeGroupBtn").addEventListener("click", () => {
+  if (!practiceMode) return;
+
+  if (selectedCards.length < 3) {
+    gameMessage("GROUP बनाने के लिए कम से कम 3 कार्ड चुनिए।");
+    return;
+  }
+
+  const chosen = hand.filter(card =>
+    selectedCards.includes(card.id)
+  );
+
+  $("groupArea").innerHTML =
+    "SELECTED GROUP: " +
+    chosen.map(card =>
+      `<span class="group-card ${card.red ? "red-card" : ""}">${escapeHTML(card.label)}</span>`
+    ).join("");
+
+  gameMessage("चुने हुए कार्ड GROUP में दिखाए गए हैं।");
+});
+
+/* BASIC HAND CHECK */
+function validateHand(cards) {
+  if (cards.length !== 13) return false;
+
+  const realCards = cards.filter(card => !card.joker);
+  const jokers = cards.filter(card => card.joker);
+
+  if (realCards.length < 3) return false;
+
+  const suits = {};
+  realCards.forEach(card => {
+    if (!suits[card.suit]) suits[card.suit] = [];
+    suits[card.suit].push(card.value);
+  });
+
+  let sequenceFound = false;
+
+  Object.values(suits).forEach(values => {
+    values.sort((a, b) => a - b);
+    let run = 1;
+
+    for (let i = 1; i < values.length; i++) {
+      if (values[i] === values[i - 1] + 1) {
+        run++;
+        if (run >= 3) sequenceFound = true;
+      } else if (values[i] !== values[i - 1]) {
+        run = 1;
+      }
+    }
+  });
+
+  return sequenceFound || jokers.length >= 2;
+}
+
+/* FINISH */
+$("finishBtn").addEventListener("click", () => {
+  if (!practiceMode) return;
+
+  if (hand.length !== 13) {
+    gameMessage("FINISH के लिए आपके पास 13 कार्ड होने चाहिए।");
+    return;
+  }
+
+  if (validateHand(hand)) {
+    gameMessage(
+      "हाथ में एक संभावित सीक्वेंस मिला। पूरी रम्मी वैधता जाँच अभी अधूरी है।"
+    );
+  } else {
+    gameMessage(
+      "अभी वैध सीक्वेंस नहीं मिला। कार्ड व्यवस्थित करके फिर कोशिश करें।"
+    );
+  }
+});
+
+/* DROP */
+$("dropBtn").addEventListener("click", () => {
+  if (!practiceMode || !gameStarted) return;
+
+  if (dropStatus[currentUser?.uid]) {
+    gameMessage("आप पहले ही DROP कर चुके हैं।");
+    return;
+  }
+
+  const points = gameMode === "201" ? 25 : 20;
+  dropStatus[currentUser?.uid] = true;
+  practicePlayers[0].points += points;
+
+  hand = [];
+  practicePlayers[0].hand = hand;
+  selectedCards = [];
+
+  gameMessage("आपने DROP किया। आपके गेम पॉइंट्स में " + points + " जुड़े।");
+  renderGame();
+});
+
+/* DECK AND DISCARD CLICK */
+$("deckPile").addEventListener("click", () => {
+  drawCard(false);
+});
+$("discardPile").addEventListener("click", () => {
+  drawCard(true);
+});
+$("discardBtn").addEventListener("click", discardSelected);
+
+/* EXIT GAME */
+$("exitGameBtn").addEventListener("click", () => {
+  practiceMode = false;
+  gameStarted = false;
+  selectedCards = [];
+  hand = [];
+  deck = [];
+  discard = [];
+  practicePlayers = [];
+  showDashboard();
+  message("आप गेम से बाहर आ गए हैं।");
+});
+
+/* CLEANUP */
+window.addEventListener("beforeunload", () => {
+  if (tableListener) tableListener();
+  if (lobbyListener) lobbyListener();
+});
 </script>
 </body>
 </html>
-
