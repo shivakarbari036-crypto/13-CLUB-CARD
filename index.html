@@ -130,21 +130,21 @@ label{
 }
 
 .game-top{
-  flex:0 0 32px;
+  flex:0 0 22px;
   min-height:0;
   display:flex;
-  justify-content:space-between;
+  justify-content:center;
   align-items:center;
   padding:0 7px;
   gap:5px;
   color:#f3d77a;
   font-size:11px;
   font-weight:bold;
+  letter-spacing:1px;
 }
 
-.game-top button{
-  padding:5px 12px;
-  font-size:10px;
+#playerCount{
+  display:none!important;
 }
 
 #table{
@@ -179,6 +179,18 @@ label{
   letter-spacing:3px;
   white-space:nowrap;
   pointer-events:none;
+}
+
+/* EXIT BUTTON INSIDE TABLE */
+
+#exitGameBtn{
+  position:absolute;
+  top:7px;
+  right:8px;
+  z-index:10;
+  padding:4px 12px;
+  font-size:9px;
+  border-radius:6px;
 }
 
 .seat{
@@ -255,7 +267,7 @@ label{
   cursor:pointer;
 }
 
-/* आपके कार्ड अब टेबल के अंदर हैं */
+/* आपके कार्ड टेबल के अंदर */
 
 #handArea{
   position:absolute;
@@ -373,11 +385,6 @@ label{
     padding:0 4px;
   }
 
-  .game-top button{
-    padding:2px 8px;
-    font-size:8px;
-  }
-
   #table{
     flex:1 1 0;
     min-height:0;
@@ -388,6 +395,13 @@ label{
   #table::before{
     font-size:16px;
     letter-spacing:2px;
+  }
+
+  #exitGameBtn{
+    top:4px;
+    right:5px;
+    padding:3px 9px;
+    font-size:8px;
   }
 
   .seat{
@@ -475,7 +489,6 @@ label{
 
 <section id="authScreen" class="screen">
   <div class="panel">
-    <h2>Welcome to MGP SK</h2>
 
     <input id="email" type="email"
       placeholder="Email address"
@@ -544,12 +557,13 @@ label{
 <section id="gameScreen" class="screen hidden">
 
   <div class="game-top">
-    <span id="gameTitle">PRACTICE RUMMY</span>
-    <span id="playerCount">1/6 Players</span>
-    <button id="exitGameBtn">EXIT</button>
+    <span id="gameTitle">PRACTICE GAME</span>
+    <span id="playerCount" class="hidden">1/6 Players</span>
   </div>
 
   <div id="table">
+
+    <button id="exitGameBtn">EXIT</button>
 
     <div id="seat0" class="seat">YOU</div>
     <div id="seat1" class="seat">BOT 1</div>
@@ -563,7 +577,6 @@ label{
       <div id="discardPile" class="pile">OPEN</div>
     </div>
 
-    <!-- सिर्फ आपके कार्ड यहाँ दिखाई देंगे -->
     <div id="handArea"></div>
 
   </div>
@@ -581,8 +594,7 @@ label{
 </section>
 
 <!-- PART 2 यहाँ से शुरू होगा -->
-  <!-- FIREBASE AND GAME SCRIPT -->
-
+  <!-- PART 2 -->
 <script type="module">
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -608,16 +620,8 @@ import {
 
 /* FIREBASE CONFIG */
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCAtTQn53Ac9-Bc6m3yMcCn_Gje3wxfl1Q",
-  authDomain: "card-club-mgp-sk-9c4a7.firebaseapp.com",
-  databaseURL: "https://card-club-mgp-sk-9c4a7-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "card-club-mgp-sk-9c4a7",
-  storageBucket: "card-club-mgp-sk-9c4a7.firebasestorage.app",
-  messagingSenderId: "1057727688755",
-  appId: "1:1057727688755:web:8d5a82490ceca2cbf43346",
-  measurementId: "G-DYM228WBST"
-};
+/* यहाँ अपने मूल कोड का पूरा firebaseConfig object
+   बिना किसी बदलाव के रखें। */
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -1027,8 +1031,8 @@ function clubStartPractice() {
 
   clubGame.discard.push(clubGame.deck.pop());
 
-  clubGet("gameTitle").textContent = "Practice Game";
-  clubGet("playerCount").textContent = "6/6 Players";
+  clubGet("gameTitle").textContent = "PRACTICE GAME";
+  clubGet("playerCount").textContent = "";
 
   clubUpdateSeats();
   clubRenderHand();
@@ -1038,27 +1042,24 @@ function clubStartPractice() {
   showScreen("game");
 }
 
-/* PLAYER SEATS */
+/* PLAYER SEATS - ONLY NAMES */
 
 function clubUpdateSeats() {
+  const names = [
+    "YOU",
+    "BOT 1",
+    "BOT 2",
+    "BOT 3",
+    "BOT 4",
+    "BOT 5"
+  ];
+
   for (let i = 0; i < 6; i++) {
     const seat = clubGet("seat" + i);
     if (!seat) continue;
 
-    seat.classList.remove("active");
-
-    if (i === clubGame.currentPlayer) {
-      seat.classList.add("active");
-    }
-
-    const names = ["आप", "BOT 1", "BOT 2", "BOT 3", "BOT 4", "BOT 5"];
-
-    seat.textContent = names[i] +
-      (i === 0
-        ? " · " + clubGame.hand.length + " पत्ते"
-        : " · " + (clubGame.bots[i - 1]
-          ? clubGame.bots[i - 1].length
-          : 0) + " पत्ते");
+    seat.classList.toggle("active", i === clubGame.currentPlayer);
+    seat.textContent = names[i];
   }
 }
 
