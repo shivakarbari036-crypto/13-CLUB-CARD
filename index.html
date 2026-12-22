@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -119,7 +120,7 @@ label{
 /* ===== PREMIUM RUMMY TABLE ===== */
 
 #gameScreen{
-  padding:5px;
+  padding:4px;
   overflow:hidden;
   height:calc(100dvh - 46px);
   min-height:0;
@@ -480,6 +481,52 @@ label{
     line-height:10px;
   }
 }
+
+/* ===== TABLE FIT IMPROVEMENTS ===== */
+
+@media (orientation:landscape) and (max-height:420px){
+
+  #gameScreen{
+    padding:2px 4px;
+    gap:2px;
+  }
+
+  .game-top{
+    flex-basis:18px;
+    min-height:18px;
+  }
+
+  #table{
+    border-width:2px;
+    border-radius:16px;
+  }
+
+  #handArea{
+    height:49px;
+    min-height:49px;
+    bottom:3px;
+  }
+
+  .playing-card{
+    height:43px!important;
+    min-height:43px!important;
+  }
+
+  .game-actions{
+    flex-basis:26px;
+    min-height:26px;
+  }
+
+  .game-actions button{
+    height:24px;
+  }
+
+  #gameMessage{
+    flex-basis:9px;
+    min-height:9px;
+    line-height:9px;
+  }
+}
 </style>
 </head>
 
@@ -593,8 +640,7 @@ label{
 
 </section>
 
-<!-- PART 2 यहाँ से शुरू होगा -->
-  <!-- PART 2 -->
+<!-- PART 2 -->
 <script type="module">
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -619,8 +665,18 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 /* FIREBASE CONFIG */
-
-/* यहाँ अपने मूल कोड का पूरा firebaseConfig object
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyCAtTQn53Ac9-Bc6m3yMcCn_Gje3wxfl1Q",
+  authDomain: "card-club-mgp-sk-9c4a7.firebaseapp.com",
+  databaseURL: "https://card-club-mgp-sk-9c4a7-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "card-club-mgp-sk-9c4a7",
+  storageBucket: "card-club-mgp-sk-9c4a7.firebasestorage.app",
+  messagingSenderId: "1057727688755",
+  appId: "1:1057727688755:web:8d5a82490ceca2cbf43346",
+  measurementId: "G-DYM228WBST"
+};
+/* यहाँ अपने पुराने कोड का पूरा firebaseConfig object
    बिना किसी बदलाव के रखें। */
 
 const app = initializeApp(firebaseConfig);
@@ -950,7 +1006,7 @@ async function leaveRoom() {
 }
 
 /* PART 3 यहाँ से शुरू होगा */
-  /* ===== PART 3 : GAME LOGIC ===== */
+/* ===== PART 3 : GAME LOGIC ===== */
 
 const clubGame = {
   deck: [],
