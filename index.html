@@ -8,167 +8,404 @@
 
 <style>
 *{box-sizing:border-box}
-html,body{
-  margin:0;width:100%;height:100%;overflow:hidden;
-}
-body{
-  background:#091b14;color:#f5e6b0;
-  font-family:Arial,sans-serif;
-}
-button,input,select{font:inherit}
-button{
-  border:1px solid #d5b45c;border-radius:9px;
-  padding:10px 14px;
-  background:linear-gradient(135deg,#d8b75e,#98752b);
-  color:#10251c;font-weight:bold;cursor:pointer;
-}
-button:disabled{opacity:.45}
-input,select{
-  width:100%;padding:12px;margin:6px 0;
-  border:1px solid #b99a4c;border-radius:8px;
-  background:#10251c;color:#fff0c0;
-}
-.hidden{display:none!important}
-header{
-  height:46px;display:flex;align-items:center;
-  justify-content:center;border-bottom:1px solid #b99a4c;
-  color:#e7c66d;font-size:19px;font-weight:bold;
-  letter-spacing:1px;
-}
-.screen{
-  width:100%;height:calc(100dvh - 46px);
-  overflow:auto;padding:12px;
-}
-.panel{
-  width:min(100%,430px);margin:16px auto;padding:18px;
-  border:1px solid #b99a4c;border-radius:14px;
-  background:#10251c;box-shadow:0 5px 20px #0008;
-}
-.panel h2{
-  margin:0 0 14px;text-align:center;color:#e7c66d;
-}
-.btnrow{display:flex;gap:8px;flex-wrap:wrap}
-.btnrow button{flex:1}
-.message{
-  min-height:22px;margin:8px 0;text-align:center;
-  color:#f2d98c;font-size:13px;overflow-wrap:anywhere;
-}
-#dashboard .panel button{width:100%;margin:5px 0}
-.small{font-size:12px;color:#d5c99d;text-align:center}
-label{font-size:13px;color:#e7c66d}
 
-/* GAME SCREEN */
-#gameScreen{
-  padding:4px;overflow:hidden;
-  height:calc(100dvh - 46px);
-  display:flex;flex-direction:column;
-}
-.game-top{
-  flex:0 0 30px;display:flex;
-  justify-content:space-between;align-items:center;
-  padding:0 6px;font-size:11px;gap:5px;
-}
-.game-top button{padding:5px 9px;font-size:10px}
-#table{
-  position:relative;width:100%;flex:1 1 auto;
-  min-height:100px;max-height:calc(100% - 125px);
-  border:4px solid #b99a4c;border-radius:48%;
-  background:radial-gradient(ellipse,#287448 0%,#15512f 65%,#0c3521 100%);
-  box-shadow:inset 0 0 18px #001b0c,0 3px 12px #0008;
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
   overflow:hidden;
 }
+
+body{
+  background:#091b14;
+  color:#f5e6b0;
+  font-family:Arial,sans-serif;
+}
+
+button,input,select{font:inherit}
+
+button{
+  border:1px solid #d5b45c;
+  border-radius:9px;
+  padding:10px 14px;
+  background:linear-gradient(135deg,#e5c875,#98752b);
+  color:#10251c;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:disabled{opacity:.45}
+
+input,select{
+  width:100%;
+  padding:12px;
+  margin:6px 0;
+  border:1px solid #b99a4c;
+  border-radius:8px;
+  background:#10251c;
+  color:#fff0c0;
+}
+
+.hidden{display:none!important}
+
+header{
+  height:46px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-bottom:1px solid #b99a4c;
+  color:#e7c66d;
+  font-size:19px;
+  font-weight:bold;
+  letter-spacing:1px;
+  background:#0c2118;
+}
+
+.screen{
+  width:100%;
+  height:calc(100dvh - 46px);
+  overflow:auto;
+  padding:12px;
+}
+
+.panel{
+  width:min(100%,430px);
+  margin:16px auto;
+  padding:18px;
+  border:1px solid #b99a4c;
+  border-radius:14px;
+  background:#10251c;
+  box-shadow:0 5px 20px #0008;
+}
+
+.panel h2{
+  margin:0 0 14px;
+  text-align:center;
+  color:#e7c66d;
+}
+
+.btnrow{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.btnrow button{flex:1}
+
+.message{
+  min-height:22px;
+  margin:8px 0;
+  text-align:center;
+  color:#f2d98c;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+#dashboard .panel button{
+  width:100%;
+  margin:5px 0;
+}
+
+.small{
+  font-size:12px;
+  color:#d5c99d;
+  text-align:center;
+}
+
+label{
+  font-size:13px;
+  color:#e7c66d;
+}
+
+/* PREMIUM INDIAN RUMMY TABLE */
+
+#gameScreen{
+  padding:5px;
+  overflow:hidden;
+  height:calc(100dvh - 46px);
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  background:#091b14;
+}
+
+.game-top{
+  flex:0 0 32px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 7px;
+  gap:5px;
+  color:#f3d77a;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.game-top button{
+  padding:5px 12px;
+  font-size:10px;
+}
+
+#table{
+  position:relative;
+  width:100%;
+  flex:1 1 auto;
+  min-height:150px;
+  max-height:calc(100% - 125px);
+  border:5px solid #c9a64e;
+  border-radius:32px;
+  background:
+    radial-gradient(ellipse at center,
+    #327b4e 0%,
+    #1c6039 48%,
+    #104027 100%);
+  box-shadow:
+    inset 0 0 0 3px #e4c873,
+    inset 0 0 25px #001b0c,
+    0 4px 14px #0009;
+  overflow:hidden;
+}
+
+#table::before{
+  content:"13 CARDS CLUB";
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  color:#e7c66d;
+  opacity:.16;
+  font-size:21px;
+  font-weight:bold;
+  letter-spacing:3px;
+  white-space:nowrap;
+  pointer-events:none;
+}
+
 .seat{
-  position:absolute;min-width:55px;max-width:90px;
-  padding:4px 6px;border:1px solid #d6b65d;
-  border-radius:9px;background:#10251c;color:#f5e6b0;
-  text-align:center;font-size:10px;
+  position:absolute;
+  min-width:64px;
+  max-width:105px;
+  padding:6px 8px;
+  border:1px solid #e4c873;
+  border-radius:12px;
+  background:linear-gradient(145deg,#183d2b,#092419);
+  color:#ffe6a0;
+  text-align:center;
+  font-size:10px;
+  font-weight:bold;
+  line-height:1.4;
   transform:translate(-50%,-50%);
+  box-shadow:0 3px 8px #0007;
+  z-index:2;
 }
-.seat.active{background:#947329;color:white}
+
+.seat.active{
+  background:linear-gradient(135deg,#e5c36b,#967027);
+  color:#172b1e;
+  border:2px solid #fff0b0;
+  box-shadow:0 0 12px #eacb70;
+}
+
 #seat0{
-  left:50%;bottom:2px;top:auto;
-  transform:translate(-50%,0);
-}
-#seat1{left:18%;top:72%}
-#seat2{left:12%;top:28%}
-#seat3{left:50%;top:10%}
-#seat4{left:88%;top:28%}
-#seat5{left:82%;top:72%}
-.center-piles{
-  position:absolute;left:50%;top:50%;
+  left:50%;
+  top:88%;
+  bottom:auto;
   transform:translate(-50%,-50%);
-  display:flex;align-items:center;gap:12px;
 }
+
+#seat1{left:17%;top:70%}
+#seat2{left:16%;top:27%}
+#seat3{left:50%;top:13%}
+#seat4{left:84%;top:27%}
+#seat5{left:83%;top:70%}
+
+.center-piles{
+  position:absolute;
+  left:50%;
+  top:48%;
+  transform:translate(-50%,-50%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  z-index:1;
+}
+
 .pile{
-  width:42px;height:58px;border:2px solid #e6d39a;
-  border-radius:6px;background:#f7f0d9;color:#17452c;
-  display:flex;align-items:center;justify-content:center;
-  font-weight:bold;font-size:11px;box-shadow:2px 3px 5px #0008;
-  user-select:none;cursor:pointer;
+  width:49px;
+  height:68px;
+  border:2px solid #e8d59e;
+  border-radius:7px;
+  background:linear-gradient(145deg,#fffef4,#e9dfc5);
+  color:#17452c;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  white-space:pre-line;
+  font-weight:bold;
+  font-size:10px;
+  box-shadow:2px 4px 8px #0009;
+  user-select:none;
+  cursor:pointer;
 }
+
 #handArea{
-  flex:0 0 76px;width:100%;margin-top:3px;
-  overflow-x:auto;overflow-y:hidden;
-  display:flex;flex-wrap:nowrap;align-items:center;
-  justify-content:flex-start;gap:4px;padding:4px 5px;
-  touch-action:pan-x;scrollbar-width:thin;
+  flex:0 0 86px;
+  width:100%;
+  margin-top:3px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:flex-start;
+  gap:5px;
+  padding:5px;
+  background:linear-gradient(90deg,#102b1d,#173d29,#102b1d);
+  border:1px solid #a9863c;
+  border-radius:10px;
+  touch-action:pan-x;
+  scrollbar-width:thin;
 }
+
 .playing-card{
-  flex:0 0 43px;width:43px;min-width:43px;height:62px;
-  border:1px solid #e9dfc4;border-radius:5px;
-  background:#fffdf3;color:#151515;
-  display:flex;align-items:center;justify-content:center;
-  font-weight:bold;font-size:12px;box-shadow:1px 2px 4px #0008;
-  user-select:none;touch-action:pan-x;
+  flex:0 0 48px;
+  width:48px;
+  min-width:48px;
+  height:70px;
+  border:1px solid #e9dfc4;
+  border-radius:7px;
+  background:#fffdf3;
+  color:#151515;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  font-size:14px;
+  box-shadow:1px 3px 5px #0008;
+  user-select:none;
+  touch-action:pan-x;
 }
+
 .playing-card.red{color:#c31d26}
+
 .playing-card.selected{
-  outline:3px solid #e3bd45;transform:translateY(-5px);
+  outline:3px solid #e3bd45;
+  transform:translateY(-5px);
 }
+
 .game-actions{
-  flex:0 0 44px;display:flex;align-items:center;
-  justify-content:center;gap:4px;padding:3px;
+  flex:0 0 43px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  padding:3px;
 }
+
 .game-actions button{
-  flex:1;min-width:0;padding:8px 2px;font-size:10px;
+  flex:1;
+  min-width:0;
+  padding:9px 2px;
+  font-size:10px;
+  border-radius:7px;
 }
+
 #gameMessage{
-  flex:0 0 16px;text-align:center;font-size:10px;
-  color:#e7c66d;white-space:nowrap;overflow:hidden;
+  flex:0 0 18px;
+  text-align:center;
+  font-size:10px;
+  color:#e7c66d;
+  white-space:nowrap;
+  overflow:hidden;
 }
+
 @media (orientation:landscape){
-  header{height:32px;font-size:15px}
-  .screen,#gameScreen{height:calc(100dvh - 32px)}
-  #gameScreen{padding:3px}
-  .game-top{flex-basis:24px}
-  #table{max-height:calc(100% - 96px)}
-  #handArea{flex-basis:52px;gap:3px;padding:2px}
-  .playing-card{
-    flex:1 1 0;width:auto;min-width:0;
-    max-width:38px;height:46px;font-size:11px;padding:2px;
+
+  header{
+    height:32px;
+    font-size:15px;
   }
+
+  .screen,#gameScreen{
+    height:calc(100dvh - 32px);
+  }
+
+  #gameScreen{padding:3px}
+
+  .game-top{flex-basis:24px}
+
+  #table{
+    max-height:calc(100% - 96px);
+  }
+
+  #handArea{
+    flex-basis:55px;
+    gap:3px;
+    padding:2px;
+  }
+
+  .playing-card{
+    flex:1 1 0;
+    width:auto;
+    min-width:0;
+    max-width:38px;
+    height:46px;
+    font-size:11px;
+  }
+
   .game-actions{flex-basis:34px}
-  .game-actions button{padding:5px 1px;font-size:9px}
-  #gameMessage{flex-basis:12px;font-size:9px}
-  .pile{width:36px;height:49px;font-size:10px}
-  .seat{font-size:9px;padding:3px 5px}
+
+  .game-actions button{
+    padding:5px 1px;
+    font-size:9px;
+  }
+
+  #gameMessage{
+    flex-basis:12px;
+    font-size:9px;
+  }
+
+  .pile{
+    width:40px;
+    height:52px;
+  }
+
+  .seat{
+    font-size:9px;
+    padding:4px 6px;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <header>13 CARDS CLUB - MGP SK</header>
 
 <section id="authScreen" class="screen">
   <div class="panel">
     <h2>Welcome to MGP SK</h2>
-    <input id="email" type="email" placeholder="Email address" autocomplete="email">
-    <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+
+    <input id="email" type="email"
+      placeholder="Email address"
+      autocomplete="email">
+
+    <input id="password" type="password"
+      placeholder="Password"
+      autocomplete="current-password">
+
     <div class="btnrow">
       <button id="loginBtn">LOGIN</button>
       <button id="registerBtn">REGISTER</button>
     </div>
-    <button id="forgotBtn" style="width:100%;margin-top:8px">FORGOT PASSWORD</button>
+
+    <button id="forgotBtn"
+      style="width:100%;margin-top:8px">
+      FORGOT PASSWORD
+    </button>
+
     <div id="authMessage" class="message"></div>
   </div>
 </section>
@@ -177,54 +414,72 @@ label{font-size:13px;color:#e7c66d}
   <div class="panel">
     <h2>13 Cards Club</h2>
     <p id="userInfo" class="small"></p>
+
     <button id="practiceBtn">PRACTICE GAME</button>
     <button id="createRoomBtn">CREATE ROOM</button>
     <button id="joinRoomBtn">JOIN ROOM</button>
     <button id="logoutBtn">LOGOUT</button>
+
     <div id="roomMessage" class="message"></div>
   </div>
 
   <div id="roomPanel" class="panel hidden">
     <h2>GAME ROOM</h2>
+
     <label>Game Type</label>
     <select id="gameType">
       <option value="POOL_RUMMY">Pool Rummy</option>
       <option value="POINTS_RUMMY">Points Rummy</option>
       <option value="DEALS_RUMMY">Deals Rummy</option>
     </select>
+
     <label>Points</label>
     <select id="pointsType">
       <option value="101">101 Points</option>
       <option value="201">201 Points</option>
     </select>
+
     <input id="roomIdInput" placeholder="Room ID">
+
     <div class="btnrow">
       <button id="confirmCreateBtn">CREATE</button>
       <button id="confirmJoinBtn">JOIN</button>
     </div>
+
     <div id="roomStatus" class="message"></div>
   </div>
 </section>
 
+<!-- PART 2 CONTINUES -->
+
+<!-- GAME TABLE HTML -->
+
 <section id="gameScreen" class="screen hidden">
+
   <div class="game-top">
     <span id="gameTitle">PRACTICE RUMMY</span>
     <span id="playerCount">1/6 Players</span>
     <button id="exitGameBtn">EXIT</button>
   </div>
+
   <div id="table">
+
     <div id="seat0" class="seat">YOU</div>
     <div id="seat1" class="seat">BOT 1</div>
     <div id="seat2" class="seat">BOT 2</div>
     <div id="seat3" class="seat">BOT 3</div>
     <div id="seat4" class="seat">BOT 4</div>
     <div id="seat5" class="seat">BOT 5</div>
+
     <div class="center-piles">
       <div id="deckPile" class="pile">DECK</div>
       <div id="discardPile" class="pile">OPEN</div>
     </div>
+
   </div>
+
   <div id="handArea"></div>
+
   <div class="game-actions">
     <button id="sortBtn">SORT</button>
     <button id="groupBtn">MAKE GROUP</button>
@@ -232,10 +487,12 @@ label{font-size:13px;color:#e7c66d}
     <button id="discardBtn">DISCARD</button>
     <button id="packBtn">PACK</button>
   </div>
+
   <div id="gameMessage"></div>
+
 </section>
 
-<!-- PART 2 यहां से शुरू होगा -->
+<!-- FIREBASE AND GAME SCRIPT -->
 
 <script type="module">
 
@@ -261,6 +518,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 /* FIREBASE CONFIG */
+
 const firebaseConfig = {
   apiKey: "AIzaSyCAtTQn53Ac9-Bc6m3yMcCn_Gje3wxfl1Q",
   authDomain: "card-club-mgp-sk-9c4a7.firebaseapp.com",
@@ -307,6 +565,7 @@ function showRoomMessage(message, error = false) {
 }
 
 /* LOGIN */
+
 el("loginBtn").addEventListener("click", async () => {
   const email = el("email").value.trim();
   const password = el("password").value;
@@ -325,6 +584,7 @@ el("loginBtn").addEventListener("click", async () => {
 });
 
 /* REGISTER */
+
 el("registerBtn").addEventListener("click", async () => {
   const email = el("email").value.trim();
   const password = el("password").value;
@@ -348,6 +608,7 @@ el("registerBtn").addEventListener("click", async () => {
 });
 
 /* FORGOT PASSWORD */
+
 el("forgotBtn").addEventListener("click", async () => {
   const email = el("email").value.trim();
 
@@ -365,6 +626,7 @@ el("forgotBtn").addEventListener("click", async () => {
 });
 
 /* LOGOUT */
+
 el("logoutBtn").addEventListener("click", async () => {
   try {
     await leaveRoom();
@@ -375,6 +637,7 @@ el("logoutBtn").addEventListener("click", async () => {
 });
 
 /* AUTH STATE */
+
 onAuthStateChanged(auth, user => {
   currentUser = user || null;
 
@@ -393,6 +656,7 @@ onAuthStateChanged(auth, user => {
 });
 
 /* ROOM PANEL */
+
 el("createRoomBtn").addEventListener("click", () => {
   roomMode = "create";
   roomPanel.classList.remove("hidden");
@@ -419,6 +683,7 @@ function cleanRoomId(value) {
 }
 
 /* WATCH ROOM */
+
 function watchRoom(roomId) {
   if (roomUnsubscribe) roomUnsubscribe();
 
@@ -437,8 +702,10 @@ function watchRoom(roomId) {
     const maxPlayers = Number(room.maxPlayers) || 6;
 
     el("playerCount").textContent = count + "/" + maxPlayers + " Players";
+
     el("roomStatus").textContent =
       "Room: " + roomId + " | Players: " + count + "/" + maxPlayers;
+
     el("gameTitle").textContent = "13 Cards Club - " + roomId;
 
     showRoomMessage("Room तैयार है। खिलाड़ी: " + count + "/" + maxPlayers);
@@ -448,6 +715,7 @@ function watchRoom(roomId) {
 }
 
 /* CREATE ROOM */
+
 el("confirmCreateBtn").addEventListener("click", async () => {
   if (!currentUser) {
     showRoomMessage("पहले Login कीजिए।", true);
@@ -467,6 +735,7 @@ el("confirmCreateBtn").addEventListener("click", async () => {
       gameType: el("gameType").value,
       pointsType: el("pointsType").value,
       createdAt: serverTimestamp(),
+
       players: {
         [currentUser.uid]: {
           uid: currentUser.uid,
@@ -481,6 +750,7 @@ el("confirmCreateBtn").addEventListener("click", async () => {
 
     el("roomIdInput").value = roomId;
     watchRoom(roomId);
+
     showRoomMessage("Room बन गया! ID: " + roomId, false);
 
   } catch (error) {
@@ -489,6 +759,7 @@ el("confirmCreateBtn").addEventListener("click", async () => {
 });
 
 /* JOIN ROOM */
+
 el("confirmJoinBtn").addEventListener("click", async () => {
   if (!currentUser) {
     showRoomMessage("पहले Login कीजिए।", true);
@@ -515,6 +786,7 @@ el("confirmJoinBtn").addEventListener("click", async () => {
       if (room.players[currentUser.uid]) return room;
 
       const count = Object.keys(room.players).length;
+
       if (count >= Number(room.maxPlayers || 6)) return;
 
       room.players[currentUser.uid] = {
@@ -555,6 +827,7 @@ el("confirmJoinBtn").addEventListener("click", async () => {
 });
 
 /* LEAVE ROOM */
+
 async function leaveRoom() {
   if (!currentUser || !currentRoomId) return;
 
@@ -583,7 +856,7 @@ async function leaveRoom() {
   currentRoomId = null;
 }
 
-/* PART 3 यहां से जारी होगा */
+/* PART 3 CONTINUES */
 
 /* ===== PART 3 : GAME LOGIC ===== */
 
@@ -600,7 +873,7 @@ const clubGame = {
   points: 101
 };
 
-const clubGet = (id) => document.getElementById(id);
+const clubGet = id => document.getElementById(id);
 
 function clubMakeDeck() {
   const suits = ["♠", "♥", "♦", "♣"];
@@ -618,6 +891,7 @@ function clubMakeDeck() {
         });
       }
     }
+
     cards.push({
       id: "joker-" + pack,
       suit: "★",
@@ -637,6 +911,8 @@ function clubShuffle(cards) {
   return cards;
 }
 
+/* START PRACTICE */
+
 function clubStartPractice() {
   if (clubGame.started) return;
 
@@ -650,10 +926,12 @@ function clubStartPractice() {
   clubGame.started = true;
 
   const pointsSelect = clubGet("pointsType");
-  clubGame.points = pointsSelect && pointsSelect.value === "201" ? 201 : 101;
+  clubGame.points =
+    pointsSelect && pointsSelect.value === "201" ? 201 : 101;
 
   for (let i = 0; i < 13; i++) {
     clubGame.hand.push(clubGame.deck.pop());
+
     for (let b = 0; b < 5; b++) {
       clubGame.bots[b].push(clubGame.deck.pop());
     }
@@ -661,11 +939,8 @@ function clubStartPractice() {
 
   clubGame.discard.push(clubGame.deck.pop());
 
-  const title = clubGet("gameTitle");
-  if (title) title.textContent = "Practice Game";
-
-  const count = clubGet("playerCount");
-  if (count) count.textContent = "6/6 Players";
+  clubGet("gameTitle").textContent = "Practice Game";
+  clubGet("playerCount").textContent = "6/6 Players";
 
   clubUpdateSeats();
   clubRenderHand();
@@ -675,18 +950,31 @@ function clubStartPractice() {
   showScreen("game");
 }
 
+/* PLAYER SEATS */
+
 function clubUpdateSeats() {
   for (let i = 0; i < 6; i++) {
     const seat = clubGet("seat" + i);
     if (!seat) continue;
 
     seat.classList.remove("active");
-    if (i === clubGame.currentPlayer) seat.classList.add("active");
+
+    if (i === clubGame.currentPlayer) {
+      seat.classList.add("active");
+    }
 
     const names = ["आप", "BOT 1", "BOT 2", "BOT 3", "BOT 4", "BOT 5"];
-    seat.textContent = names[i] + (i === 0 ? " · " + clubGame.hand.length + " पत्ते" : " · " + (clubGame.bots[i - 1] ? clubGame.bots[i - 1].length : 0) + " पत्ते");
+
+    seat.textContent = names[i] +
+      (i === 0
+        ? " · " + clubGame.hand.length + " पत्ते"
+        : " · " + (clubGame.bots[i - 1]
+          ? clubGame.bots[i - 1].length
+          : 0) + " पत्ते");
   }
 }
+
+/* DISPLAY CARDS */
 
 function clubRenderHand() {
   const area = clubGet("handArea");
@@ -696,35 +984,47 @@ function clubRenderHand() {
   area.style.display = "flex";
   area.style.flexWrap = "nowrap";
   area.style.overflowX = "auto";
-  area.style.gap = "6px";
-  area.style.padding = "10px 4px";
+  area.style.gap = "5px";
+  area.style.padding = "5px";
 
   clubGame.hand.forEach((card, index) => {
     const button = document.createElement("button");
+
     button.type = "button";
     button.className = "playing-card";
-    if (card.red) button.classList.add("red");
-    if (clubGame.selected.includes(index)) button.classList.add("selected");
 
-    button.textContent = card.value === "JOKER" ? "★" : card.value + card.suit;
+    if (card.red) button.classList.add("red");
+
+    if (clubGame.selected.includes(index)) {
+      button.classList.add("selected");
+    }
+
+    button.textContent =
+      card.value === "JOKER"
+        ? "★"
+        : card.value + card.suit;
+
     button.style.flex = "0 0 48px";
     button.style.minWidth = "48px";
-    button.style.height = "76px";
+    button.style.height = "70px";
     button.style.borderRadius = "7px";
     button.style.background = "#fff";
     button.style.color = card.red ? "#c62828" : "#17231b";
     button.style.fontWeight = "bold";
-    button.style.fontSize = card.value === "JOKER" ? "19px" : "15px";
+    button.style.fontSize =
+      card.value === "JOKER" ? "19px" : "14px";
 
     button.addEventListener("click", () => {
       if (!clubGame.started || clubGame.currentPlayer !== 0) return;
 
       const found = clubGame.selected.indexOf(index);
+
       if (found >= 0) {
         clubGame.selected.splice(found, 1);
       } else {
         clubGame.selected.push(index);
       }
+
       clubRenderHand();
     });
 
@@ -732,16 +1032,20 @@ function clubRenderHand() {
   });
 }
 
+/* DECK AND OPEN PILE */
+
 function clubUpdatePiles() {
   const deckPile = clubGet("deckPile");
   const discardPile = clubGet("discardPile");
 
   if (deckPile) {
-    deckPile.textContent = "DECK\n" + clubGame.deck.length + " पत्ते";
+    deckPile.textContent =
+      "DECK\n" + clubGame.deck.length + " पत्ते";
   }
 
   if (discardPile) {
     const top = clubGame.discard[clubGame.discard.length - 1];
+
     discardPile.textContent = top
       ? (top.value === "JOKER" ? "★" : top.value + top.suit)
       : "खाली";
@@ -753,12 +1057,16 @@ function clubSetMessage(message) {
   if (box) box.textContent = message;
 }
 
+/* DRAW FROM DECK */
+
 function clubDrawFromDeck() {
   if (!clubGame.started || clubGame.currentPlayer !== 0) return;
+
   if (clubGame.hasDrawn) {
     clubSetMessage("इस बारी में आप पहले ही पत्ता उठा चुके हैं। अब एक पत्ता फेंकिए।");
     return;
   }
+
   if (clubGame.deck.length === 0) {
     clubSetMessage("Deck में पत्ते खत्म हो गए हैं।");
     return;
@@ -767,14 +1075,19 @@ function clubDrawFromDeck() {
   clubGame.hand.push(clubGame.deck.pop());
   clubGame.hasDrawn = true;
   clubGame.selected = [];
+
   clubRenderHand();
   clubUpdatePiles();
   clubUpdateSeats();
+
   clubSetMessage("पत्ता उठा लिया गया। अब फेंकने के लिए एक पत्ता चुनें।");
 }
 
+/* DRAW FROM OPEN PILE */
+
 function clubDrawFromDiscard() {
   if (!clubGame.started || clubGame.currentPlayer !== 0) return;
+
   if (clubGame.hasDrawn) {
     clubSetMessage("इस बारी में आप पहले ही पत्ता उठा चुके हैं। अब एक पत्ता फेंकिए।");
     return;
@@ -788,11 +1101,15 @@ function clubDrawFromDiscard() {
   clubGame.hand.push(clubGame.discard.pop());
   clubGame.hasDrawn = true;
   clubGame.selected = [];
+
   clubRenderHand();
   clubUpdatePiles();
   clubUpdateSeats();
+
   clubSetMessage("खुला पत्ता उठा लिया गया। अब एक पत्ता चुनकर फेंकें।");
 }
+
+/* DISCARD CARD */
 
 function clubDiscardSelected() {
   if (!clubGame.started || clubGame.currentPlayer !== 0) return;
@@ -821,17 +1138,25 @@ function clubDiscardSelected() {
   clubUpdateSeats();
 
   clubGame.currentPlayer = 1;
+
   clubSetMessage("आपकी बारी पूरी हुई। अब BOT खिलाड़ियों की बारी है।");
+
   clubUpdateSeats();
   clubBotTurn();
 }
 
+/* BOT TURN */
+
 function clubBotTurn() {
   if (!clubGame.started || clubGame.currentPlayer === 0) return;
 
-  if (clubGame.botTimer) clearTimeout(clubGame.botTimer);
+  if (clubGame.botTimer) {
+    clearTimeout(clubGame.botTimer);
+  }
 
   clubGame.botTimer = setTimeout(() => {
+    if (!clubGame.started) return;
+
     const botIndex = clubGame.currentPlayer - 1;
     const botHand = clubGame.bots[botIndex];
 
@@ -849,6 +1174,7 @@ function clubBotTurn() {
     if (botHand.length > 0) {
       const discardIndex = Math.floor(Math.random() * botHand.length);
       const discarded = botHand.splice(discardIndex, 1)[0];
+
       clubGame.discard.push(discarded);
     }
 
@@ -865,74 +1191,138 @@ function clubBotTurn() {
       clubSetMessage("अब आपकी बारी है। Deck या खुले पत्ते से एक पत्ता उठाइए।");
       clubUpdateSeats();
     }
+
   }, 900);
 }
+
+/* SORT CARDS */
 
 function clubSortCards() {
   if (!clubGame.started) return;
 
-  const suitOrder = {"♠": 0, "♥": 1, "♦": 2, "♣": 3, "★": 4};
-  const valueOrder = {"A": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "9": 9, "10": 10, "J": 11, "Q": 12, "K": 13, "JOKER": 14};
+  const suitOrder = {
+    "♠": 0,
+    "♥": 1,
+    "♦": 2,
+    "♣": 3,
+    "★": 4
+  };
+
+  const valueOrder = {
+    "A": 1, "2": 2, "3": 3, "4": 4,
+    "5": 5, "6": 6, "7": 7, "8": 8,
+    "9": 9, "10": 10, "J": 11,
+    "Q": 12, "K": 13, "JOKER": 14
+  };
 
   clubGame.hand.sort((a, b) => {
     const suitDiff = suitOrder[a.suit] - suitOrder[b.suit];
+
     return suitDiff || valueOrder[a.value] - valueOrder[b.value];
   });
 
   clubGame.selected = [];
+
   clubRenderHand();
   clubSetMessage("आपके पत्ते क्रम में लगा दिए गए हैं।");
 }
 
+/* GROUP CARDS */
+
 function clubGroupCards() {
   if (!clubGame.started) return;
+
   clubSetMessage("पत्तों को समूह में रखने के लिए कार्ड चुन सकते हैं। यह अभी केवल चयन सुविधा है; पूरी रमी सीक्वेंस जाँच अभी शामिल नहीं है।");
 }
+
+/* PACK GAME */
 
 function clubPackGame() {
   if (!clubGame.started) return;
 
   const penalty = clubGame.points === 201 ? 25 : 20;
-  clubSetMessage("आपने PACK किया। इस गेम में " + penalty + " पॉइंट की पेनल्टी लागू होगी।");
+
+  clubSetMessage(
+    "आपने PACK किया। इस गेम में " +
+    penalty +
+    " पॉइंट की पेनल्टी लागू होगी।"
+  );
+
   clubGame.started = false;
-  if (clubGame.botTimer) clearTimeout(clubGame.botTimer);
+
+  if (clubGame.botTimer) {
+    clearTimeout(clubGame.botTimer);
+  }
 }
 
+/* EXIT GAME */
+
 function clubExitGame() {
-  if (clubGame.botTimer) clearTimeout(clubGame.botTimer);
+  if (clubGame.botTimer) {
+    clearTimeout(clubGame.botTimer);
+  }
+
   clubGame.started = false;
   clubGame.selected = [];
+
   showScreen("dashboard");
 }
 
+/* BUTTON EVENTS */
+
 const practiceButton = clubGet("practiceBtn");
+
 if (practiceButton) {
   practiceButton.addEventListener("click", clubStartPractice);
 }
 
 const sortButton = clubGet("sortBtn");
-if (sortButton) sortButton.addEventListener("click", clubSortCards);
+
+if (sortButton) {
+  sortButton.addEventListener("click", clubSortCards);
+}
 
 const groupButton = clubGet("groupBtn");
-if (groupButton) groupButton.addEventListener("click", clubGroupCards);
+
+if (groupButton) {
+  groupButton.addEventListener("click", clubGroupCards);
+}
 
 const drawButton = clubGet("drawBtn");
-if (drawButton) drawButton.addEventListener("click", clubDrawFromDeck);
+
+if (drawButton) {
+  drawButton.addEventListener("click", clubDrawFromDeck);
+}
 
 const discardButton = clubGet("discardBtn");
-if (discardButton) discardButton.addEventListener("click", clubDiscardSelected);
+
+if (discardButton) {
+  discardButton.addEventListener("click", clubDiscardSelected);
+}
 
 const packButton = clubGet("packBtn");
-if (packButton) packButton.addEventListener("click", clubPackGame);
+
+if (packButton) {
+  packButton.addEventListener("click", clubPackGame);
+}
 
 const exitButton = clubGet("exitGameBtn");
-if (exitButton) exitButton.addEventListener("click", clubExitGame);
+
+if (exitButton) {
+  exitButton.addEventListener("click", clubExitGame);
+}
 
 const deckButton = clubGet("deckPile");
-if (deckButton) deckButton.addEventListener("click", clubDrawFromDeck);
+
+if (deckButton) {
+  deckButton.addEventListener("click", clubDrawFromDeck);
+}
 
 const openDiscardButton = clubGet("discardPile");
-if (openDiscardButton) openDiscardButton.addEventListener("click", clubDrawFromDiscard);
+
+if (openDiscardButton) {
+  openDiscardButton.addEventListener("click", clubDrawFromDiscard);
+}
 
 /* ===== END PART 3 ===== */
 
