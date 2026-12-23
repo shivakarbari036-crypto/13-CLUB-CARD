@@ -32,7 +32,6 @@ h1,h2,h3{color:var(--gold);text-align:center}
 .game-top h2{margin:0;text-align:center;font-size:14px;white-space:normal;font-weight:bold}
 .game-top button{padding:8px 5px;font-size:11px}
 
-/* गेम के नीचे हिंदी निर्देश और मैसेज नहीं दिखेंगे */
 .game-message,.group-info{display:none!important}
 
 .oval-table{
@@ -48,7 +47,6 @@ h1,h2,h3{color:var(--gold);text-align:center}
 .pile.deck-pile{color:white;background:repeating-linear-gradient(45deg,#174b32,#174b32 5px,#236341 5px,#236341 10px)}
 .pile strong{font-size:21px}
 
-/* पांच BOT टेबल के अंदर कर्व में */
 .seat{
  position:absolute;min-width:54px;max-width:88px;
  padding:4px 5px;border:1px solid #d8b95d;
@@ -94,8 +92,6 @@ h1,h2,h3{color:var(--gold);text-align:center}
 .card-group{display:flex;flex:0 0 auto;align-items:flex-end;gap:2px;margin-right:11px}
 .card-group .playing-card{flex:0 1 36px;width:clamp(20px,7.25vw,36px)}
 .card-group .playing-card:first-child{margin-left:0}
-
-/* कार्ड खींचते समय जगह दिखाने का संकेत */
 .card-drop-marker{
  width:4px;height:65px;flex:0 0 4px;
  background:#ffe08a;border-radius:4px;
@@ -162,12 +158,20 @@ body.game-active{overflow-x:hidden}
 <div id="welcomeText" class="status"></div>
 <div id="playerIdText" class="info"></div>
 <div class="gold-line"></div>
-<button id="createRoomBtn" class="full">CREATE ONLINE ROOM</button>
-<button id="joinRoomBtn" class="full">JOIN ROOM</button>
+
 <button id="practiceBtn" class="full">PRACTICE GAME</button>
+<button id="poolRummyBtn" class="full">POOL RUMMY</button>
+<button id="dealRummyBtn" class="full">DEAL RUMMY</button>
+<button id="pointRummyBtn" class="full">POINT RUMMY</button>
 <button id="profileBtn" class="full">MY PROFILE</button>
 <button id="logoutBtn" class="full">LOGOUT</button>
 </section>
+
+<!-- पुराने Online Room controls छिपे रहेंगे ताकि बाकी मौजूदा कोड सुरक्षित रहे -->
+<div class="hidden">
+<button id="createRoomBtn">CREATE ONLINE ROOM</button>
+<button id="joinRoomBtn">JOIN ROOM</button>
+</div>
 
 <section id="joinBox" class="panel hidden">
 <h2>JOIN ROOM</h2>
@@ -227,7 +231,6 @@ body.game-active{overflow-x:hidden}
 </section>
 </section>
 </div>
-
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
@@ -261,6 +264,7 @@ let currentRoomCode="";
 let roomListenerRef=null;
 let roomPlayersCache={};
 let practiceMode=false;
+let selectedRummyMode="practice";
 
 function showSection(id){
  const e=$(id);
@@ -476,15 +480,19 @@ async function logoutUser(){
  roomPlayersCache={};
  showLogin();
 }
- $("loginBtn").addEventListener("click",loginUser);
+
+$("loginBtn").addEventListener("click",loginUser);
 $("registerBtn").addEventListener("click",registerUser);
 $("forgotBtn").addEventListener("click",resetPassword);
 $("logoutBtn").addEventListener("click",logoutUser);
+
+/* पुराने Online Room buttons अब dashboard में नहीं दिखते */
 $("createRoomBtn").addEventListener("click",createRoom);
 $("joinRoomBtn").addEventListener("click",showJoinBox);
 $("confirmJoinBtn").addEventListener("click",joinRoom);
 $("cancelJoinBtn").addEventListener("click",showDashboard);
 $("leaveRoomBtn").addEventListener("click",leaveRoom);
+
 $("profileBtn").addEventListener("click",showProfile);
 $("profileBackBtn").addEventListener("click",showDashboard);
 
@@ -499,8 +507,7 @@ onAuthStateChanged(auth,user=>{
   showLogin();
  }
 });
-
-let gameDeck=[];
+ let gameDeck=[];
 let discardPileCards=[];
 let playerHand=[];
 let selectedCardIds=new Set();
@@ -675,7 +682,7 @@ function renderHand(){
  $("groupInfo").textContent="";
 }
 
-/* कार्ड को केवल अपने हाथ के अंदर खिसकाने की सुविधा */
+/* कार्ड केवल अपने हाथ के अंदर खिसकेंगे */
 const cardArea=$("cardArea");
 
 cardArea.addEventListener("pointerdown",event=>{
@@ -729,7 +736,6 @@ document.addEventListener("pointerup",event=>{
    event.clientX,event.clientY
   );
 
-  /* टेबल के बाहर या किसी दूसरे हिस्से में ड्रॉप नहीं होगा */
   if(targetElement&&cardArea.contains(targetElement)){
    moveCardInHand(cardId,targetElement,event.clientX);
   }else{
@@ -763,7 +769,8 @@ cardArea.addEventListener("click",event=>{
 
  renderHand();
 });
- function renderDiscardPile(){
+
+function renderDiscardPile(){
  const pile=$("discardPile");
  const top=discardPileCards[discardPileCards.length-1];
 
@@ -810,7 +817,8 @@ function renderSeats(){
  $("seatBottom").innerHTML="YOU<small>"+playerHand.length+" Cards</small>";
 }
 
-function startGame(isPractice=false){
+/* गेम शुरू करना */
+function startGame(isPractice=false,modeTitle="Online Game"){
  practiceMode=isPractice;
  cardSequence=0;
  gameDeck=shuffleDeck(buildDeck());
@@ -826,7 +834,7 @@ function startGame(isPractice=false){
   playerHand.push(gameDeck.pop());
  }
 
- $("gameTitle").textContent=practiceMode?"Practice Game":"Online Game";
+ $("gameTitle").textContent=modeTitle;
 
  showGameMessage("");
  hideAllSections();
@@ -846,7 +854,7 @@ function startOnlineGame(){
   return;
  }
 
- startGame(false);
+ startGame(false,"Online Game");
 }
 
 function drawFromDeck(){
@@ -955,7 +963,24 @@ function exitGame(){
  }
 }
 
-$("practiceBtn").addEventListener("click",()=>startGame(true));
+/* डैशबोर्ड के गेम बटन */
+$("practiceBtn").addEventListener("click",()=>{
+ startGame(true,"Practice Game");
+});
+
+$("poolRummyBtn").addEventListener("click",()=>{
+ startGame(true,"Pool Rummy");
+});
+
+$("dealRummyBtn").addEventListener("click",()=>{
+ startGame(true,"Deal Rummy");
+});
+
+$("pointRummyBtn").addEventListener("click",()=>{
+ startGame(true,"Point Rummy");
+});
+
+/* बाकी गेम कंट्रोल */
 $("dealGameBtn").addEventListener("click",startOnlineGame);
 $("backToLobbyBtn").addEventListener("click",exitGame);
 $("makeGroupBtn").addEventListener("click",makeGroup);
