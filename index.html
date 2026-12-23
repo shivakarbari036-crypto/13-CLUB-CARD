@@ -731,6 +731,7 @@ function showRoomMessage(message, error = false) {
 /* LOGIN */
 
 el("loginBtn").addEventListener("click", async () => {
+  showAuthMessage("LOGIN BUTTON CLICKED", false);
   const email = el("email").value.trim();
   const password = el("password").value;
 
