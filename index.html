@@ -47,20 +47,23 @@ button:disabled{opacity:.45}
 }
 .player-row{padding:7px;border-bottom:1px solid #456}
 
-/* RUMMY TABLE - BIGGER */
+/* RUMMY TABLE */
 #gameBox{padding:4px;overflow:hidden}
 .table-wrap{
  width:100%;
  display:flex;
  justify-content:center;
  align-items:center;
- padding:35px 0 35px;
+ padding:30px 0 32px;
+ flex:1 1 auto;
+ min-height:0;
 }
 .oval-table{
  position:relative;
- width:calc(100% - 6px);
+ width:calc(100% - 8px);
  max-width:760px;
- height:clamp(290px,48dvh,390px);
+ height:clamp(280px,62dvh,520px);
+ min-height:260px;
  border-radius:50%;
  border:8px solid #292d2b;
  background:
@@ -77,7 +80,7 @@ button:disabled{opacity:.45}
 /* CENTER PILES */
 .table-center{
  position:absolute;
- left:50%;top:34%;
+ left:50%;top:39%;
  transform:translate(-50%,-50%);
  display:flex;
  align-items:center;
@@ -160,83 +163,83 @@ button:disabled{opacity:.45}
 .seat-upper-right{right:17%;top:-43px}
 
 /* YOUR CARDS INSIDE TABLE */
-.hand-label{
- font-weight:bold;margin:5px 0 3px;
- color:#ffdc72;
-}
 .card-zone{
  position:absolute;
- left:3%;bottom:9px;
- width:94%;
- height:82px;
- min-height:82px;
+ left:2%;bottom:15px;
+ width:96%;
+ height:90px;
+ min-height:90px;
  display:flex;
  flex-wrap:nowrap;
  justify-content:center;
  align-items:flex-start;
- overflow:hidden;
- padding:5px 2px 3px;
+ overflow:visible;
+ padding:8px 2px 3px;
  border:0;border-radius:8px;
  background:transparent;
  touch-action:none;
- z-index:4;
+ z-index:6;
 }
 .playing-card{
  position:relative;
- flex:0 1 clamp(23px,7.1vw,43px);
- width:clamp(23px,7.1vw,43px);
+ flex:0 0 clamp(34px,11vw,48px);
+ width:clamp(34px,11vw,48px);
  min-width:0;
- height:70px;
- margin-left:clamp(-15px,-2.8vw,-7px);
+ height:72px;
+ margin-left:clamp(-21px,-5vw,-17px);
  border-radius:6px;
  background:linear-gradient(145deg,#fff,#f0f0ed);
  color:#111;border:1px solid #bbb;
  box-shadow:1px 3px 5px #07150f;
  display:flex;flex-direction:column;
  align-items:flex-start;justify-content:flex-start;
- padding:4px 2px;font-weight:bold;
+ padding:4px 3px;font-weight:bold;
  font-size:11px;cursor:grab;
  user-select:none;-webkit-user-select:none;
  touch-action:none;z-index:1;
 }
 .playing-card:first-child{margin-left:0}
-.playing-card.group-start{margin-left:6px}
+.playing-card.group-start{margin-left:7px}
 .playing-card.in-group{border:2px solid #d6a832}
 .playing-card .rank{
- font-size:clamp(9px,3vw,14px);
+ font-size:clamp(10px,3vw,14px);
  line-height:1.1;
 }
 .playing-card .suit{
- font-size:clamp(11px,3.5vw,17px);
+ font-size:clamp(12px,3.5vw,17px);
  line-height:1.2;
 }
 .red{color:#d71920}
 .playing-card.selected{
- transform:translateY(-7px);
- border:2px solid #e8bd45;z-index:30;
+ transform:translateY(-17px);
+ border:2px solid #e8bd45;
+ z-index:50;
+ box-shadow:0 5px 12px #000;
 }
 .playing-card.dragging{
- opacity:.7;transform:translateY(-9px) scale(1.03);
+ opacity:.8;transform:translateY(-19px) scale(1.04);
  z-index:100;border:2px solid #e8bd45;
 }
 
-/* ALL GAME OPTIONS IN ONE LINE */
+/* SIX GAME BUTTONS IN ONE ROW */
 .game-actions{
- width:100%;margin:5px auto;
- display:flex;flex-wrap:nowrap;gap:3px;
+ width:100%;margin:4px auto;
+ display:flex;flex-wrap:nowrap;
+ gap:3px;
  align-items:center;justify-content:center;
 }
 .game-actions button{
- flex:1 1 0;width:0;min-width:0;
- padding:8px 1px;margin:0;
+ flex:1 1 0;
+ width:0;min-width:0;
+ padding:9px 1px;margin:0;
  border-radius:6px;
- font-size:clamp(6px,1.9vw,9px);
+ font-size:clamp(7px,2.2vw,10px);
  white-space:nowrap;
  overflow:hidden;
 }
 #declareBtn{background:#e8bd45}
 
-/* REMOVE PRACTICE BUTTON FROM GAME SCREEN */
+/* PRACTICE DEAL BUTTON HIDDEN, JS ELEMENT KEPT */
 #practiceDealBtn{display:none!important}
 
 .small{font-size:11px;color:#dce8df}
@@ -256,7 +259,7 @@ body.game-active main{
  position:fixed;inset:0;width:100%;
  max-width:none;height:100dvh;
  margin:0;
- padding:env(safe-area-inset-top) 4px env(safe-area-inset-bottom);
+ padding:env(safe-area-inset-top) 3px env(safe-area-inset-bottom);
  overflow:hidden;
 }
 body.game-active #homeBox{
@@ -278,45 +281,41 @@ body.game-active #gameBox>h2{
 }
 body.game-active #gameRoomStatus{
  flex:0 0 auto;margin:0;
- min-height:13px;font-size:9px;
+ min-height:0;height:0;font-size:0;
 }
 body.game-active .table-wrap{
  flex:1 1 auto;
  min-height:0;
  width:100%;
- padding:35px 0 35px;
+ padding:30px 0 32px;
 }
 body.game-active .oval-table{
- width:calc(100% - 6px);
+ width:calc(100% - 8px);
  max-width:760px;
  height:100%;
- max-height:420px;
- min-height:270px;
+ max-height:520px;
+ min-height:260px;
  border-width:7px;
 }
-body.game-active .table-center{top:34%;gap:10px}
+body.game-active .table-center{top:39%;gap:10px}
 body.game-active .hand-label{
- flex:0 0 auto;margin:3px 0;font-size:12px;
+ flex:0 0 auto;margin:1px 0;font-size:11px;
 }
 body.game-active .card-zone{
- left:3%;bottom:8px;width:94%;
- height:82px;min-height:82px;
- overflow:hidden;padding:5px 2px 3px;
+ left:2%;bottom:15px;width:96%;
+ height:90px;min-height:90px;
+ overflow:visible;padding:8px 2px 3px;
 }
-body.game-active .playing-card{height:70px}
-
-/* SIX OPTIONS - ONE ROW */
+body.game-active .playing-card{height:72px}
 body.game-active .game-actions{
  flex:0 0 auto;width:100%;
  margin:3px auto;gap:3px;
  flex-wrap:nowrap;
 }
 body.game-active .game-actions button{
- flex:1 1 0;
- width:0;min-width:0;
- min-height:32px;
- padding:6px 1px;
- font-size:clamp(6px,1.9vw,9px);
+ flex:1 1 0;width:0;min-width:0;
+ min-height:34px;padding:6px 1px;
+ font-size:clamp(7px,2.2vw,10px);
  white-space:nowrap;
 }
 body.game-active #practiceDealBtn{display:none!important}
@@ -329,8 +328,8 @@ body.game-active #gameMessage{
 /* SMALL MOBILE */
 @media(max-width:390px){
  body.game-active .oval-table{
-  width:calc(100% - 8px);
-  min-height:250px;
+  width:calc(100% - 10px);
+  min-height:240px;
  }
  body.game-active .seat-avatar{
   width:32px;height:32px;
@@ -347,138 +346,151 @@ body.game-active #gameMessage{
  body.game-active .seat-left{left:-37px}
  body.game-active .seat-right{right:-37px}
  body.game-active .playing-card{
-  flex-basis:clamp(22px,6.8vw,31px);
+  flex-basis:clamp(34px,11vw,42px);
+ }
+ body.game-active .game-actions{gap:2px}
+ body.game-active .game-actions button{
+  font-size:7px;padding-left:0;padding-right:0;
  }
 }
 
 /* LANDSCAPE MOBILE */
 @media(orientation:landscape) and (max-height:600px){
- body.game-active #gameBox{
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  grid-template-rows:16px 12px minmax(100px,1fr) 14px 76px 30px 14px;
-  align-content:stretch;gap:1px;
-  padding:2px 5px;min-height:0;height:100%;
-  overflow:hidden;
- }
- body.game-active #gameBox>h2{grid-row:1;font-size:13px;margin:0}
- body.game-active #gameRoomStatus{grid-row:2;font-size:8px;line-height:12px}
+ body.game-active #gameBox>h2{font-size:12px;margin:0}
  body.game-active .table-wrap{
-  grid-row:3;min-height:0;height:100%;
-  padding:35px 0 30px;
+  padding:25px 0 27px;
  }
  body.game-active .oval-table{
-  width:min(70vw,700px);
-  height:100%;max-height:220px;min-height:0;
+  width:min(75vw,760px);
+  height:100%;max-height:390px;min-height:190px;
   border-width:5px;
  }
- body.game-active .table-center{top:34%;gap:8px}
+ body.game-active .table-center{top:37%;gap:8px}
  body.game-active .pile{width:36px;height:50px;font-size:8px}
  body.game-active .pile-label{font-size:7px}
  body.game-active .seat{font-size:7px;padding:2px 4px;min-width:42px}
  body.game-active .seat-avatar{width:28px;height:28px;font-size:10px}
  body.game-active .seat-cards{font-size:7px}
- body.game-active .hand-label{grid-row:4;margin:0;font-size:10px}
  body.game-active .card-zone{
-  grid-row:5;position:relative;
-  left:auto;bottom:auto;width:100%;
-  min-height:0;height:76px;padding:2px;
+  bottom:8px;height:76px;min-height:76px;
+  padding:4px 2px;
  }
- body.game-active .playing-card{height:70px}
- body.game-active #handActions{grid-row:6;margin:0;min-height:30px}
- body.game-active #handActions button{min-height:29px;padding:4px 1px;font-size:8px}
- body.game-active #gameMessage{grid-row:7;margin:0;min-height:14px}
+ body.game-active .playing-card{height:66px}
+ body.game-active .hand-label{font-size:9px}
+ body.game-active .game-actions{margin:2px auto}
+ body.game-active .game-actions button{
+  min-height:27px;padding:3px 1px;font-size:8px;
+ }
+ body.game-active #gameMessage{min-height:12px;font-size:8px}
 }
 </style>
 </head>
 <body>
 
-<div class="app">
+<header>
+<h1>13 CARDS CLUB</h1>
+<p>MGP SK</p>
+</header>
 
-  <div id="authBox" class="panel">
-    <h1>13 Cards Club</h1>
-    <p class="small">MGP SK</p>
+<main>
 
-    <input id="emailInput" type="email" placeholder="Email">
-    <input id="passwordInput" type="password" placeholder="Password">
+<div class="card" id="loginBox">
+<h2 id="formTitle">Login</h2>
+<input id="email" type="email" placeholder="Enter Email">
+<input id="password" type="password" placeholder="Enter Password">
+<button id="mainBtn">Login</button>
+<button class="secondary" id="forgotBtn">Forgot Password?</button>
+<button class="secondary" id="switchBtn">Create New Account</button>
+<p id="message"></p>
+</div>
 
-    <button id="loginBtn">LOGIN</button>
-    <button id="registerBtn" class="secondary">REGISTER</button>
-    <button id="forgotBtn" class="secondary">FORGOT PASSWORD</button>
+<div id="homeBox" class="hidden">
 
-    <p id="authMessage"></p>
-  </div>
+<p id="userEmail"></p>
+<p id="playerId" class="player-id"></p>
 
-  <div id="lobbyBox" class="panel hidden">
-    <h1>13 Cards Club</h1>
-    <p id="welcomeText"></p>
+<div id="dashboardBox" class="card hidden">
+<h2>13 Cards Club</h2>
+<button id="practiceBtn">PRACTICE GAME</button>
+<button id="resumeBtn">RESUME GAME</button>
+<button id="createBtn">CREATE ROOM</button>
+<button id="joinBtn">JOIN ROOM</button>
+<button id="profileBtn">PROFILE</button>
+<button id="logoutBtn" class="secondary">LOGOUT</button>
+</div>
 
-    <button id="practiceBtn">PRACTICE GAME</button>
-    <button id="createRoomBtn">CREATE ROOM</button>
+<div id="joinBox" class="card hidden">
+<h2>JOIN ROOM</h2>
+<input id="roomInput" placeholder="Enter 6 Digit Room ID">
+<button id="confirmJoinBtn">JOIN</button>
+<button id="cancelJoinBtn" class="secondary">BACK</button>
+<p id="joinMessage"></p>
+</div>
 
-    <input id="roomIdInput" type="text" placeholder="Enter Room ID">
-    <button id="joinRoomBtn">JOIN ROOM</button>
+<div id="roomLobbyBox" class="card hidden">
+<h2>GAME ROOM</h2>
+<p>ROOM ID: <span id="roomCodeText" class="room-code"></span></p>
+<p id="playerCount"></p>
+<div id="playerList" class="player-list"></div>
+<p id="roomMessage"></p>
+<button id="startGameBtn">DEAL MY GAME</button>
+<button id="leaveRoomBtn" class="secondary">LEAVE ROOM</button>
+</div>
 
-    <p id="roomMessage"></p>
-    <button id="logoutBtn" class="secondary">LOGOUT</button>
-  </div>
+<div id="gameBox" class="hidden">
+<h2>13 CARDS CLUB</h2>
+<div id="gameRoomStatus" class="small"></div>
 
-  <div id="roomBox" class="panel hidden">
-    <h2>GAME ROOM</h2>
-    <p>ROOM ID: <strong id="roomIdText"></strong></p>
-    <p id="playerCountText"></p>
-    <p id="roomStatus"></p>
+<div class="table-wrap">
+<div class="oval-table">
 
-    <button id="dealBtn">DEAL MY GAME</button>
-    <button id="leaveRoomBtn" class="secondary">BACK</button>
-  </div>
+<div id="tableSeats"></div>
 
-  <div id="gameBox" class="panel hidden">
-    <h2>13 CARDS CLUB</h2>
+<div class="table-center">
+<div class="pile back" id="deckPile">
+DECK
+<span class="pile-label" id="deckCount">--</span>
+</div>
 
-    <div id="gameStatus"></div>
+<div class="pile" id="discardPile">
+DISCARD
+<span class="pile-label">PILE</span>
+</div>
 
-    <div class="table-wrap">
-      <div class="oval-table" id="ovalTable">
-        <div id="seat1" class="seat">PLAYER 1</div>
-        <div id="seat2" class="seat">PLAYER 2</div>
-        <div id="seat3" class="seat">PLAYER 3</div>
-        <div id="seat4" class="seat">PLAYER 4</div>
-        <div id="seat5" class="seat">PLAYER 5</div>
-        <div id="seat6" class="seat">PLAYER 6</div>
+<div class="pile finish" id="finishPile">
+SHOW
+<span class="pile-label">HERE</span>
+</div>
+</div>
 
-        <div class="table-center">
-          <div id="deck">DECK</div>
-          <div id="discardPile">DISCARD</div>
-        </div>
-      </div>
-    </div>
-
-    <p id="handTitle">YOUR CARDS</p>
-    <div id="cardZone"></div>
-
-    <div class="game-actions" id="handActions">
-      <button id="makeGroupBtn">MAKE GROUP</button>
-      <button id="sortBtn" class="secondary">SORT</button>
-      <button id="clearSelectBtn" class="secondary">CLEAR</button>
-      <button id="declareBtn" disabled>DECLARE</button>
-      <button id="backToLobbyBtn" class="secondary">BACK TO ROOM</button>
-      <button id="exitGameBtn" class="secondary">EXIT GAME</button>
-    </div>
-
-    <button id="practiceDealBtn" class="hidden">
-      PRACTICE: DEAL AGAIN
-    </button>
-
-    <p class="small">
-      पहले DECK से पत्ता उठाएँ, फिर सही ग्रुप बनाकर FINISH करें।
-    </p>
-
-    <p id="gameMessage"></p>
-  </div>
+<div id="cardArea" class="card-zone" data-zone="hand"></div>
 
 </div>
-<script type="module">
+</div>
+
+<div class="game-actions" id="handActions">
+<button id="makeGroupBtn">MAKE GROUP</button>
+<button id="sortBtn" class="secondary">SORT</button>
+<button id="clearSelectBtn" class="secondary">CLEAR</button>
+<button id="declareBtn" disabled>DECLARE</button>
+<button id="backToLobbyBtn" class="secondary">BACK</button>
+<button id="exitGameBtn" class="secondary">EXIT</button>
+</div>
+
+<button id="practiceDealBtn" class="hidden">DEAL AGAIN</button>
+<p id="gameMessage"></p>
+</div>
+
+<div id="profileBox" class="card hidden">
+<h2>PROFILE</h2>
+<p id="profileEmail"></p>
+<p id="profilePlayerId"></p>
+<button id="profileBackBtn">BACK</button>
+</div>
+
+</div>
+</main>
+ <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import {
 getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
@@ -1077,3 +1089,8 @@ showDashboard(auth.currentUser);
 </script>
 </body>
 </html>
+
+
+
+
+
