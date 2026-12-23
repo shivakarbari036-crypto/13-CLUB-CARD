@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -48,19 +47,22 @@ button:disabled{opacity:.45}
 }
 .player-row{padding:7px;border-bottom:1px solid #456}
 
-/* MAIN RUMMY TABLE */
-#gameBox{padding:10px 4px;overflow:hidden}
+/* RUMMY TABLE */
+#gameBox{padding:4px;overflow:hidden}
 .table-wrap{
- width:100%;display:flex;
- justify-content:center;align-items:center;
- padding:55px 0 48px;
+ width:100%;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:48px 0 45px;
 }
 .oval-table{
  position:relative;
- width:min(100%,700px);
- height:300px;
+ width:calc(100% - 12px);
+ max-width:700px;
+ height:clamp(250px,42dvh,340px);
  border-radius:50%;
- border:10px solid #292d2b;
+ border:8px solid #292d2b;
  background:
  radial-gradient(ellipse at center,
  #07883e 0%,#007331 55%,#005526 100%);
@@ -75,20 +77,24 @@ button:disabled{opacity:.45}
 /* CENTER PILES */
 .table-center{
  position:absolute;
- left:50%;top:30%;
+ left:50%;top:34%;
  transform:translate(-50%,-50%);
- display:flex;align-items:center;
+ display:flex;
+ align-items:center;
  justify-content:center;
- gap:14px;width:90%;z-index:3;
+ gap:clamp(8px,3vw,18px);
+ width:90%;z-index:3;
 }
 .pile{
- width:52px;height:72px;
+ width:clamp(42px,13vw,54px);
+ height:clamp(60px,18vw,74px);
+ flex:0 0 auto;
  border-radius:6px;background:#fff;
  color:#18251c;border:2px solid #e8e8e8;
  box-shadow:2px 3px 5px #07150f;
  display:flex;align-items:center;
  justify-content:center;flex-direction:column;
- font-weight:bold;font-size:11px;
+ font-weight:bold;font-size:10px;
  cursor:pointer;user-select:none;
 }
 .pile.back{
@@ -106,7 +112,7 @@ button:disabled{opacity:.45}
 
 /* PLAYER SEATS */
 .seat{
- position:absolute;min-width:65px;
+ position:absolute;min-width:58px;
  max-width:29%;padding:3px 6px;
  border:0;border-radius:18px;
  background:rgba(5,13,10,.88);
@@ -116,14 +122,14 @@ button:disabled{opacity:.45}
  align-items:center;gap:2px;
 }
 .seat-avatar{
- width:42px;height:42px;
+ width:40px;height:40px;
  border-radius:50%;
  border:4px solid #d8d5b8;
  background:linear-gradient(#e9e4cb,#b8c9a5);
  color:#39432d;
  display:flex;align-items:center;
  justify-content:center;
- font-size:16px;font-weight:bold;
+ font-size:15px;font-weight:bold;
  box-shadow:0 2px 7px #000;
 }
 .seat-name{
@@ -135,38 +141,41 @@ button:disabled{opacity:.45}
 .seat-cards{display:block;color:#d7e2d9;font-size:9px}
 
 .seat-top{
- top:-53px;left:50%;
+ top:-48px;left:50%;
  transform:translateX(-50%);
 }
 .seat-bottom{
- bottom:-55px;left:50%;
+ bottom:-50px;left:50%;
  transform:translateX(-50%);
 }
 .seat-left{
- left:-55px;top:40%;
+ left:-48px;top:43%;
  transform:translateY(-50%);
 }
 .seat-right{
- right:-55px;top:40%;
+ right:-48px;top:43%;
  transform:translateY(-50%);
 }
-.seat-upper-left{left:17%;top:-48px}
-.seat-upper-right{right:17%;top:-48px}
+.seat-upper-left{left:17%;top:-43px}
+.seat-upper-right{right:17%;top:-43px}
 
-/* PLAYER CARDS INSIDE TABLE */
+/* YOUR CARDS INSIDE TABLE */
 .hand-label{
- font-weight:bold;margin:7px 0 4px;
+ font-weight:bold;margin:5px 0 3px;
  color:#ffdc72;
 }
 .card-zone{
  position:absolute;
- left:4%;bottom:13px;
- width:92%;
- min-height:90px;
- display:flex;flex-wrap:nowrap;
- justify-content:center;align-items:flex-start;
+ left:3%;bottom:9px;
+ width:94%;
+ height:82px;
+ min-height:82px;
+ display:flex;
+ flex-wrap:nowrap;
+ justify-content:center;
+ align-items:flex-start;
  overflow:hidden;
- padding:8px 2px 5px;
+ padding:5px 2px 3px;
  border:0;border-radius:8px;
  background:transparent;
  touch-action:none;
@@ -174,10 +183,11 @@ button:disabled{opacity:.45}
 }
 .playing-card{
  position:relative;
- flex:0 0 clamp(25px,7.5vw,48px);
- width:clamp(25px,7.5vw,48px);
- height:78px;
- margin-left:clamp(-17px,-3vw,-9px);
+ flex:0 1 clamp(23px,7.1vw,43px);
+ width:clamp(23px,7.1vw,43px);
+ min-width:0;
+ height:70px;
+ margin-left:clamp(-15px,-2.8vw,-7px);
  border-radius:6px;
  background:linear-gradient(145deg,#fff,#f0f0ed);
  color:#111;border:1px solid #bbb;
@@ -185,28 +195,28 @@ button:disabled{opacity:.45}
  display:flex;flex-direction:column;
  align-items:flex-start;justify-content:flex-start;
  padding:4px 2px;font-weight:bold;
- font-size:12px;cursor:grab;
+ font-size:11px;cursor:grab;
  user-select:none;-webkit-user-select:none;
  touch-action:none;z-index:1;
 }
 .playing-card:first-child{margin-left:0}
-.playing-card.group-start{margin-left:7px}
+.playing-card.group-start{margin-left:6px}
 .playing-card.in-group{border:2px solid #d6a832}
 .playing-card .rank{
- font-size:clamp(10px,3.5vw,15px);
+ font-size:clamp(9px,3vw,14px);
  line-height:1.1;
 }
 .playing-card .suit{
- font-size:clamp(12px,4vw,18px);
+ font-size:clamp(11px,3.5vw,17px);
  line-height:1.2;
 }
 .red{color:#d71920}
 .playing-card.selected{
- transform:translateY(-8px);
+ transform:translateY(-7px);
  border:2px solid #e8bd45;z-index:30;
 }
 .playing-card.dragging{
- opacity:.7;transform:translateY(-10px) scale(1.03);
+ opacity:.7;transform:translateY(-9px) scale(1.03);
  z-index:100;border:2px solid #e8bd45;
 }
 
@@ -269,30 +279,29 @@ body.game-active #gameRoomStatus{
  min-height:13px;font-size:9px;
 }
 body.game-active .table-wrap{
- flex:0 0 auto;width:100%;
- padding:55px 0 48px;
+ flex:1 1 auto;
+ min-height:0;
+ width:100%;
+ padding:45px 0 42px;
 }
 body.game-active .oval-table{
- width:min(100%,700px);
- height:clamp(220px,43dvh,310px);
- aspect-ratio:auto;flex:0 0 auto;
+ width:calc(100% - 12px);
+ max-width:700px;
+ height:100%;
+ max-height:360px;
+ min-height:240px;
  border-width:7px;
 }
-body.game-active .table-center{
- top:30%;gap:10px;
-}
-body.game-active .pile{
- width:48px;height:68px;font-size:10px;
-}
+body.game-active .table-center{top:34%;gap:10px}
 body.game-active .hand-label{
  flex:0 0 auto;margin:3px 0;font-size:12px;
 }
 body.game-active .card-zone{
- left:4%;bottom:10px;width:92%;
- min-height:82px;max-height:82px;
+ left:3%;bottom:8px;width:94%;
+ height:82px;min-height:82px;
  overflow:hidden;padding:5px 2px 3px;
 }
-body.game-active .playing-card{height:72px}
+body.game-active .playing-card{height:70px}
 body.game-active .game-actions{
  flex:0 0 auto;width:100%;
  margin:3px auto;gap:4px;
@@ -307,15 +316,15 @@ body.game-active #gameMessage{
  margin:1px 0;font-size:10px;
 }
 
-/* SMALL MOBILE SCREEN */
+/* SMALL MOBILE */
 @media(max-width:390px){
  body.game-active .oval-table{
-  width:calc(100% - 12px);
-  height:clamp(205px,39dvh,275px);
+  width:calc(100% - 14px);
+  min-height:220px;
  }
  body.game-active .seat-avatar{
-  width:34px;height:34px;
-  border-width:3px;font-size:13px;
+  width:32px;height:32px;
+  border-width:3px;font-size:12px;
  }
  body.game-active .seat{
   font-size:8px;padding:2px 4px;
@@ -323,95 +332,59 @@ body.game-active #gameMessage{
  body.game-active .seat-name{padding:2px 5px}
  body.game-active .seat-top,
  body.game-active .seat-upper-left,
- body.game-active .seat-upper-right{top:-42px}
- body.game-active .seat-bottom{bottom:-44px}
- body.game-active .seat-left{left:-39px}
- body.game-active .seat-right{right:-39px}
+ body.game-active .seat-upper-right{top:-39px}
+ body.game-active .seat-bottom{bottom:-42px}
+ body.game-active .seat-left{left:-37px}
+ body.game-active .seat-right{right:-37px}
  body.game-active .playing-card{
-  flex-basis:clamp(24px,7.2vw,34px);
-  width:clamp(24px,7.2vw,34px);
+  flex-basis:clamp(22px,6.8vw,31px);
  }
 }
 
 /* LANDSCAPE MOBILE */
 @media(orientation:landscape) and (max-height:600px){
- body.game-active main{
-  padding:env(safe-area-inset-top) 5px env(safe-area-inset-bottom);
- }
  body.game-active #gameBox{
   display:grid;
   grid-template-columns:minmax(0,1fr);
-  grid-template-rows:16px 12px minmax(65px,1fr) 14px 76px 30px 25px 14px 30px;
+  grid-template-rows:16px 12px minmax(100px,1fr) 14px 76px 30px 25px 14px 30px;
   align-content:stretch;gap:1px;
   padding:2px 5px;min-height:0;height:100%;
   overflow:hidden;
  }
- body.game-active #gameBox>h2{
-  grid-row:1;font-size:13px;
-  margin:0;line-height:16px;
- }
- body.game-active #gameRoomStatus{
-  grid-row:2;font-size:8px;
-  line-height:12px;min-height:0;
- }
+ body.game-active #gameBox>h2{grid-row:1;font-size:13px;margin:0}
+ body.game-active #gameRoomStatus{grid-row:2;font-size:8px;line-height:12px}
  body.game-active .table-wrap{
   grid-row:3;min-height:0;height:100%;
-  padding:52px 0 43px;align-self:stretch;
+  padding:40px 0 35px;
  }
  body.game-active .oval-table{
   width:min(65vw,620px);
   height:100%;max-height:190px;min-height:0;
-  aspect-ratio:2.3/1;border-width:5px;
+  border-width:5px;
  }
- body.game-active .table-center{top:30%;gap:8px}
- body.game-active .pile{
-  width:36px;height:50px;font-size:8px;
- }
+ body.game-active .table-center{top:34%;gap:8px}
+ body.game-active .pile{width:36px;height:50px;font-size:8px}
  body.game-active .pile-label{font-size:7px}
- body.game-active .seat{
-  font-size:7px;padding:2px 4px;min-width:42px;
- }
- body.game-active .seat-avatar{
-  width:30px;height:30px;
-  font-size:11px;border-width:3px;
- }
+ body.game-active .seat{font-size:7px;padding:2px 4px;min-width:42px}
+ body.game-active .seat-avatar{width:28px;height:28px;font-size:10px}
  body.game-active .seat-cards{font-size:7px}
- body.game-active .hand-label{
-  grid-row:4;margin:0;font-size:10px;line-height:14px;
- }
+ body.game-active .hand-label{grid-row:4;margin:0;font-size:10px}
  body.game-active .card-zone{
   grid-row:5;position:relative;
   left:auto;bottom:auto;width:100%;
-  min-height:0;max-height:none;height:76px;
-  padding:2px;justify-content:center;
+  min-height:0;height:76px;padding:2px;
  }
  body.game-active .playing-card{height:70px}
- body.game-active .playing-card.group-start{margin-left:5px}
- body.game-active #handActions{
-  grid-row:6;margin:0;min-height:30px;
- }
- body.game-active #handActions button{
-  min-height:29px;padding:4px 1px;font-size:8px;
- }
- body.game-active #practiceDealBtn{
-  grid-row:7;margin:0;padding:3px;
-  font-size:9px;min-height:23px;
- }
- body.game-active #gameMessage{
-  grid-row:8;margin:0;min-height:14px;
-  font-size:9px;line-height:14px;
- }
+ body.game-active #handActions{grid-row:6;margin:0;min-height:30px}
+ body.game-active #handActions button{min-height:29px;padding:4px 1px;font-size:8px}
+ body.game-active #practiceDealBtn{grid-row:7;margin:0;padding:3px;font-size:9px}
+ body.game-active #gameMessage{grid-row:8;margin:0;min-height:14px}
  body.game-active #gameBox>.game-actions:last-child{
-  grid-row:9;display:flex!important;
-  margin:0;min-height:30px;gap:4px;
- }
- body.game-active #gameBox>.game-actions:last-child button{
-  min-height:29px;padding:4px 1px;font-size:8px;
+  grid-row:9;display:flex!important;margin:0;min-height:30px;
  }
 }
 </style>
 </head>
-
 <body>
 <header>
 <h1>13 CARDS CLUB</h1>
@@ -499,7 +472,6 @@ SHOW
 
 </div>
 
-<!-- YOUR 13 CARDS INSIDE TABLE -->
 <div id="cardArea" class="card-zone" data-zone="hand"></div>
 
 </div>
@@ -540,7 +512,6 @@ PRACTICE: DEAL AGAIN
 
 </div>
 </main>
-
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import {
@@ -917,7 +888,7 @@ handItems=deck.splice(0,13).map(card=>({card,groupId:null}));
 hasDrawn=false;
 selectedFinish=false;
 $("practiceDealBtn").classList.remove("hidden");
-$("gameRoomStatus").textContent="PRACTICE GAME";
+$("gameRoomStatus").textContent="";
 $("deckCount").textContent=deck.length;
 render();
 renderSeats([]);
