@@ -32,7 +32,7 @@ h1,h2,h3{color:var(--gold);text-align:center}
 .game-top h2{margin:0;text-align:center;font-size:14px;white-space:normal;font-weight:bold}
 .game-top button{padding:8px 5px;font-size:11px}
 
-/* गेम के हिंदी मैसेज छिपे रहेंगे */
+/* गेम के नीचे हिंदी निर्देश और मैसेज नहीं दिखेंगे */
 .game-message,.group-info{display:none!important}
 
 .oval-table{
@@ -47,14 +47,29 @@ h1,h2,h3{color:var(--gold);text-align:center}
 .pile{width:55px;height:73px;flex:0 0 auto;border:2px solid var(--gold);border-radius:7px;background:#f4edda;color:#173629;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:10px;font-weight:bold;box-shadow:0 3px 7px #0007;cursor:pointer}
 .pile.deck-pile{color:white;background:repeating-linear-gradient(45deg,#174b32,#174b32 5px,#236341 5px,#236341 10px)}
 .pile strong{font-size:21px}
-.seat{position:absolute;min-width:54px;max-width:88px;padding:4px 5px;border:1px solid #d8b95d;border-radius:7px;background:#10251cee;text-align:center;font-size:9px;color:#fff4d4;transform:translate(-50%,-50%);z-index:3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* सभी पांच BOT टेबल के अंदर हल्के कर्व में */
+.seat{
+ position:absolute;min-width:54px;max-width:88px;
+ padding:4px 5px;border:1px solid #d8b95d;
+ border-radius:7px;background:#10251cee;
+ text-align:center;font-size:9px;color:#fff4d4;
+ transform:translate(-50%,-50%);z-index:3;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
 .seat small{display:block;color:#e7c56a;font-size:8px}
+
+/* ऊपर बीच वाला BOT सबसे ऊँचा */
 .seat-top{left:50%;top:9%}
-.seat-upper-left{left:19%;top:23%}
-.seat-upper-right{left:81%;top:23%}
-.seat-left{left:12%;top:55%}
-.seat-right{left:88%;top:55%}
-.seat-bottom{left:50%;top:70%;border-color:#ffe08a}
+
+/* दोनों तरफ के BOT कर्व में */
+.seat-upper-left{left:33%;top:14%}
+.seat-upper-right{left:67%;top:14%}
+.seat-left{left:17%;top:25%}
+.seat-right{left:83%;top:25%}
+
+/* YOU सबसे नीचे, कार्डों के ठीक ऊपर */
+.seat-bottom{left:50%;top:65%;border-color:#ffe08a}
 
 .card-zone{
  position:absolute;left:50%;bottom:7px;transform:translateX(-50%);
@@ -188,6 +203,7 @@ body.game-active{overflow-x:hidden}
 <div></div>
 </div>
 <div id="gameMessage" class="game-message"></div>
+
 <div class="oval-table">
 <div id="seatTop" class="seat seat-top">PLAYER 2<small>Waiting</small></div>
 <div id="seatUpperLeft" class="seat seat-upper-left">PLAYER 3<small>Waiting</small></div>
@@ -195,12 +211,15 @@ body.game-active{overflow-x:hidden}
 <div id="seatLeft" class="seat seat-left">PLAYER 5<small>Waiting</small></div>
 <div id="seatRight" class="seat seat-right">PLAYER 6<small>Waiting</small></div>
 <div id="seatBottom" class="seat seat-bottom">YOU<small>13 Cards</small></div>
+
 <div class="table-center">
 <div id="deckPile" class="pile deck-pile"><strong>▤</strong>DECK</div>
 <div id="discardPile" class="pile"><strong>?</strong>DISCARD</div>
 </div>
+
 <div id="cardArea" class="card-zone"></div>
 </div>
+
 <div id="groupInfo" class="group-info">कार्ड चुनकर GROUP दबाएँ।</div>
 <div class="action-row">
 <button id="makeGroupBtn">GROUP</button>
@@ -211,6 +230,7 @@ body.game-active{overflow-x:hidden}
 </section>
 </section>
 </div>
+
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
@@ -222,6 +242,7 @@ import {
 getDatabase,ref,set,get,update,onValue,off
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
+/* FIREBASE CONFIG — पुराने कोड जैसा ही */
 const firebaseConfig = {
   apiKey: "AIzaSyCAtTQn53Ac9-Bc6m3yMcCn_Gje3wxfl1Q",
   authDomain: "card-club-mgp-sk-9c4a7.firebaseapp.com",
@@ -259,7 +280,6 @@ function showMessage(message){
  });
 }
 function showGameMessage(message){
- // गेम के दौरान हिंदी संदेश स्क्रीन पर नहीं दिखाएँ
  $("gameMessage").textContent="";
 }
 function hideAllSections(){
@@ -459,8 +479,7 @@ async function logoutUser(){
  roomPlayersCache={};
  showLogin();
 }
-
-$("loginBtn").addEventListener("click",loginUser);
+ $("loginBtn").addEventListener("click",loginUser);
 $("registerBtn").addEventListener("click",registerUser);
 $("forgotBtn").addEventListener("click",resetPassword);
 $("logoutBtn").addEventListener("click",logoutUser);
@@ -509,6 +528,7 @@ function buildDeck(){
  }
  return deck;
 }
+
 function shuffleDeck(deck){
  for(let i=deck.length-1;i>0;i--){
   const j=Math.floor(Math.random()*(i+1));
@@ -516,18 +536,17 @@ function shuffleDeck(deck){
  }
  return deck;
 }
+
 function cardText(card){
  return card.joker?"★":card.rank+card.suit;
 }
 
-/* किसी कार्ड को उसके ग्रुप से हटाना */
 function removeCardFromGroups(id){
  handGroups=handGroups
   .map(group=>group.filter(card=>card.id!==id))
   .filter(group=>group.length>=2);
 }
 
-/* कार्ड को किसी ग्रुप में डालना */
 function addCardToGroup(card,targetId){
  removeCardFromGroups(card.id);
  const targetGroup=handGroups.find(group=>
@@ -541,7 +560,6 @@ function addCardToGroup(card,targetId){
  }
 }
 
-/* कार्ड को हाथ में नई जगह रखना */
 function moveCardBeside(cardId,targetId){
  if(cardId===targetId)return;
  const card=playerHand.find(c=>c.id===cardId);
@@ -568,10 +586,12 @@ function moveCardBeside(cardId,targetId){
   const newIndex=playerHand.findIndex(c=>c.id===targetId);
   playerHand.splice(newIndex+1,0,card);
  }
+
  selectedCardIds.clear();
  renderHand();
 }
- function renderHand(){
+
+function renderHand(){
  const area=$("cardArea");
  area.innerHTML="";
  const groupedIds=new Set();
@@ -589,7 +609,6 @@ function moveCardBeside(cardId,targetId){
 
   element.textContent=cardText(card);
 
-  /* कार्ड पर उंगली रखने से Drag शुरू */
   element.addEventListener("pointerdown",event=>{
    if(event.button!==undefined&&event.button!==0)return;
    draggedCardId=card.id;
@@ -641,7 +660,6 @@ function moveCardBeside(cardId,targetId){
    element.classList.remove("dragging");
   });
 
-  /* साधारण टैप से कार्ड चुनें */
   element.addEventListener("click",()=>{
    if(dragMoved)return;
 
@@ -684,8 +702,16 @@ function renderDiscardPile(){
 }
 
 function renderSeats(){
- const seatIds=["seatTop","seatUpperLeft","seatUpperRight","seatLeft","seatRight"];
- const otherPlayers=Object.entries(roomPlayersCache).filter(([uid])=>uid!==currentUser?.uid);
+ const seatIds=[
+  "seatTop",
+  "seatUpperLeft",
+  "seatUpperRight",
+  "seatLeft",
+  "seatRight"
+ ];
+
+ const otherPlayers=Object.entries(roomPlayersCache)
+  .filter(([uid])=>uid!==currentUser?.uid);
 
  seatIds.forEach((id,index)=>{
   const seat=$(id);
@@ -785,7 +811,11 @@ function discardSelectedCard(){
 
 function sortHand(){
  const suitOrder={"♠":1,"♥":2,"♦":3,"♣":4,"★":5};
- const rankOrder={"A":1,"2":2,"3":3,"4":4,"5":5,"6":6,"7":7,"8":8,"9":9,"10":10,"J":11,"Q":12,"K":13,"JOKER":14};
+ const rankOrder={
+  "A":1,"2":2,"3":3,"4":4,"5":5,"6":6,
+  "7":7,"8":8,"9":9,"10":10,"J":11,
+  "Q":12,"K":13,"JOKER":14
+ };
 
  playerHand.sort((a,b)=>
   suitOrder[a.suit]-suitOrder[b.suit]||
