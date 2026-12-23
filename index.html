@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -162,7 +163,7 @@ button:disabled{opacity:.45}
 .seat-upper-left{left:17%;top:-43px}
 .seat-upper-right{right:17%;top:-43px}
 
-/* YOUR CARDS INSIDE TABLE */
+/* YOUR CARDS */
 .card-zone{
  position:absolute;
  left:2%;bottom:15px;
@@ -221,7 +222,7 @@ button:disabled{opacity:.45}
  z-index:100;border:2px solid #e8bd45;
 }
 
-/* SIX GAME BUTTONS IN ONE ROW */
+/* GAME BUTTONS */
 .game-actions{
  width:100%;margin:4px auto;
  display:flex;flex-wrap:nowrap;
@@ -238,8 +239,6 @@ button:disabled{opacity:.45}
  overflow:hidden;
 }
 #declareBtn{background:#e8bd45}
-
-/* PRACTICE DEAL BUTTON HIDDEN, JS ELEMENT KEPT */
 #practiceDealBtn{display:none!important}
 
 .small{font-size:11px;color:#dce8df}
@@ -357,9 +356,7 @@ body.game-active #gameMessage{
 /* LANDSCAPE MOBILE */
 @media(orientation:landscape) and (max-height:600px){
  body.game-active #gameBox>h2{font-size:12px;margin:0}
- body.game-active .table-wrap{
-  padding:25px 0 27px;
- }
+ body.game-active .table-wrap{padding:25px 0 27px}
  body.game-active .oval-table{
   width:min(75vw,760px);
   height:100%;max-height:390px;min-height:190px;
@@ -490,7 +487,9 @@ SHOW
 
 </div>
 </main>
- <script type="module">
+
+<script type="module">
+ 
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import {
 getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
@@ -859,7 +858,7 @@ discard=[];
 handItems=deck.splice(0,13).map(card=>({card,groupId:null}));
 hasDrawn=false;
 selectedFinish=false;
-$("practiceDealBtn").classList.remove("hidden");
+$("practiceDealBtn").classList.add("hidden");
 $("gameRoomStatus").textContent="";
 $("deckCount").textContent=deck.length;
 render();
@@ -868,7 +867,6 @@ openGame();
 }
 
 $("practiceBtn").onclick=startPractice;
-$("practiceDealBtn").onclick=startPractice;
 
 $("startGameBtn").onclick=async()=>{
 if(!currentRoomCode)return;
@@ -881,6 +879,7 @@ if(ps.length<2){
 $("roomMessage").textContent="Game शुरू करने के लिए कम से कम 2 खिलाड़ी चाहिए।";
 return;
 }
+if(ps.length>6)throw Error("अधिकतम 6 खिलाड़ी ही खेल सकते हैं।");
 const d=makeDeck(),hands={};
 ps.forEach(p=>hands[p.uid]=d.splice(0,13));
 await update(ref(db,"rooms/"+currentRoomCode),{
@@ -1089,8 +1088,4 @@ showDashboard(auth.currentUser);
 </script>
 </body>
 </html>
-
-
-
-
 
