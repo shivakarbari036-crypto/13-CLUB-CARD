@@ -217,8 +217,6 @@ body:has(#gameScreen:not(.hidden)) #gameScreen{
   display:none!important;
 }
 
-/* पाँचों BOT एक ही सीधी लाइन में */
-
 #seat1{
   left:10%;
   transform:translateX(-50%);
@@ -330,7 +328,7 @@ body:has(#gameScreen:not(.hidden)) #gameScreen{
   position:relative;
 }
 
-/* हर अगले पत्ते का केवल 18px ओवरलैप */
+/* हर अगले पत्ते का ओवरलैप */
 
 .playing-card + .playing-card{
   margin-left:-18px;
@@ -340,12 +338,17 @@ body:has(#gameScreen:not(.hidden)) #gameScreen{
   color:#c31d26;
 }
 
-/* चुना हुआ पत्ता ऊपर उठेगा */
+/* चुने हुए पत्ते और उसके पड़ोसी पत्तों के लिए जगह */
 
 .playing-card.selected{
   outline:2px solid #f2cf56;
   transform:translateY(-8px);
   z-index:30!important;
+  margin-left:-4px!important;
+}
+
+.playing-card.near-selected{
+  margin-left:-4px!important;
 }
 
 /* ===== GAME ACTION BUTTONS ===== */
@@ -468,6 +471,11 @@ body:has(#gameScreen:not(.hidden)) #gameScreen{
 
   .playing-card.selected{
     transform:translateY(-5px);
+    margin-left:-4px!important;
+  }
+
+  .playing-card.near-selected{
+    margin-left:-4px!important;
   }
 
   .game-actions{
@@ -652,7 +660,7 @@ body:has(#gameScreen:not(.hidden)) #gameScreen{
 </section>
 
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
   getAuth,
@@ -868,7 +876,7 @@ function watchRoom(roomId) {
   }, error => {
     showRoomMessage("Room Error: " + error.message, true);
   });
-}
+});
 
 /* CREATE ROOM */
 
@@ -1153,6 +1161,16 @@ function clubRenderHand() {
 
     if (isSelected) {
       button.classList.add("selected");
+    }
+
+    /* चुने हुए पत्ते के दोनों पड़ोसियों को जगह देना */
+
+    const nearSelected = clubGame.selected.some(
+      selectedIndex => Math.abs(selectedIndex - index) === 1
+    );
+
+    if (nearSelected) {
+      button.classList.add("near-selected");
     }
 
     button.style.position = "relative";
