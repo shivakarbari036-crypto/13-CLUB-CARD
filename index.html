@@ -84,7 +84,7 @@ h1,h2,h3{
 
 .brand h1{
   margin:4px 0;
-  font-size:25px;
+  font-size:23px;
   letter-spacing:1px;
   text-shadow:0 2px 8px #0008;
 }
@@ -169,7 +169,7 @@ h1,h2,h3{
 
 .game-message{display:none!important}
 
-/* SMALLER TABLE */
+/* TABLE */
 
 .oval-table{
   position:relative;
@@ -267,7 +267,7 @@ h1,h2,h3{
   border-color:#ffe08a;
 }
 
-/* YOUR 13 CARDS INSIDE TABLE */
+/* YOUR CARDS */
 
 .card-zone{
   position:absolute;
@@ -284,8 +284,6 @@ h1,h2,h3{
   overflow:visible;
   z-index:5;
 }
-
-/* CARD SIZE: BIGGER BUT FITS 13 CARDS */
 
 .playing-card{
   flex:0 1 7.25%;
@@ -325,7 +323,7 @@ h1,h2,h3{
 .card-rank{font-size:inherit}
 .card-suit{font-size:1.05em}
 
-/* ALL OPTIONS VISIBLE BELOW TABLE */
+/* GAME OPTIONS */
 
 .action-row{
   display:grid;
@@ -345,26 +343,15 @@ h1,h2,h3{
 
 #practiceDealBtn{display:none!important}
 
-/* GAME MODE: REMOVE BIG HEADER */
-
-body.game-active .brand{
-  display:none;
-}
-
-body.game-active .wrap{
-  padding:4px 7px;
-}
-
-body.game-active{
-  overflow-x:hidden;
-}
+body.game-active .brand{display:none}
+body.game-active .wrap{padding:4px 7px}
+body.game-active{overflow-x:hidden}
 
 /* SMALL PHONE */
 
 @media(max-width:380px){
   .wrap{padding:7px}
   .panel{padding:11px}
-
   .oval-table{height:290px}
 
   .pile{
@@ -397,10 +384,7 @@ body.game-active{
     padding:2px 8px;
   }
 
-  .game-top{
-    padding:0 3px 2px;
-  }
-
+  .game-top{padding:0 3px 2px}
   .game-top h2{font-size:14px}
 
   .oval-table{
@@ -456,7 +440,7 @@ body.game-active{
 <body>
 <div class="wrap">
 
-  <div class="brand">
+  <div id="brandHeader" class="brand hidden">
     <h1>♠ WELCOME TO MGP SK ♠</h1>
     <div class="gold-line"></div>
   </div>
@@ -473,10 +457,10 @@ body.game-active{
     <div id="loginMessage" class="status"></div>
   </section>
 
-  <!-- HOME -->
-  <section id="homeBox" class="hidden">
+  <!-- MAIN APP CONTAINER: KEEP THIS VISIBLE -->
+  <section id="homeBox">
 
-    <section id="dashboardBox" class="panel">
+    <section id="dashboardBox" class="panel hidden">
       <h2>GAME DASHBOARD</h2>
       <p class="info">13 Cards Club में आपका स्वागत है।</p>
       <div id="welcomeText" class="status"></div>
@@ -489,7 +473,6 @@ body.game-active{
       <button id="logoutBtn" class="full">LOGOUT</button>
     </section>
 
-    <!-- JOIN ROOM -->
     <section id="joinBox" class="panel hidden">
       <h2>JOIN ROOM</h2>
       <p class="info">होस्ट द्वारा दिया गया 6 अंकों का Room ID डालें।</p>
@@ -499,7 +482,6 @@ body.game-active{
       <div id="joinMessage" class="status"></div>
     </section>
 
-    <!-- ROOM LOBBY -->
     <section id="roomLobby" class="panel hidden">
       <h2>ROOM LOBBY</h2>
       <div class="info">ROOM ID</div>
@@ -512,7 +494,6 @@ body.game-active{
       <div id="lobbyMessage" class="status"></div>
     </section>
 
-    <!-- PROFILE -->
     <section id="profileBox" class="panel hidden">
       <h2>MY PROFILE</h2>
       <div id="profileEmail" class="info"></div>
@@ -520,9 +501,7 @@ body.game-active{
       <button id="profileBackBtn" class="full">BACK TO DASHBOARD</button>
     </section>
 
-    <!-- GAME TABLE -->
     <section id="gameBox" class="hidden">
-
       <div class="game-top">
         <button id="backToLobbyBtn">BACK</button>
         <h2 id="gameTitle">13 CARDS CLUB</h2>
@@ -532,7 +511,6 @@ body.game-active{
       <div id="gameMessage" class="game-message"></div>
 
       <div class="oval-table">
-
         <div id="seatTop" class="seat seat-top">PLAYER 2<small>Waiting</small></div>
         <div id="seatUpperLeft" class="seat seat-upper-left">PLAYER 3<small>Waiting</small></div>
         <div id="seatUpperRight" class="seat seat-upper-right">PLAYER 4<small>Waiting</small></div>
@@ -552,7 +530,6 @@ body.game-active{
         </div>
 
         <div id="cardArea" class="card-zone"></div>
-
       </div>
 
       <div class="action-row">
@@ -563,7 +540,6 @@ body.game-active{
       </div>
 
       <button id="practiceDealBtn">PRACTICE DEAL</button>
-
     </section>
 
   </section>
@@ -576,10 +552,9 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   sendPasswordResetEmail,
-  onAuthStateChanged,
-  signOut
+  signOut,
+  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
 import {
   getDatabase,
   ref,
@@ -587,11 +562,11 @@ import {
   get,
   update,
   onValue,
+  off,
   runTransaction,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-/* FIREBASE CONFIG — KEEP UNCHANGED */
 const firebaseConfig = {
   apiKey: "AIzaSyCAtTQn53Ac9-Bc6m3yMcCn_Gje3wxfl1Q",
   authDomain: "card-club-mgp-sk-9c4a7.firebaseapp.com",
@@ -607,287 +582,255 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
 
+const $ = id => document.getElementById(id);
+
 let currentUser = null;
 let currentRoomCode = null;
 let roomListenerRef = null;
 let practiceMode = false;
 let roomPlayersCache = {};
 
-const $ = (id) => document.getElementById(id);
+function showMessage(message, type = "info") {
+  const box = $("messageBox");
+  if (!box) {
+    alert(message);
+    return;
+  }
+  box.textContent = message;
+  box.className = "message " + type;
+  box.classList.remove("hidden");
+}
 
-function msg(id, text) {
-  const el = $(id);
-  if (el) el.textContent = text || "";
+function hideMessage() {
+  $("messageBox")?.classList.add("hidden");
 }
 
 function hideAllSections() {
   [
     "loginBox",
-    "homeBox",
     "dashboardBox",
     "joinBox",
     "roomLobby",
     "profileBox",
     "gameBox"
-  ].forEach(id => {
-    const el = $(id);
-    if (el) el.classList.add("hidden");
-  });
+  ].forEach(id => $(id)?.classList.add("hidden"));
 }
 
 function showLogin() {
   hideAllSections();
+  $("brandHeader")?.classList.add("hidden");
   $("loginBox")?.classList.remove("hidden");
   document.body.classList.remove("game-active");
 }
 
 function showDashboard() {
   hideAllSections();
+  $("brandHeader")?.classList.remove("hidden");
   $("dashboardBox")?.classList.remove("hidden");
   document.body.classList.remove("game-active");
-
-  if (currentUser) {
-    msg("welcomeText", "WELCOME TO MGP SK");
-    msg("playerIdText", "Player ID: " + currentUser.uid.slice(0, 8));
-  }
+  hideMessage();
 }
 
 function showJoinBox() {
   hideAllSections();
+  $("brandHeader")?.classList.remove("hidden");
   $("joinBox")?.classList.remove("hidden");
+  document.body.classList.remove("game-active");
+  hideMessage();
 }
 
 function showRoomLobby() {
   hideAllSections();
+  $("brandHeader")?.classList.remove("hidden");
   $("roomLobby")?.classList.remove("hidden");
   document.body.classList.remove("game-active");
+  hideMessage();
 }
 
 function showProfile() {
   hideAllSections();
+  $("brandHeader")?.classList.remove("hidden");
   $("profileBox")?.classList.remove("hidden");
-
-  if (currentUser) {
-    msg("profileEmail", currentUser.email || "Email not available");
-    msg("profilePlayerId", currentUser.uid);
-  }
-}
-
-function showMessage(text) {
-  msg("loginMessage", text);
-}
-
-async function registerUser() {
-  const email = $("emailInput")?.value.trim();
-  const password = $("passwordInput")?.value || "";
-
-  if (!email || !password) {
-    showMessage("Enter email and password.");
-    return;
-  }
-
-  try {
-    await createUserWithEmailAndPassword(auth, email, password);
-    showMessage("Account created successfully.");
-  } catch (error) {
-    showMessage(error.message);
-  }
-}
-
-async function loginUser() {
-  const email = $("emailInput")?.value.trim();
-  const password = $("passwordInput")?.value || "";
-
-  if (!email || !password) {
-    showMessage("Enter email and password.");
-    return;
-  }
-
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
-  } catch (error) {
-    showMessage(error.message);
-  }
-}
-
-async function resetPassword() {
-  const email = $("emailInput")?.value.trim();
-
-  if (!email) {
-    showMessage("Enter your email first.");
-    return;
-  }
-
-  try {
-    await sendPasswordResetEmail(auth, email);
-    showMessage("Password reset email sent.");
-  } catch (error) {
-    showMessage(error.message);
-  }
-}
-
-async function logoutUser() {
-  try {
-    await signOut(auth);
-    currentRoomCode = null;
-    showLogin();
-  } catch (error) {
-    showMessage(error.message);
-  }
+  document.body.classList.remove("game-active");
+  hideMessage();
 }
 
 function makeRoomCode() {
   return String(Math.floor(100000 + Math.random() * 900000));
 }
 
+function playerName() {
+  return currentUser?.displayName ||
+    currentUser?.email?.split("@")[0] ||
+    "Player";
+}
+
+function renderRoomPlayers(players = {}) {
+  const list = $("roomPlayersList");
+  if (!list) return;
+
+  list.innerHTML = "";
+  const entries = Object.entries(players);
+
+  if (!entries.length) {
+    list.innerHTML = "<div class='player-item'>Waiting for players...</div>";
+    return;
+  }
+
+  entries.forEach(([uid, player]) => {
+    const item = document.createElement("div");
+    item.className = "player-item";
+    item.textContent =
+      (player.name || "Player") +
+      (player.role === "host" ? " (Host)" : "");
+    list.appendChild(item);
+  });
+
+  const count = $("roomPlayerCount");
+  if (count) count.textContent = `${entries.length}/6`;
+}
+
 function stopRoomListener() {
   if (roomListenerRef) {
-    roomListenerRef();
+    off(roomListenerRef);
     roomListenerRef = null;
   }
 }
 
-function renderRoomPlayers(players) {
-  roomPlayersCache = players || {};
+async function createRoom() {
+  if (!currentUser) {
+    showMessage("पहले Login कीजिए।", "error");
+    return;
+  }
 
-  const entries = Object.entries(roomPlayersCache);
-  msg("roomCount", entries.length + "/6");
+  try {
+    const code = makeRoomCode();
+    const roomRef = ref(db, "rooms/" + code);
 
-  const list = $("roomPlayers");
-  if (!list) return;
+    const roomData = {
+      roomId: code,
+      hostId: currentUser.uid,
+      maxPlayers: 6,
+      status: "waiting",
+      createdAt: Date.now(),
+      players: {
+        [currentUser.uid]: {
+          uid: currentUser.uid,
+          name: playerName(),
+          role: "host",
+          joinedAt: Date.now()
+        }
+      }
+    };
 
-  list.innerHTML = "";
+    await set(roomRef, roomData);
+    currentRoomCode = code;
+    roomPlayersCache = roomData.players;
 
-  entries.forEach(([uid, player], index) => {
-    const item = document.createElement("div");
-    item.className = "player-row";
-    item.textContent =
-      (player.name || "Player " + (index + 1)) +
-      (player.host ? " (Host)" : "");
-    list.appendChild(item);
-  });
+    if ($("roomCodeText")) $("roomCodeText").textContent = code;
+    if ($("roomPlayerCount")) $("roomPlayerCount").textContent = "1/6";
+
+    showRoomLobby();
+    listenToRoom(code);
+    showMessage("Room बन गया है। दूसरे खिलाड़ियों को Room ID दीजिए।", "success");
+  } catch (error) {
+    console.error(error);
+    showMessage("Room नहीं बन पाया: " + error.message, "error");
+  }
+}
+
+async function joinRoom() {
+  if (!currentUser) {
+    showMessage("पहले Login कीजिए।", "error");
+    return;
+  }
+
+  const code = $("joinRoomInput")?.value.trim();
+
+  if (!/^\d{6}$/.test(code || "")) {
+    showMessage("कृपया 6 अंकों का Room ID डालिए।", "error");
+    return;
+  }
+
+  try {
+    const roomRef = ref(db, "rooms/" + code);
+    const snapshot = await get(roomRef);
+
+    if (!snapshot.exists()) {
+      showMessage("Room नहीं मिला। Room ID दोबारा जाँचिए।", "error");
+      return;
+    }
+
+    const room = snapshot.val();
+    const players = room.players || {};
+    const existingPlayer = players[currentUser.uid];
+
+    if (!existingPlayer && Object.keys(players).length >= 6) {
+      showMessage("यह Room पहले से भर चुका है।", "error");
+      return;
+    }
+
+    if (room.status !== "waiting" && !existingPlayer) {
+      showMessage("यह Room शुरू हो चुका है।", "error");
+      return;
+    }
+
+    const playerRef = ref(db, `rooms/${code}/players/${currentUser.uid}`);
+
+    if (!existingPlayer) {
+      const result = await runTransaction(playerRef, currentValue => {
+        if (currentValue !== null) return currentValue;
+        return {
+          uid: currentUser.uid,
+          name: playerName(),
+          role: "player",
+          joinedAt: Date.now()
+        };
+      });
+
+      if (!result.committed) {
+        showMessage("Room में शामिल नहीं हो पाए। दोबारा कोशिश कीजिए।", "error");
+        return;
+      }
+    }
+
+    currentRoomCode = code;
+    if ($("roomCodeText")) $("roomCodeText").textContent = code;
+
+    showRoomLobby();
+    listenToRoom(code);
+    showMessage("आप Room में शामिल हो गए हैं।", "success");
+  } catch (error) {
+    console.error(error);
+    showMessage("Room Join नहीं हुआ: " + error.message, "error");
+  }
 }
 
 function listenToRoom(code) {
   stopRoomListener();
 
-  const roomRef = ref(db, "rooms/" + code);
+  roomListenerRef = ref(db, "rooms/" + code);
 
-  roomListenerRef = onValue(roomRef, snapshot => {
+  onValue(roomListenerRef, snapshot => {
     if (!snapshot.exists()) {
-      msg("lobbyMessage", "Room not found.");
+      showMessage("यह Room अब उपलब्ध नहीं है।", "error");
       return;
     }
 
-    const room = snapshot.val() || {};
-    msg("roomCodeDisplay", "Room ID: " + code);
-    renderRoomPlayers(room.players || {});
+    const room = snapshot.val();
+    roomPlayersCache = room.players || {};
 
-    const count = Object.keys(room.players || {}).length;
-    const dealButton = $("dealGameBtn");
-
-    if (dealButton) {
-      dealButton.disabled = count < 2 || count > 6;
-      dealButton.textContent = count < 2
-        ? "Waiting for players"
-        : "Deal my game";
+    if ($("roomCodeText")) $("roomCodeText").textContent = code;
+    if ($("roomPlayerCount")) {
+      $("roomPlayerCount").textContent =
+        `${Object.keys(roomPlayersCache).length}/6`;
     }
+
+    renderRoomPlayers(roomPlayersCache);
   }, error => {
-    msg("lobbyMessage", error.message);
+    console.error(error);
+    showMessage("Room अपडेट नहीं हो पाया: " + error.message, "error");
   });
-}
-
-async function createRoom() {
-  if (!currentUser) return;
-
-  const code = makeRoomCode();
-  const roomRef = ref(db, "rooms/" + code);
-
-  const roomData = {
-    hostUid: currentUser.uid,
-    maxPlayers: 6,
-    createdAt: Date.now(),
-    players: {
-      [currentUser.uid]: {
-        uid: currentUser.uid,
-        name: currentUser.email || "Host",
-        host: true,
-        joinedAt: Date.now()
-      }
-    }
-  };
-
-  try {
-    const result = await runTransaction(roomRef, current => {
-      if (current === null) return roomData;
-      return;
-    });
-
-    if (!result.committed) {
-      msg("lobbyMessage", "Please create the room again.");
-      return;
-    }
-
-    currentRoomCode = code;
-    showRoomLobby();
-    listenToRoom(code);
-    msg("roomCodeDisplay", "Room ID: " + code);
-    msg("lobbyMessage", "Share this Room ID with other players.");
-  } catch (error) {
-    msg("lobbyMessage", error.message);
-  }
-}
-
-async function joinRoom() {
-  if (!currentUser) return;
-
-  const code = $("roomCodeInput")?.value.trim();
-
-  if (!/^\d{6}$/.test(code || "")) {
-    msg("joinMessage", "Enter a valid 6-digit Room ID.");
-    return;
-  }
-
-  const roomRef = ref(db, "rooms/" + code);
-
-  try {
-    const roomSnapshot = await get(roomRef);
-
-    if (!roomSnapshot.exists()) {
-      msg("joinMessage", "Room not found. Check the Room ID.");
-      return;
-    }
-
-    const room = roomSnapshot.val() || {};
-    const playersRef = ref(db, "rooms/" + code + "/players");
-
-    const result = await runTransaction(playersRef, players => {
-      players = players || {};
-
-      if (players[currentUser.uid]) return players;
-      if (Object.keys(players).length >= 6) return;
-
-      players[currentUser.uid] = {
-        uid: currentUser.uid,
-        name: currentUser.email || "Player",
-        host: false,
-        joinedAt: Date.now()
-      };
-
-      return players;
-    });
-
-    if (!result.committed) {
-      msg("joinMessage", "Room is full. Try another room.");
-      return;
-    }
-
-    currentRoomCode = code;
-    showRoomLobby();
-    listenToRoom(code);
-  } catch (error) {
-    msg("joinMessage", error.message);
-  }
 }
 
 async function leaveRoom() {
@@ -896,71 +839,85 @@ async function leaveRoom() {
     return;
   }
 
-  const code = currentRoomCode;
-
   try {
-    await set(
-      ref(db, "rooms/" + code + "/players/" + currentUser.uid),
-      null
+    stopRoomListener();
+
+    const playerRef = ref(
+      db,
+      `rooms/${currentRoomCode}/players/${currentUser.uid}`
     );
 
-    stopRoomListener();
+    await set(playerRef, null);
+
     currentRoomCode = null;
+    roomPlayersCache = {};
     showDashboard();
   } catch (error) {
-    msg("lobbyMessage", error.message);
+    console.error(error);
+    showMessage("Room छोड़ने में समस्या: " + error.message, "error");
   }
 }
 
-function renderSeats(players) {
-  const seats = [
-    "seatTop",
-    "seatUpperLeft",
-    "seatUpperRight",
-    "seatLeft",
-    "seatRight",
-    "seatBottom"
-  ];
+async function registerUser() {
+  const email = $("emailInput")?.value.trim();
+  const password = $("passwordInput")?.value;
 
-  seats.forEach((id, index) => {
-    const seat = $(id);
-    if (!seat) return;
-
-    const player = players[index];
-
-    if (player) {
-      seat.textContent = player.name || "Player";
-      seat.classList.remove("hidden");
-    } else {
-      seat.textContent = "";
-      seat.classList.add("hidden");
-    }
-  });
-}
-
-async function dealOnlineGame() {
-  if (!currentRoomCode || !currentUser) return;
+  if (!email || !password) {
+    showMessage("Email और Password भरिए।", "error");
+    return;
+  }
 
   try {
-    const snapshot = await get(ref(db, "rooms/" + currentRoomCode));
-
-    if (!snapshot.exists()) {
-      msg("lobbyMessage", "Room not found.");
-      return;
-    }
-
-    const room = snapshot.val() || {};
-    const players = Object.values(room.players || {});
-
-    if (players.length < 2 || players.length > 6) {
-      msg("lobbyMessage", "2 to 6 players are required.");
-      return;
-    }
-
-    practiceMode = false;
-    startGame(false, players);
+    await createUserWithEmailAndPassword(auth, email, password);
+    showMessage("Account बन गया है।", "success");
   } catch (error) {
-    msg("lobbyMessage", error.message);
+    showMessage(error.message, "error");
+  }
+}
+
+async function loginUser() {
+  const email = $("emailInput")?.value.trim();
+  const password = $("passwordInput")?.value;
+
+  if (!email || !password) {
+    showMessage("Email और Password भरिए।", "error");
+    return;
+  }
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    showMessage("Login सफल हुआ।", "success");
+  } catch (error) {
+    showMessage(error.message, "error");
+  }
+}
+
+async function resetPassword() {
+  const email = $("emailInput")?.value.trim();
+
+  if (!email) {
+    showMessage("पहले अपना Email लिखिए।", "error");
+    return;
+  }
+
+  try {
+    await sendPasswordResetEmail(auth, email);
+    showMessage("Password reset link आपके Email पर भेज दिया गया है।", "success");
+  } catch (error) {
+    showMessage(error.message, "error");
+  }
+}
+
+async function logoutUser() {
+  stopRoomListener();
+  currentRoomCode = null;
+  roomPlayersCache = {};
+
+  try {
+    await signOut(auth);
+    showLogin();
+  } catch (error) {
+    showMessage(error.message, "error");
   }
 }
 
@@ -969,49 +926,50 @@ onAuthStateChanged(auth, user => {
 
   if (user) {
     showDashboard();
+    if ($("profileEmail")) $("profileEmail").textContent = user.email || "";
+    if ($("welcomeName")) $("welcomeName").textContent = playerName();
   } else {
-    currentRoomCode = null;
-    stopRoomListener();
     showLogin();
   }
 });
 
-$("loginBtn")?.addEventListener("click", loginUser);
-$("registerBtn")?.addEventListener("click", registerUser);
-$("forgotBtn")?.addEventListener("click", resetPassword);
-$("logoutBtn")?.addEventListener("click", logoutUser);
-
-$("createRoomBtn")?.addEventListener("click", createRoom);
-$("joinRoomBtn")?.addEventListener("click", showJoinBox);
-$("confirmJoinBtn")?.addEventListener("click", joinRoom);
-$("cancelJoinBtn")?.addEventListener("click", showDashboard);
-$("dealGameBtn")?.addEventListener("click", dealOnlineGame);
-$("leaveRoomBtn")?.addEventListener("click", leaveRoom);
-
-$("profileBtn")?.addEventListener("click", showProfile);
-$("profileBackBtn")?.addEventListener("click", showDashboard);
-  let gameDeck = [];
-let discardCards = [];
-let handCards = [];
-let selectedCardIndex = -1;
-let gameStarted = false;
-
-function createDeck() {
+$("loginButton")?.addEventListener("click", loginUser);
+$("registerButton")?.addEventListener("click", registerUser);
+$("resetPasswordButton")?.addEventListener("click", resetPassword);
+$("logoutButton")?.addEventListener("click", logoutUser);
+$("createRoomButton")?.addEventListener("click", createRoom);
+$("joinRoomButton")?.addEventListener("click", showJoinBox);
+$("confirmJoinButton")?.addEventListener("click", joinRoom);
+$("backDashboardButton")?.addEventListener("click", showDashboard);
+$("leaveRoomButton")?.addEventListener("click", leaveRoom);
+$("profileButton")?.addEventListener("click", showProfile);
+$("profileBackButton")?.addEventListener("click", showDashboard);
+  function buildDeck() {
   const suits = ["♠", "♥", "♦", "♣"];
+  const ranks = [
+    "A", "2", "3", "4", "5", "6", "7",
+    "8", "9", "10", "J", "Q", "K"
+  ];
+
   const deck = [];
 
   for (let pack = 0; pack < 2; pack++) {
-    for (const suit of suits) {
-      for (let value = 1; value <= 13; value++) {
+    suits.forEach(suit => {
+      ranks.forEach((rank, index) => {
         deck.push({
           suit,
-          value,
-          joker: false
+          rank,
+          value: index + 1,
+          id: `${pack}-${suit}-${rank}`
         });
-      }
-    }
-    deck.push({ suit: "🃏", value: 0, joker: true });
+      });
+    });
   }
+
+  deck.push(
+    { suit: "JOKER", rank: "JOKER", value: 0, id: "joker-1" },
+    { suit: "JOKER", rank: "JOKER", value: 0, id: "joker-2" }
+  );
 
   return deck;
 }
@@ -1024,224 +982,274 @@ function shuffleDeck(deck) {
   return deck;
 }
 
-function cardName(card) {
-  if (card.joker) return "JOKER";
-  const names = {
-    1: "A",
-    11: "J",
-    12: "Q",
-    13: "K"
-  };
-  return names[card.value] || String(card.value);
-}
+let gameDeck = [];
+let discardPile = [];
+let playerHand = [];
+let selectedCardIndex = null;
 
-function renderHand() {
-  const area = $("cardArea");
-  if (!area) return;
-
-  area.innerHTML = "";
-
-  handCards.forEach((card, index) => {
-    const element = document.createElement("button");
-    element.type = "button";
-    element.className = "playing-card";
-
-    if (selectedCardIndex === index) {
-      element.classList.add("selected");
-    }
-
-    if (card.suit === "♥" || card.suit === "♦") {
-      element.classList.add("red");
-    }
-
-    element.innerHTML = `
-      <span>${cardName(card)}</span>
-      <span>${card.suit}</span>
-    `;
-
-    element.addEventListener("click", () => {
-      selectedCardIndex =
-        selectedCardIndex === index ? -1 : index;
-      renderHand();
-    });
-
-    area.appendChild(element);
-  });
-}
-
-function renderDiscard() {
-  const pile = $("discardPile");
-  if (!pile) return;
-
-  const topCard = discardCards[discardCards.length - 1];
-
-  if (!topCard) {
-    pile.textContent = "Discard";
+function startGame(isPractice = false) {
+  if (!isPractice && !currentRoomCode) {
+    showMessage("पहले किसी Online Room में शामिल होइए।", "error");
     return;
   }
 
-  pile.innerHTML = `
-    <span>${cardName(topCard)}</span>
-    <span>${topCard.suit}</span>
-  `;
-
-  pile.classList.toggle(
-    "red",
-    topCard.suit === "♥" || topCard.suit === "♦"
-  );
-}
-
-function startGame(isPractice, players = []) {
   practiceMode = isPractice;
-  gameStarted = true;
-  selectedCardIndex = -1;
-
-  gameDeck = shuffleDeck(createDeck());
-  discardCards = [];
-  handCards = [];
-
-  for (let i = 0; i < 13; i++) {
-    handCards.push(gameDeck.pop());
-  }
-
-  discardCards.push(gameDeck.pop());
 
   hideAllSections();
+  $("brandHeader")?.classList.remove("hidden");
   $("gameBox")?.classList.remove("hidden");
   document.body.classList.add("game-active");
 
-  msg("gameTitle", isPractice ? "PRACTICE RUMMY" : "ONLINE RUMMY");
-  msg("gameMessage", "");
+  gameDeck = shuffleDeck(buildDeck());
+  discardPile = [];
+  playerHand = [];
+  selectedCardIndex = null;
 
-  if (isPractice) {
-    renderSeats([
-      { name: "BOT 1" },
-      { name: "BOT 2" },
-      { name: "BOT 3" },
-      { name: "BOT 4" },
-      { name: "BOT 5" },
-      { name: "YOU" }
-    ]);
-  } else {
-    renderSeats(players);
+  for (let i = 0; i < 13; i++) {
+    playerHand.push(gameDeck.pop());
   }
 
-  renderHand();
-  renderDiscard();
+  discardPile.push(gameDeck.pop());
 
-  const deckPile = $("deckPile");
-  if (deckPile) deckPile.textContent = "DRAW";
+  renderHand();
+  renderDiscardPile();
+  renderGameInfo();
+
+  if ($("gameStatus")) {
+    $("gameStatus").textContent = isPractice
+      ? "Practice Rummy शुरू हुआ।"
+      : "Online Room Game शुरू हुआ।";
+  }
+
+  renderSeats(isPractice ? 6 : Object.keys(roomPlayersCache).length);
+}
+
+function renderSeats(playerCount) {
+  const seats = document.querySelectorAll(".player-seat");
+
+  seats.forEach((seat, index) => {
+    if (index === 0) {
+      seat.textContent = "YOU";
+    } else if (index < playerCount) {
+      seat.textContent = practiceMode
+        ? `BOT ${index}`
+        : `PLAYER ${index + 1}`;
+    } else {
+      seat.textContent = "WAITING";
+    }
+  });
+}
+
+function renderHand() {
+  const hand = $("playerHand");
+  if (!hand) return;
+
+  hand.innerHTML = "";
+
+  playerHand.forEach((card, index) => {
+    const cardElement = document.createElement("button");
+    cardElement.type = "button";
+    cardElement.className = "playing-card";
+
+    if (selectedCardIndex === index) {
+      cardElement.classList.add("selected");
+    }
+
+    const red = card.suit === "♥" || card.suit === "♦";
+    if (red) cardElement.classList.add("red-card");
+
+    if (card.suit === "JOKER") {
+      cardElement.innerHTML = `<span class="card-rank">★</span><span class="card-suit">JOKER</span>`;
+    } else {
+      cardElement.innerHTML = `
+        <span class="card-rank">${card.rank}</span>
+        <span class="card-suit">${card.suit}</span>
+      `;
+    }
+
+    cardElement.addEventListener("click", () => {
+      selectedCardIndex = index;
+      renderHand();
+    });
+
+    hand.appendChild(cardElement);
+  });
+
+  if ($("cardCount")) {
+    $("cardCount").textContent = `${playerHand.length}/13`;
+  }
+}
+
+function renderDiscardPile() {
+  const pile = $("discardPile");
+  if (!pile) return;
+
+  pile.innerHTML = "";
+
+  const card = discardPile[discardPile.length - 1];
+
+  if (!card) {
+    pile.textContent = "खाली";
+    return;
+  }
+
+  const element = document.createElement("div");
+  element.className = "playing-card discard-card";
+
+  if (card.suit === "♥" || card.suit === "♦") {
+    element.classList.add("red-card");
+  }
+
+  element.innerHTML = card.suit === "JOKER"
+    ? `<span class="card-rank">★</span><span class="card-suit">JOKER</span>`
+    : `<span class="card-rank">${card.rank}</span><span class="card-suit">${card.suit}</span>`;
+
+  pile.appendChild(element);
+}
+
+function renderGameInfo() {
+  if ($("gameModeLabel")) {
+    $("gameModeLabel").textContent =
+      practiceMode ? "Practice Rummy" : "Online Rummy";
+  }
+
+  if ($("gameRoomLabel")) {
+    $("gameRoomLabel").textContent =
+      currentRoomCode ? `Room: ${currentRoomCode}` : "Practice Table";
+  }
 }
 
 function drawFromDeck() {
-  if (!gameStarted) return;
-
-  if (handCards.length >= 14) {
-    msg("gameMessage", "Discard one card first.");
+  if (playerHand.length >= 14) {
+    showMessage("पहले एक कार्ड Discard कीजिए।", "error");
     return;
   }
 
-  if (gameDeck.length === 0) {
-    msg("gameMessage", "Deck is empty.");
+  if (!gameDeck.length) {
+    showMessage("Deck में कार्ड खत्म हो गए हैं।", "error");
     return;
   }
 
-  handCards.push(gameDeck.pop());
-  selectedCardIndex = -1;
+  playerHand.push(gameDeck.pop());
+  selectedCardIndex = null;
   renderHand();
 }
 
 function drawFromDiscard() {
-  if (!gameStarted) return;
-
-  if (handCards.length >= 14) {
-    msg("gameMessage", "Discard one card first.");
+  if (playerHand.length >= 14) {
+    showMessage("पहले एक कार्ड Discard कीजिए।", "error");
     return;
   }
 
-  if (discardCards.length === 0) return;
+  if (!discardPile.length) {
+    showMessage("Discard Pile खाली है।", "error");
+    return;
+  }
 
-  handCards.push(discardCards.pop());
-  selectedCardIndex = -1;
+  playerHand.push(discardPile.pop());
+  selectedCardIndex = null;
   renderHand();
-  renderDiscard();
+  renderDiscardPile();
 }
 
-function discardSelected() {
-  if (!gameStarted || selectedCardIndex < 0) return;
-
-  if (handCards.length !== 14) {
-    msg("gameMessage", "Draw one card before discarding.");
+function discardSelectedCard() {
+  if (selectedCardIndex === null) {
+    showMessage("पहले एक कार्ड चुनिए।", "error");
     return;
   }
 
-  const removed = handCards.splice(selectedCardIndex, 1)[0];
-  discardCards.push(removed);
-  selectedCardIndex = -1;
+  if (playerHand.length !== 14) {
+    showMessage("पहले Deck या Discard Pile से कार्ड उठाइए।", "error");
+    return;
+  }
+
+  const card = playerHand.splice(selectedCardIndex, 1)[0];
+  discardPile.push(card);
+  selectedCardIndex = null;
 
   renderHand();
-  renderDiscard();
+  renderDiscardPile();
 }
 
 function sortHand() {
-  handCards.sort((a, b) => {
-    if (a.joker) return 1;
-    if (b.joker) return -1;
-    if (a.suit !== b.suit) {
-      return a.suit.localeCompare(b.suit);
+  const suitOrder = { "♠": 0, "♥": 1, "♦": 2, "♣": 3, "JOKER": 4 };
+  const rankOrder = {
+    A: 1, "2": 2, "3": 3, "4": 4, "5": 5,
+    "6": 6, "7": 7, "8": 8, "9": 9,
+    "10": 10, J: 11, Q: 12, K: 13
+  };
+
+  playerHand.sort((a, b) => {
+    if (suitOrder[a.suit] !== suitOrder[b.suit]) {
+      return suitOrder[a.suit] - suitOrder[b.suit];
     }
-    return a.value - b.value;
+    return (rankOrder[a.rank] || 0) - (rankOrder[b.rank] || 0);
   });
 
-  selectedCardIndex = -1;
+  selectedCardIndex = null;
   renderHand();
 }
 
 function clearSelection() {
-  selectedCardIndex = -1;
+  selectedCardIndex = null;
   renderHand();
 }
 
 function makeGroup() {
-  msg("gameMessage", "Group selection is not available yet.");
+  showMessage(
+    "Group बनाने की सुविधा अभी तैयार की जा रही है।",
+    "info"
+  );
 }
 
 function declareGame() {
-  msg("gameMessage", "Declaration rules are not implemented yet.");
+  showMessage(
+    "Declare की जाँच अभी तैयार की जा रही है।",
+    "info"
+  );
+}
+
+function packGame() {
+  showMessage(
+    "PACK करने की सुविधा अभी तैयार की जा रही है।",
+    "info"
+  );
 }
 
 function exitGame() {
-  gameStarted = false;
-  selectedCardIndex = -1;
   document.body.classList.remove("game-active");
 
-  if (!practiceMode && currentRoomCode) {
+  if (practiceMode) {
+    practiceMode = false;
+    showDashboard();
+    return;
+  }
+
+  if (currentRoomCode) {
     showRoomLobby();
   } else {
     showDashboard();
   }
 }
 
-$("practiceBtn")?.addEventListener("click", () => {
-  startGame(true);
-});
-
-$("deckPile")?.addEventListener("click", drawFromDeck);
-$("discardPile")?.addEventListener("click", () => {
-  if (handCards.length === 14 && selectedCardIndex >= 0) {
-    discardSelected();
-  } else {
-    drawFromDiscard();
+$("practiceButton")?.addEventListener("click", () => startGame(true));
+$("startRoomGameButton")?.addEventListener("click", () => {
+  if (Object.keys(roomPlayersCache).length < 2) {
+    showMessage("Online Game शुरू करने के लिए कम से कम 2 खिलाड़ी चाहिए।", "error");
+    return;
   }
+  startGame(false);
 });
 
-$("sortBtn")?.addEventListener("click", sortHand);
-$("clearSelectBtn")?.addEventListener("click", clearSelection);
-$("makeGroupBtn")?.addEventListener("click", makeGroup);
-$("declareBtn")?.addEventListener("click", declareGame);
-
-$("backToLobbyBtn")?.addEventListener("click", exitGame);
-$("exitGameBtn")?.addEventListener("click", exitGame);
+$("drawDeckButton")?.addEventListener("click", drawFromDeck);
+$("drawDiscardButton")?.addEventListener("click", drawFromDiscard);
+$("discardButton")?.addEventListener("click", discardSelectedCard);
+$("sortButton")?.addEventListener("click", sortHand);
+$("clearSelectionButton")?.addEventListener("click", clearSelection);
+$("groupButton")?.addEventListener("click", makeGroup);
+$("declareButton")?.addEventListener("click", declareGame);
+$("packButton")?.addEventListener("click", packGame);
+$("exitGameButton")?.addEventListener("click", exitGame);
 
 </script>
 </body>
