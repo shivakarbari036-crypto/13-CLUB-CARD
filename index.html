@@ -47,20 +47,20 @@ button:disabled{opacity:.45}
 }
 .player-row{padding:7px;border-bottom:1px solid #456}
 
-/* RUMMY TABLE */
+/* RUMMY TABLE - BIGGER */
 #gameBox{padding:4px;overflow:hidden}
 .table-wrap{
  width:100%;
  display:flex;
  justify-content:center;
  align-items:center;
- padding:48px 0 45px;
+ padding:35px 0 35px;
 }
 .oval-table{
  position:relative;
- width:calc(100% - 12px);
- max-width:700px;
- height:clamp(250px,42dvh,340px);
+ width:calc(100% - 6px);
+ max-width:760px;
+ height:clamp(290px,48dvh,390px);
  border-radius:50%;
  border:8px solid #292d2b;
  background:
@@ -220,23 +220,25 @@ button:disabled{opacity:.45}
  z-index:100;border:2px solid #e8bd45;
 }
 
-/* GAME BUTTONS */
+/* ALL GAME OPTIONS IN ONE LINE */
 .game-actions{
  width:100%;margin:5px auto;
- display:flex;gap:5px;
+ display:flex;flex-wrap:nowrap;gap:3px;
  align-items:center;justify-content:center;
 }
 .game-actions button{
- flex:1 1 0;width:auto;min-width:0;
- padding:9px 2px;margin:0;
- border-radius:7px;font-size:10px;
+ flex:1 1 0;width:0;min-width:0;
+ padding:8px 1px;margin:0;
+ border-radius:6px;
+ font-size:clamp(6px,1.9vw,9px);
  white-space:nowrap;
+ overflow:hidden;
 }
 #declareBtn{background:#e8bd45}
-#practiceDealBtn{
- width:100%;margin:3px 0;
- padding:8px;font-size:11px;
-}
+
+/* REMOVE PRACTICE BUTTON FROM GAME SCREEN */
+#practiceDealBtn{display:none!important}
+
 .small{font-size:11px;color:#dce8df}
 #gameMessage{
  font-size:11px;min-height:17px;margin:2px 0;
@@ -282,14 +284,14 @@ body.game-active .table-wrap{
  flex:1 1 auto;
  min-height:0;
  width:100%;
- padding:45px 0 42px;
+ padding:35px 0 35px;
 }
 body.game-active .oval-table{
- width:calc(100% - 12px);
- max-width:700px;
+ width:calc(100% - 6px);
+ max-width:760px;
  height:100%;
- max-height:360px;
- min-height:240px;
+ max-height:420px;
+ min-height:270px;
  border-width:7px;
 }
 body.game-active .table-center{top:34%;gap:10px}
@@ -302,14 +304,22 @@ body.game-active .card-zone{
  overflow:hidden;padding:5px 2px 3px;
 }
 body.game-active .playing-card{height:70px}
+
+/* SIX OPTIONS - ONE ROW */
 body.game-active .game-actions{
  flex:0 0 auto;width:100%;
- margin:3px auto;gap:4px;
+ margin:3px auto;gap:3px;
+ flex-wrap:nowrap;
 }
 body.game-active .game-actions button{
- min-height:32px;padding:7px 2px;font-size:9px;
+ flex:1 1 0;
+ width:0;min-width:0;
+ min-height:32px;
+ padding:6px 1px;
+ font-size:clamp(6px,1.9vw,9px);
+ white-space:nowrap;
 }
-body.game-active #practiceDealBtn{flex:0 0 auto}
+body.game-active #practiceDealBtn{display:none!important}
 body.game-active #gameBox>.small{display:none!important}
 body.game-active #gameMessage{
  flex:0 0 auto;min-height:15px;
@@ -319,8 +329,8 @@ body.game-active #gameMessage{
 /* SMALL MOBILE */
 @media(max-width:390px){
  body.game-active .oval-table{
-  width:calc(100% - 14px);
-  min-height:220px;
+  width:calc(100% - 8px);
+  min-height:250px;
  }
  body.game-active .seat-avatar{
   width:32px;height:32px;
@@ -346,7 +356,7 @@ body.game-active #gameMessage{
  body.game-active #gameBox{
   display:grid;
   grid-template-columns:minmax(0,1fr);
-  grid-template-rows:16px 12px minmax(100px,1fr) 14px 76px 30px 25px 14px 30px;
+  grid-template-rows:16px 12px minmax(100px,1fr) 14px 76px 30px 14px;
   align-content:stretch;gap:1px;
   padding:2px 5px;min-height:0;height:100%;
   overflow:hidden;
@@ -355,11 +365,11 @@ body.game-active #gameMessage{
  body.game-active #gameRoomStatus{grid-row:2;font-size:8px;line-height:12px}
  body.game-active .table-wrap{
   grid-row:3;min-height:0;height:100%;
-  padding:40px 0 35px;
+  padding:35px 0 30px;
  }
  body.game-active .oval-table{
-  width:min(65vw,620px);
-  height:100%;max-height:190px;min-height:0;
+  width:min(70vw,700px);
+  height:100%;max-height:220px;min-height:0;
   border-width:5px;
  }
  body.game-active .table-center{top:34%;gap:8px}
@@ -377,141 +387,97 @@ body.game-active #gameMessage{
  body.game-active .playing-card{height:70px}
  body.game-active #handActions{grid-row:6;margin:0;min-height:30px}
  body.game-active #handActions button{min-height:29px;padding:4px 1px;font-size:8px}
- body.game-active #practiceDealBtn{grid-row:7;margin:0;padding:3px;font-size:9px}
- body.game-active #gameMessage{grid-row:8;margin:0;min-height:14px}
- body.game-active #gameBox>.game-actions:last-child{
-  grid-row:9;display:flex!important;margin:0;min-height:30px;
- }
+ body.game-active #gameMessage{grid-row:7;margin:0;min-height:14px}
 }
 </style>
 </head>
 <body>
-<header>
-<h1>13 CARDS CLUB</h1>
-<p>MGP SK</p>
-</header>
 
-<main>
+<div class="app">
 
-<div class="card" id="loginBox">
-<h2 id="formTitle">Login</h2>
-<input id="email" type="email" placeholder="Enter Email">
-<input id="password" type="password" placeholder="Enter Password">
-<button id="mainBtn">Login</button>
-<button class="secondary" id="forgotBtn">Forgot Password?</button>
-<button class="secondary" id="switchBtn">Create New Account</button>
-<p id="message"></p>
-</div>
+  <div id="authBox" class="panel">
+    <h1>13 Cards Club</h1>
+    <p class="small">MGP SK</p>
 
-<div id="homeBox" class="hidden">
+    <input id="emailInput" type="email" placeholder="Email">
+    <input id="passwordInput" type="password" placeholder="Password">
 
-<div class="card">
-<h2>Welcome to 13 Cards Club!</h2>
-<p id="userEmail"></p>
-<p class="player-id" id="playerId"></p>
-<p>Entertainment Only - No Money</p>
-</div>
+    <button id="loginBtn">LOGIN</button>
+    <button id="registerBtn" class="secondary">REGISTER</button>
+    <button id="forgotBtn" class="secondary">FORGOT PASSWORD</button>
 
-<div class="card" id="dashboardBox">
-<h2 class="menu-title">GAME DASHBOARD</h2>
-<button id="practiceBtn">PRACTICE GAME (SINGLE PLAYER)</button>
-<button id="resumeBtn" class="hidden">RESUME MY ROOM</button>
-<button id="createBtn">CREATE NEW ROOM</button>
-<button id="joinBtn">JOIN ROOM</button>
-<button id="profileBtn">MY PROFILE</button>
-<button id="logoutBtn">LOGOUT</button>
-</div>
+    <p id="authMessage"></p>
+  </div>
 
-<div class="card hidden" id="joinBox">
-<h2>JOIN ROOM</h2>
-<input id="roomInput" placeholder="Enter Room Code" inputmode="numeric" maxlength="6">
-<button id="confirmJoinBtn">JOIN</button>
-<button class="secondary" id="cancelJoinBtn">BACK</button>
-<p id="joinMessage"></p>
-</div>
+  <div id="lobbyBox" class="panel hidden">
+    <h1>13 Cards Club</h1>
+    <p id="welcomeText"></p>
 
-<div class="card hidden" id="roomLobbyBox">
-<h2 class="menu-title">ROOM LOBBY</h2>
-<p>Room Code</p>
-<div class="room-code" id="roomCodeText"></div>
-<h2 id="playerCount">Players: 0 / 6</h2>
-<div class="player-list" id="playerList"></div>
-<p id="roomMessage"></p>
-<button id="startGameBtn">DEAL MY 13 CARDS</button>
-<button class="secondary" id="leaveRoomBtn">LEAVE ROOM</button>
-</div>
+    <button id="practiceBtn">PRACTICE GAME</button>
+    <button id="createRoomBtn">CREATE ROOM</button>
 
-<div class="card hidden" id="gameBox">
+    <input id="roomIdInput" type="text" placeholder="Enter Room ID">
+    <button id="joinRoomBtn">JOIN ROOM</button>
 
-<h2 class="menu-title">13 CARDS CLUB</h2>
-<p id="gameRoomStatus" class="small"></p>
+    <p id="roomMessage"></p>
+    <button id="logoutBtn" class="secondary">LOGOUT</button>
+  </div>
 
-<div class="table-wrap">
-<div class="oval-table">
+  <div id="roomBox" class="panel hidden">
+    <h2>GAME ROOM</h2>
+    <p>ROOM ID: <strong id="roomIdText"></strong></p>
+    <p id="playerCountText"></p>
+    <p id="roomStatus"></p>
 
-<div class="table-brand">13 CARDS CLUB · MGP SK</div>
+    <button id="dealBtn">DEAL MY GAME</button>
+    <button id="leaveRoomBtn" class="secondary">BACK</button>
+  </div>
 
-<div id="tableSeats"></div>
+  <div id="gameBox" class="panel hidden">
+    <h2>13 CARDS CLUB</h2>
 
-<div class="table-center">
+    <div id="gameStatus"></div>
 
-<div class="pile back" id="deckPile">
-DECK
-<span class="pile-label" id="deckCount">--</span>
-</div>
+    <div class="table-wrap">
+      <div class="oval-table" id="ovalTable">
+        <div id="seat1" class="seat">PLAYER 1</div>
+        <div id="seat2" class="seat">PLAYER 2</div>
+        <div id="seat3" class="seat">PLAYER 3</div>
+        <div id="seat4" class="seat">PLAYER 4</div>
+        <div id="seat5" class="seat">PLAYER 5</div>
+        <div id="seat6" class="seat">PLAYER 6</div>
 
-<div class="pile" id="discardPile">
-DISCARD
-<span class="pile-label">PILE</span>
-</div>
+        <div class="table-center">
+          <div id="deck">DECK</div>
+          <div id="discardPile">DISCARD</div>
+        </div>
+      </div>
+    </div>
 
-<div class="pile finish" id="finishPile">
-SHOW
-<span class="pile-label">HERE</span>
-</div>
+    <p id="handTitle">YOUR CARDS</p>
+    <div id="cardZone"></div>
 
-</div>
+    <div class="game-actions" id="handActions">
+      <button id="makeGroupBtn">MAKE GROUP</button>
+      <button id="sortBtn" class="secondary">SORT</button>
+      <button id="clearSelectBtn" class="secondary">CLEAR</button>
+      <button id="declareBtn" disabled>DECLARE</button>
+      <button id="backToLobbyBtn" class="secondary">BACK TO ROOM</button>
+      <button id="exitGameBtn" class="secondary">EXIT GAME</button>
+    </div>
 
-<div id="cardArea" class="card-zone" data-zone="hand"></div>
+    <button id="practiceDealBtn" class="hidden">
+      PRACTICE: DEAL AGAIN
+    </button>
+
+    <p class="small">
+      पहले DECK से पत्ता उठाएँ, फिर सही ग्रुप बनाकर FINISH करें।
+    </p>
+
+    <p id="gameMessage"></p>
+  </div>
 
 </div>
-</div>
-
-<p class="hand-label">आपके कार्ड</p>
-
-<div class="game-actions" id="handActions">
-<button id="makeGroupBtn">MAKE GROUP</button>
-<button id="sortBtn" class="secondary">SORT</button>
-<button id="clearSelectBtn" class="secondary">CLEAR</button>
-</div>
-
-<button id="practiceDealBtn" class="hidden">
-PRACTICE: DEAL AGAIN
-</button>
-
-<p class="small">
-पहले DECK से पत्ता उठाएँ, फिर सही ग्रुप बनाकर FINISH करें।
-</p>
-
-<p id="gameMessage"></p>
-
-<div class="game-actions">
-<button id="declareBtn" disabled>DECLARE</button>
-<button id="backToLobbyBtn" class="secondary">BACK TO ROOM</button>
-<button id="exitGameBtn" class="secondary">EXIT GAME</button>
-</div>
-
-</div>
-
-<div class="card hidden" id="profileBox">
-<h2>MY PROFILE</h2>
-<p id="profileEmail"></p>
-<p class="player-id" id="profilePlayerId"></p>
-<button class="secondary" id="profileBackBtn">BACK</button>
-</div>
-
-</div>
-</main>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import {
@@ -649,19 +615,15 @@ const positions=["seat-top","seat-upper-left","seat-upper-right","seat-left","se
 function addSeat(p,position,label){
 const d=document.createElement("div");
 d.className="seat "+position;
-
 const avatar=document.createElement("div");
 avatar.className="seat-avatar";
 avatar.textContent=label;
-
 const n=document.createElement("span");
 n.className="seat-name";
 n.textContent=p?.playerId||"YOU";
-
 const c=document.createElement("span");
 c.className="seat-cards";
 c.textContent="Player";
-
 d.append(avatar,n,c);
 a.appendChild(d);
 }
@@ -675,11 +637,9 @@ return;
 }
 
 const others=ps.filter(p=>p.uid!==me?.uid);
-
 if(ps.some(p=>p.uid===me?.uid)){
 addSeat({playerId:"YOU"},"seat-bottom","YOU");
 }
-
 others.slice(0,5).forEach((p,i)=>{
 addSeat(p,positions[i],String(i+1));
 });
