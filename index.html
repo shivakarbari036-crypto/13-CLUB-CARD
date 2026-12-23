@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -130,23 +129,25 @@ label{
   background:#091b14;
 }
 
+/* गेम के समय ऊपर का हेडर और गेम टाइटल छिपाएँ */
+body:has(#gameScreen:not(.hidden)) > header{
+  display:none;
+}
+
+body:has(#gameScreen:not(.hidden)) #gameScreen{
+  height:100dvh;
+}
+
+/* गेम के समय टाइटल वाली पट्टी नहीं दिखेगी */
 .game-top{
-  flex:0 0 22px;
-  min-height:0;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:0 7px;
-  gap:5px;
-  color:#f3d77a;
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:1px;
+  display:none!important;
 }
 
 #playerCount{
   display:none!important;
 }
+
+/* ===== TABLE ===== */
 
 #table{
   position:relative;
@@ -167,19 +168,10 @@ label{
   overflow:hidden;
 }
 
+/* टेबल के बीच का नाम और वॉटरमार्क हटाया गया */
 #table::before{
-  content:"13 CARDS CLUB";
-  position:absolute;
-  left:50%;
-  top:48%;
-  transform:translate(-50%,-50%);
-  color:#e7c66d;
-  opacity:.13;
-  font-size:21px;
-  font-weight:bold;
-  letter-spacing:3px;
-  white-space:nowrap;
-  pointer-events:none;
+  content:none!important;
+  display:none!important;
 }
 
 /* EXIT BUTTON INSIDE TABLE */
@@ -194,45 +186,9 @@ label{
   border-radius:6px;
 }
 
+/* टेबल पर YOU और BOT के नाम नहीं दिखेंगे */
 .seat{
-  position:absolute;
-  min-width:52px;
-  max-width:100px;
-  padding:5px 7px;
-  border:1px solid #e4c873;
-  border-radius:10px;
-  background:linear-gradient(145deg,#183d2b,#092419);
-  color:#ffe6a0;
-  text-align:center;
-  font-size:10px;
-  font-weight:bold;
-  line-height:1.2;
-  transform:translate(-50%,-50%);
-  box-shadow:0 3px 8px #0007;
-  z-index:2;
-  white-space:nowrap;
-}
-
-.seat.active{
-  background:linear-gradient(135deg,#e5c36b,#967027);
-  color:#172b1e;
-  border:2px solid #fff0b0;
-  box-shadow:0 0 12px #eacb70;
-}
-
-/* पाँच खिलाड़ी ऊपर एक सीधी लाइन में */
-
-#seat1{left:10%;top:13%}
-#seat2{left:30%;top:13%}
-#seat3{left:50%;top:13%}
-#seat4{left:70%;top:13%}
-#seat5{left:90%;top:13%}
-
-/* आपका स्थान नीचे */
-
-#seat0{
-  left:50%;
-  top:67%;
+  display:none!important;
 }
 
 /* Deck और Open pile */
@@ -268,12 +224,12 @@ label{
   cursor:pointer;
 }
 
-/* आपके कार्ड टेबल के अंदर */
+/* आपके 13 कार्ड बीच में, एक-दूसरे पर चढ़े हुए */
 
 #handArea{
   position:absolute;
-  left:8px;
-  right:8px;
+  left:4px;
+  right:4px;
   bottom:7px;
   height:58px;
   width:auto;
@@ -282,8 +238,8 @@ label{
   display:flex;
   flex-wrap:nowrap;
   align-items:center;
-  justify-content:flex-start;
-  gap:4px;
+  justify-content:center;
+  gap:0;
   padding:3px;
   background:linear-gradient(90deg,#102b1d,#173d29,#102b1d);
   border:1px solid #a9863c;
@@ -313,6 +269,12 @@ label{
   box-shadow:1px 3px 5px #0008;
   user-select:none;
   touch-action:pan-x;
+  position:relative;
+}
+
+/* हर अगला कार्ड पिछले कार्ड पर चढ़ेगा */
+.playing-card + .playing-card{
+  margin-left:-18px;
 }
 
 .playing-card.red{color:#c31d26}
@@ -320,6 +282,7 @@ label{
 .playing-card.selected{
   outline:2px solid #e3bd45;
   transform:translateY(-3px);
+  z-index:5;
 }
 
 /* छोटे Action Buttons */
@@ -379,23 +342,11 @@ label{
     overflow:hidden;
   }
 
-  .game-top{
-    flex:0 0 21px;
-    min-height:21px;
-    font-size:9px;
-    padding:0 4px;
-  }
-
   #table{
     flex:1 1 0;
     min-height:0;
     border-width:3px;
     border-radius:20px;
-  }
-
-  #table::before{
-    font-size:16px;
-    letter-spacing:2px;
   }
 
   #exitGameBtn{
@@ -404,23 +355,6 @@ label{
     padding:3px 9px;
     font-size:8px;
   }
-
-  .seat{
-    min-width:48px;
-    max-width:88px;
-    padding:3px 4px;
-    font-size:8px;
-    line-height:1.1;
-    border-radius:7px;
-  }
-
-  #seat1{left:10%;top:12%}
-  #seat2{left:30%;top:12%}
-  #seat3{left:50%;top:12%}
-  #seat4{left:70%;top:12%}
-  #seat5{left:90%;top:12%}
-
-  #seat0{left:50%;top:66%}
 
   .center-piles{
     top:39%;
@@ -439,7 +373,7 @@ label{
     bottom:4px;
     height:52px;
     min-height:52px;
-    gap:3px;
+    gap:0;
     padding:2px;
     border-radius:6px;
   }
@@ -454,6 +388,10 @@ label{
     padding:1px!important;
     font-size:11px!important;
     border-radius:5px;
+  }
+
+  .playing-card + .playing-card{
+    margin-left:-18px;
   }
 
   .playing-card.selected{
@@ -489,11 +427,6 @@ label{
   #gameScreen{
     padding:2px 4px;
     gap:2px;
-  }
-
-  .game-top{
-    flex-basis:18px;
-    min-height:18px;
   }
 
   #table{
@@ -641,7 +574,7 @@ label{
 </section>
 
 <!-- PART 2 -->
-<script type="module">
+  <script type="module">
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
@@ -665,7 +598,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 /* FIREBASE CONFIG */
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+
 const firebaseConfig = {
   apiKey: "AIzaSyCAtTQn53Ac9-Bc6m3yMcCn_Gje3wxfl1Q",
   authDomain: "card-club-mgp-sk-9c4a7.firebaseapp.com",
@@ -676,8 +609,6 @@ const firebaseConfig = {
   appId: "1:1057727688755:web:8d5a82490ceca2cbf43346",
   measurementId: "G-DYM228WBST"
 };
-/* यहाँ अपने पुराने कोड का पूरा firebaseConfig object
-   बिना किसी बदलाव के रखें। */
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -1006,7 +937,7 @@ async function leaveRoom() {
 }
 
 /* PART 3 यहाँ से शुरू होगा */
-/* ===== PART 3 : GAME LOGIC ===== */
+    /* ===== PART 3 : GAME LOGIC ===== */
 
 const clubGame = {
   deck: [],
@@ -1098,7 +1029,7 @@ function clubStartPractice() {
   showScreen("game");
 }
 
-/* PLAYER SEATS - ONLY NAMES */
+/* PLAYER SEATS */
 
 function clubUpdateSeats() {
   const names = [
@@ -1119,7 +1050,7 @@ function clubUpdateSeats() {
   }
 }
 
-/* DISPLAY ONLY YOUR CARDS */
+/* DISPLAY YOUR CARDS - CENTER OVERLAP */
 
 function clubRenderHand() {
   const area = clubGet("handArea");
@@ -1130,8 +1061,9 @@ function clubRenderHand() {
   area.style.flexWrap = "nowrap";
   area.style.overflowX = "auto";
   area.style.overflowY = "hidden";
-  area.style.gap = "4px";
+  area.style.gap = "0px";
   area.style.padding = "3px";
+  area.style.justifyContent = "center";
 
   clubGame.hand.forEach((card, index) => {
     const button = document.createElement("button");
@@ -1156,6 +1088,9 @@ function clubRenderHand() {
     button.style.maxWidth = "42px";
     button.style.height = "46px";
     button.style.minHeight = "46px";
+    button.style.marginLeft = index === 0 ? "0px" : "-18px";
+    button.style.position = "relative";
+    button.style.zIndex = clubGame.selected.includes(index) ? "5" : String(index + 1);
     button.style.borderRadius = "5px";
     button.style.background = "#fff";
     button.style.color = card.red ? "#c62828" : "#17231b";
