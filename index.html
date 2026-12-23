@@ -27,55 +27,27 @@ h1,h2,h3{color:var(--gold);text-align:center}
 .player-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .player-item{padding:9px;background:#0e281d;border:1px solid #55745b;border-radius:8px;font-size:12px;overflow-wrap:anywhere}
 
-/* GAME SCREEN CENTER */
-#gameBox{
- width:100%;max-width:600px;margin:0 auto;
- padding:3px 0 8px;text-align:center;
-}
-.game-top{
- width:100%;display:grid;
- grid-template-columns:65px 1fr 65px;
- align-items:center;gap:5px;padding:3px 5px 7px;
-}
-.game-top h2{
- margin:0;text-align:center;font-size:14px;
- white-space:normal;font-weight:bold;
-}
+#gameBox{width:100%;max-width:600px;margin:0 auto;padding:3px 0 8px;text-align:center}
+.game-top{width:100%;display:grid;grid-template-columns:65px 1fr 65px;align-items:center;gap:5px;padding:3px 5px 7px}
+.game-top h2{margin:0;text-align:center;font-size:14px;white-space:normal;font-weight:bold}
 .game-top button{padding:8px 5px;font-size:11px}
-.game-message{text-align:center;color:var(--gold);font-size:12px;min-height:19px;padding:3px}
+
+/* गेम के हिंदी मैसेज छिपे रहेंगे */
+.game-message,.group-info{display:none!important}
+
 .oval-table{
  position:relative;width:calc(100% - 8px);
- max-width:560px;height:310px;
- margin:5px auto 8px;
+ max-width:560px;height:310px;margin:5px auto 8px;
  border:6px solid #9b7130;border-radius:48% / 38%;
  background:radial-gradient(ellipse,#26734b,#155337 68%,#0c3825);
  box-shadow:inset 0 0 0 3px #e6c36a,inset 0 0 22px #071b11,0 6px 16px #0008;
  overflow:hidden;
 }
-.table-center{
- position:absolute;left:50%;top:40%;
- transform:translate(-50%,-50%);
- display:flex;align-items:center;justify-content:center;
- gap:13px;width:90%;z-index:2;
-}
-.pile{
- width:55px;height:73px;flex:0 0 auto;
- border:2px solid var(--gold);border-radius:7px;
- background:#f4edda;color:#173629;
- display:flex;flex-direction:column;justify-content:center;
- align-items:center;font-size:10px;font-weight:bold;
- box-shadow:0 3px 7px #0007;cursor:pointer;
-}
+.table-center{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:13px;width:90%;z-index:2}
+.pile{width:55px;height:73px;flex:0 0 auto;border:2px solid var(--gold);border-radius:7px;background:#f4edda;color:#173629;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:10px;font-weight:bold;box-shadow:0 3px 7px #0007;cursor:pointer}
 .pile.deck-pile{color:white;background:repeating-linear-gradient(45deg,#174b32,#174b32 5px,#236341 5px,#236341 10px)}
 .pile strong{font-size:21px}
-.seat{
- position:absolute;min-width:54px;max-width:88px;
- padding:4px 5px;border:1px solid #d8b95d;
- border-radius:7px;background:#10251cee;
- text-align:center;font-size:9px;color:#fff4d4;
- transform:translate(-50%,-50%);z-index:3;
- overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
+.seat{position:absolute;min-width:54px;max-width:88px;padding:4px 5px;border:1px solid #d8b95d;border-radius:7px;background:#10251cee;text-align:center;font-size:9px;color:#fff4d4;transform:translate(-50%,-50%);z-index:3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .seat small{display:block;color:#e7c56a;font-size:8px}
 .seat-top{left:50%;top:9%}
 .seat-upper-left{left:19%;top:23%}
@@ -84,62 +56,46 @@ h1,h2,h3{color:var(--gold);text-align:center}
 .seat-right{left:88%;top:55%}
 .seat-bottom{left:50%;top:70%;border-color:#ffe08a}
 
-/* CARD HAND AND GROUPS */
 .card-zone{
- position:absolute;left:50%;bottom:7px;
- transform:translateX(-50%);
- display:flex;flex-wrap:nowrap;justify-content:center;
- align-items:flex-end;width:98%;min-height:83px;
- padding:9px 2px 3px;overflow:visible;z-index:5;
+ position:absolute;left:50%;bottom:7px;transform:translateX(-50%);
+ display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-end;
+ width:98%;min-height:83px;padding:9px 2px 3px;overflow:visible;z-index:5;
 }
 .playing-card{
  flex:0 1 7.25%;min-width:0;max-width:36px;
  height:clamp(65px,19vw,83px);
- margin-left:-3px;border:1px solid #c9c3b1;
- border-radius:5px;background:#fffdf5;color:#161616;
- display:flex;flex-direction:column;justify-content:space-between;
- align-items:center;padding:4px 1px;
+ margin-left:-3px;border:1px solid #c9c3b1;border-radius:5px;
+ background:#fffdf5;color:#161616;display:flex;flex-direction:column;
+ justify-content:space-between;align-items:center;padding:4px 1px;
  font-size:clamp(11px,3.2vw,14px);font-weight:bold;
- box-shadow:0 2px 5px #0007;cursor:pointer;
- position:relative;user-select:none;touch-action:manipulation;
+ box-shadow:0 2px 5px #0007;cursor:grab;position:relative;
+ user-select:none;-webkit-user-select:none;
+ touch-action:none; -webkit-touch-callout:none;
 }
+.playing-card:active{cursor:grabbing}
 .playing-card:first-child{margin-left:0}
 .playing-card.red-card{color:#d21f2b}
 .playing-card.joker{color:#7b319b;font-size:9px}
-.playing-card.selected{
- transform:translateY(-10px);
- border:2px solid #e5b83e;
- box-shadow:0 0 9px #ffe28a;z-index:10;
-}
+.playing-card.selected{transform:translateY(-10px);border:2px solid #e5b83e;box-shadow:0 0 9px #ffe28a;z-index:10}
 .playing-card.grouped{border-bottom:4px solid #d8ad42}
 
-/* हर ग्रुप का अपना अलग हिस्सा और उसके बाद गैप */
-.card-group{
- display:flex;
- flex:0 0 auto;
- align-items:flex-end;
- gap:2px;
- margin-right:11px;
+/* उंगली से खींचे जा रहे कार्ड का रूप */
+.playing-card.dragging{
+ opacity:.45;
+ transform:translateY(-12px) scale(1.06);
+ border:2px solid #ffe08a;
+ z-index:100;
 }
-.card-group .playing-card{
- flex:0 1 36px;
- width:clamp(20px,7.25vw,36px);
-}
+.card-group{display:flex;flex:0 0 auto;align-items:flex-end;gap:2px;margin-right:11px}
+.card-group .playing-card{flex:0 1 36px;width:clamp(20px,7.25vw,36px)}
 .card-group .playing-card:first-child{margin-left:0}
 
-.action-row{
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
- gap:6px;width:100%;max-width:580px;
- margin:0 auto;padding:4px 3px 8px;
-}
+.action-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;max-width:580px;margin:0 auto;padding:4px 3px 8px}
 .action-row button{min-width:0;width:100%;padding:10px 2px;font-size:10px;white-space:nowrap}
-.group-info{
- text-align:center;color:#e7c56a;font-size:11px;
- padding:3px;margin:2px 0 5px;
-}
 body.game-active .brand{display:none}
 body.game-active .wrap{padding:4px 7px;max-width:620px}
 body.game-active{overflow-x:hidden}
+
 @media(max-width:380px){
  .wrap{padding:7px}
  .panel{padding:11px}
@@ -303,7 +259,8 @@ function showMessage(message){
  });
 }
 function showGameMessage(message){
- $("gameMessage").textContent=message;
+ // गेम के दौरान हिंदी संदेश स्क्रीन पर नहीं दिखाएँ
+ $("gameMessage").textContent="";
 }
 function hideAllSections(){
  ["loginBox","dashboardBox","joinBox","roomLobby","profileBox","gameBox","brandHeader"].forEach(hideSection);
@@ -534,6 +491,12 @@ let selectedCardIds=new Set();
 let handGroups=[];
 let cardSequence=0;
 
+/* DRAG AND DROP VARIABLES */
+let draggedCardId=null;
+let dragStartX=0;
+let dragStartY=0;
+let dragMoved=false;
+
 function buildDeck(){
  const suits=["♠","♥","♦","♣"];
  const ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
@@ -556,16 +519,68 @@ function shuffleDeck(deck){
 function cardText(card){
  return card.joker?"★":card.rank+card.suit;
 }
+
+/* किसी कार्ड को उसके ग्रुप से हटाना */
+function removeCardFromGroups(id){
+ handGroups=handGroups
+  .map(group=>group.filter(card=>card.id!==id))
+  .filter(group=>group.length>=2);
+}
+
+/* कार्ड को किसी ग्रुप में डालना */
+function addCardToGroup(card,targetId){
+ removeCardFromGroups(card.id);
+ const targetGroup=handGroups.find(group=>
+  group.some(item=>item.id===targetId)
+ );
+ if(targetGroup){
+  const index=targetGroup.findIndex(item=>item.id===targetId);
+  targetGroup.splice(index+1,0,card);
+ }else{
+  handGroups.push([card]);
+ }
+}
+
+/* कार्ड को हाथ में नई जगह रखना */
+function moveCardBeside(cardId,targetId){
+ if(cardId===targetId)return;
+ const card=playerHand.find(c=>c.id===cardId);
+ const target=playerHand.find(c=>c.id===targetId);
+ if(!card||!target)return;
+
+ const targetGroup=handGroups.find(group=>
+  group.some(item=>item.id===targetId)
+ );
+
+ removeCardFromGroups(cardId);
+
+ if(targetGroup){
+  const group=handGroups.find(group=>
+   group.some(item=>item.id===targetId)
+  );
+  if(group){
+   const index=group.findIndex(item=>item.id===targetId);
+   group.splice(index+1,0,card);
+  }
+ }else{
+  const oldIndex=playerHand.findIndex(c=>c.id===cardId);
+  playerHand.splice(oldIndex,1);
+  const newIndex=playerHand.findIndex(c=>c.id===targetId);
+  playerHand.splice(newIndex+1,0,card);
+ }
+ selectedCardIds.clear();
+ renderHand();
+}
  function renderHand(){
  const area=$("cardArea");
  area.innerHTML="";
-
  const groupedIds=new Set();
 
  function addCard(card,target){
   const element=document.createElement("button");
   element.type="button";
   element.className="playing-card";
+  element.dataset.cardId=String(card.id);
 
   if(selectedCardIds.has(card.id))element.classList.add("selected");
   if(groupedIds.has(card.id))element.classList.add("grouped");
@@ -574,7 +589,62 @@ function cardText(card){
 
   element.textContent=cardText(card);
 
+  /* कार्ड पर उंगली रखने से Drag शुरू */
+  element.addEventListener("pointerdown",event=>{
+   if(event.button!==undefined&&event.button!==0)return;
+   draggedCardId=card.id;
+   dragStartX=event.clientX;
+   dragStartY=event.clientY;
+   dragMoved=false;
+  });
+
+  element.addEventListener("pointermove",event=>{
+   if(draggedCardId!==card.id)return;
+   const distance=Math.hypot(
+    event.clientX-dragStartX,
+    event.clientY-dragStartY
+   );
+   if(distance>7){
+    dragMoved=true;
+    element.classList.add("dragging");
+   }
+  });
+
+  element.addEventListener("pointerup",event=>{
+   if(draggedCardId!==card.id)return;
+
+   if(dragMoved){
+    event.preventDefault();
+    const targetElement=document.elementFromPoint(
+     event.clientX,event.clientY
+    );
+    const targetCard=targetElement?.closest(".playing-card");
+    const targetId=targetCard?
+     Number(targetCard.dataset.cardId):null;
+
+    if(targetId&&targetId!==card.id){
+     moveCardBeside(card.id,targetId);
+    }else if(!targetId){
+     removeCardFromGroups(card.id);
+     selectedCardIds.clear();
+     renderHand();
+    }
+   }
+
+   draggedCardId=null;
+   dragMoved=false;
+  });
+
+  element.addEventListener("pointercancel",()=>{
+   draggedCardId=null;
+   dragMoved=false;
+   element.classList.remove("dragging");
+  });
+
+  /* साधारण टैप से कार्ड चुनें */
   element.addEventListener("click",()=>{
+   if(dragMoved)return;
+
    if(selectedCardIds.has(card.id)){
     selectedCardIds.delete(card.id);
    }else{
@@ -586,7 +656,6 @@ function cardText(card){
   target.appendChild(element);
  }
 
- // हर ग्रुप को अलग रखें और उसके बाद गैप दें
  handGroups.forEach(group=>{
   const groupBox=document.createElement("div");
   groupBox.className="card-group";
@@ -599,17 +668,11 @@ function cardText(card){
   area.appendChild(groupBox);
  });
 
- // बाकी बिना ग्रुप वाले कार्ड अलग दिखेंगे
  playerHand
   .filter(card=>!groupedIds.has(card.id))
   .forEach(card=>addCard(card,area));
 
- const info=$("groupInfo");
- const selected=selectedCardIds.size;
-
- info.textContent=selected
-  ?selected+" कार्ड चुने गए हैं। GROUP दबाएँ।"
-  :handGroups.length+" ग्रुप बने हैं। कार्ड चुनकर GROUP दबाएँ।";
+ $("groupInfo").textContent="";
 }
 
 function renderDiscardPile(){
@@ -654,6 +717,7 @@ function startGame(isPractice=false){
  playerHand=[];
  selectedCardIds.clear();
  handGroups=[];
+ draggedCardId=null;
 
  for(let i=0;i<13;i++){
   playerHand.push(gameDeck.pop());
@@ -680,45 +744,27 @@ function startOnlineGame(){
 }
 
 function drawFromDeck(){
- if(playerHand.length>=14){
-  showGameMessage("Discard one card before drawing again.");
-  return;
- }
- if(!gameDeck.length){
-  showGameMessage("Deck is empty.");
-  return;
- }
+ if(playerHand.length>=14)return;
+ if(!gameDeck.length)return;
+
  playerHand.push(gameDeck.pop());
  renderHand();
  renderSeats();
- showGameMessage("Card drawn from deck.");
 }
 
 function drawFromDiscard(){
- if(playerHand.length>=14){
-  showGameMessage("Discard one card before drawing again.");
-  return;
- }
- if(!discardPileCards.length){
-  showGameMessage("Discard pile is empty.");
-  return;
- }
+ if(playerHand.length>=14)return;
+ if(!discardPileCards.length)return;
+
  playerHand.push(discardPileCards.pop());
  renderHand();
  renderDiscardPile();
  renderSeats();
- showGameMessage("Card drawn from discard pile.");
 }
 
 function discardSelectedCard(){
- if(selectedCardIds.size!==1){
-  showGameMessage("DISCARD के लिए केवल एक कार्ड चुनें।");
-  return;
- }
- if(playerHand.length!==14){
-  showGameMessage("पहले एक कार्ड उठाएँ।");
-  return;
- }
+ if(selectedCardIds.size!==1)return;
+ if(playerHand.length!==14)return;
 
  const id=[...selectedCardIds][0];
  const index=playerHand.findIndex(c=>c.id===id);
@@ -735,7 +781,6 @@ function discardSelectedCard(){
  renderHand();
  renderDiscardPile();
  renderSeats();
- showGameMessage("Card discarded.");
 }
 
 function sortHand(){
@@ -750,19 +795,13 @@ function sortHand(){
  selectedCardIds.clear();
  handGroups=[];
  renderHand();
- showGameMessage("Cards sorted. पुराने ग्रुप हट गए हैं।");
 }
 
 function makeGroup(){
- // कम से कम 2 कार्ड जरूरी, अधिकतम कोई सीमा नहीं
- if(selectedCardIds.size<2){
-  showGameMessage("ग्रुप बनाने के लिए कम से कम 2 कार्ड चुनें।");
-  return;
- }
+ if(selectedCardIds.size<2)return;
 
  const selected=[...selectedCardIds];
 
- // अगर पूरा पुराना ग्रुप चुना है तो उसे खोल दें
  const existingGroup=handGroups.find(group=>
   selected.length===group.length&&
   selected.every(id=>group.some(card=>card.id===id))
@@ -772,36 +811,23 @@ function makeGroup(){
   handGroups=handGroups.filter(group=>group!==existingGroup);
   selectedCardIds.clear();
   renderHand();
-  showGameMessage("ग्रुप खोल दिया गया।");
   return;
  }
 
- // चुने हुए कार्डों से नया ग्रुप बनाएँ
  const cards=playerHand.filter(card=>selectedCardIds.has(card.id));
 
- // चुने हुए कार्ड पुराने ग्रुप में हों तो उन्हें वहाँ से निकालें
  handGroups=handGroups
   .map(group=>group.filter(card=>!selectedCardIds.has(card.id)))
   .filter(group=>group.length>=2);
 
- // नया ग्रुप जोड़ें; कार्डों की अधिकतम संख्या तय नहीं
  handGroups.push(cards);
-
  selectedCardIds.clear();
  renderHand();
- showGameMessage(cards.length+" कार्ड का ग्रुप बन गया।");
 }
 
 function declareGame(){
- if(playerHand.length!==13){
-  showGameMessage("आपके पास 13 कार्ड होने चाहिए।");
-  return;
- }
- if(handGroups.length===0){
-  showGameMessage("पहले कार्ड के ग्रुप बनाएँ।");
-  return;
- }
- showGameMessage("ग्रुप बन गए हैं। पूरी घोषणा जाँच अभी बाकी है।");
+ if(playerHand.length!==13)return;
+ if(handGroups.length===0)return;
 }
 
 function exitGame(){
