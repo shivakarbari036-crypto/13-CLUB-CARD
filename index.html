@@ -48,7 +48,7 @@ h1,h2,h3{color:var(--gold);text-align:center}
 .pile.deck-pile{color:white;background:repeating-linear-gradient(45deg,#174b32,#174b32 5px,#236341 5px,#236341 10px)}
 .pile strong{font-size:21px}
 
-/* सभी पांच BOT टेबल के अंदर हल्के कर्व में */
+/* पांच BOT टेबल के अंदर कर्व में */
 .seat{
  position:absolute;min-width:54px;max-width:88px;
  padding:4px 5px;border:1px solid #d8b95d;
@@ -58,17 +58,11 @@ h1,h2,h3{color:var(--gold);text-align:center}
  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 .seat small{display:block;color:#e7c56a;font-size:8px}
-
-/* ऊपर बीच वाला BOT सबसे ऊँचा */
 .seat-top{left:50%;top:9%}
-
-/* दोनों तरफ के BOT कर्व में */
 .seat-upper-left{left:33%;top:14%}
 .seat-upper-right{left:67%;top:14%}
 .seat-left{left:17%;top:25%}
 .seat-right{left:83%;top:25%}
-
-/* YOU सबसे नीचे, कार्डों के ठीक ऊपर */
 .seat-bottom{left:50%;top:65%;border-color:#ffe08a}
 
 .card-zone{
@@ -85,7 +79,7 @@ h1,h2,h3{color:var(--gold);text-align:center}
  font-size:clamp(11px,3.2vw,14px);font-weight:bold;
  box-shadow:0 2px 5px #0007;cursor:grab;position:relative;
  user-select:none;-webkit-user-select:none;
- touch-action:none; -webkit-touch-callout:none;
+ touch-action:none;-webkit-touch-callout:none;
 }
 .playing-card:active{cursor:grabbing}
 .playing-card:first-child{margin-left:0}
@@ -93,17 +87,22 @@ h1,h2,h3{color:var(--gold);text-align:center}
 .playing-card.joker{color:#7b319b;font-size:9px}
 .playing-card.selected{transform:translateY(-10px);border:2px solid #e5b83e;box-shadow:0 0 9px #ffe28a;z-index:10}
 .playing-card.grouped{border-bottom:4px solid #d8ad42}
-
-/* उंगली से खींचे जा रहे कार्ड का रूप */
 .playing-card.dragging{
- opacity:.45;
- transform:translateY(-12px) scale(1.06);
- border:2px solid #ffe08a;
- z-index:100;
+ opacity:.45;transform:translateY(-12px) scale(1.06);
+ border:2px solid #ffe08a;z-index:100;
 }
 .card-group{display:flex;flex:0 0 auto;align-items:flex-end;gap:2px;margin-right:11px}
 .card-group .playing-card{flex:0 1 36px;width:clamp(20px,7.25vw,36px)}
 .card-group .playing-card:first-child{margin-left:0}
+
+/* कार्ड खींचते समय जगह दिखाने का संकेत */
+.card-drop-marker{
+ width:4px;height:65px;flex:0 0 4px;
+ background:#ffe08a;border-radius:4px;
+ box-shadow:0 0 8px #ffe08a;
+ margin:0 2px;
+ pointer-events:none;
+}
 
 .action-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;max-width:580px;margin:0 auto;padding:4px 3px 8px}
 .action-row button{min-width:0;width:100%;padding:10px 2px;font-size:10px;white-space:nowrap}
@@ -117,6 +116,7 @@ body.game-active{overflow-x:hidden}
  .oval-table{height:290px}
  .pile{width:51px;height:68px}
  .playing-card{height:68px;font-size:11px;margin-left:-3px}
+ .card-drop-marker{height:54px}
  .action-row button{font-size:9px;padding:10px 1px}
  .card-group{margin-right:9px;gap:1px}
 }
@@ -131,6 +131,7 @@ body.game-active{overflow-x:hidden}
  .seat{font-size:8px;padding:3px 4px}
  .card-zone{bottom:5px;min-height:58px;padding:4px 2px 2px}
  .playing-card{height:54px;max-width:34px;font-size:11px}
+ .card-drop-marker{height:45px}
  .action-row{max-width:600px;margin:0 auto}
  .action-row button{padding:7px 2px;font-size:10px}
  .card-group{margin-right:8px;gap:1px}
@@ -203,7 +204,6 @@ body.game-active{overflow-x:hidden}
 <div></div>
 </div>
 <div id="gameMessage" class="game-message"></div>
-
 <div class="oval-table">
 <div id="seatTop" class="seat seat-top">PLAYER 2<small>Waiting</small></div>
 <div id="seatUpperLeft" class="seat seat-upper-left">PLAYER 3<small>Waiting</small></div>
@@ -211,15 +211,12 @@ body.game-active{overflow-x:hidden}
 <div id="seatLeft" class="seat seat-left">PLAYER 5<small>Waiting</small></div>
 <div id="seatRight" class="seat seat-right">PLAYER 6<small>Waiting</small></div>
 <div id="seatBottom" class="seat seat-bottom">YOU<small>13 Cards</small></div>
-
 <div class="table-center">
 <div id="deckPile" class="pile deck-pile"><strong>▤</strong>DECK</div>
 <div id="discardPile" class="pile"><strong>?</strong>DISCARD</div>
 </div>
-
 <div id="cardArea" class="card-zone"></div>
 </div>
-
 <div id="groupInfo" class="group-info">कार्ड चुनकर GROUP दबाएँ।</div>
 <div class="action-row">
 <button id="makeGroupBtn">GROUP</button>
@@ -242,7 +239,7 @@ import {
 getDatabase,ref,set,get,update,onValue,off
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-/* FIREBASE CONFIG — पुराने कोड जैसा ही */
+/* FIREBASE CONFIG — पुरानी सेटिंग जस की तस */
 const firebaseConfig = {
   apiKey: "AIzaSyCAtTQn53Ac9-Bc6m3yMcCn_Gje3wxfl1Q",
   authDomain: "card-club-mgp-sk-9c4a7.firebaseapp.com",
@@ -510,16 +507,17 @@ let selectedCardIds=new Set();
 let handGroups=[];
 let cardSequence=0;
 
-/* DRAG AND DROP VARIABLES */
 let draggedCardId=null;
 let dragStartX=0;
 let dragStartY=0;
 let dragMoved=false;
+let suppressCardClick=false;
 
 function buildDeck(){
  const suits=["♠","♥","♦","♣"];
  const ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
  const deck=[];
+
  for(let pack=0;pack<2;pack++){
   suits.forEach(suit=>ranks.forEach(rank=>{
    deck.push({id:++cardSequence,suit,rank,joker:false});
@@ -547,53 +545,91 @@ function removeCardFromGroups(id){
   .filter(group=>group.length>=2);
 }
 
-function addCardToGroup(card,targetId){
- removeCardFromGroups(card.id);
- const targetGroup=handGroups.find(group=>
-  group.some(item=>item.id===targetId)
- );
- if(targetGroup){
-  const index=targetGroup.findIndex(item=>item.id===targetId);
-  targetGroup.splice(index+1,0,card);
- }else{
-  handGroups.push([card]);
- }
+function rebuildHandFromDOM(){
+ const area=$("cardArea");
+ const cardMap=new Map(playerHand.map(card=>[String(card.id),card]));
+ const newHand=[];
+ const newGroups=[];
+
+ Array.from(area.children).forEach(block=>{
+  if(block.classList.contains("card-group")){
+   const groupCards=Array.from(block.querySelectorAll(".playing-card"))
+    .map(element=>cardMap.get(element.dataset.cardId))
+    .filter(Boolean);
+
+   if(groupCards.length>=2){
+    newGroups.push(groupCards);
+    newHand.push(...groupCards);
+   }else{
+    newHand.push(...groupCards);
+   }
+  }else if(block.classList.contains("playing-card")){
+   const card=cardMap.get(block.dataset.cardId);
+   if(card)newHand.push(card);
+  }
+ });
+
+ playerHand=newHand;
+ handGroups=newGroups;
 }
 
-function moveCardBeside(cardId,targetId){
- if(cardId===targetId)return;
- const card=playerHand.find(c=>c.id===cardId);
- const target=playerHand.find(c=>c.id===targetId);
- if(!card||!target)return;
+function cleanCardGroups(){
+ const area=$("cardArea");
 
- const targetGroup=handGroups.find(group=>
-  group.some(item=>item.id===targetId)
+ Array.from(area.querySelectorAll(".card-group")).forEach(group=>{
+  if(group.children.length<2){
+   const remaining=Array.from(group.children);
+   remaining.forEach(card=>area.insertBefore(card,group));
+   group.remove();
+  }
+ });
+}
+
+function moveCardInHand(cardId,targetElement,clientX){
+ const area=$("cardArea");
+ const dragged=area.querySelector(
+  '.playing-card[data-card-id="'+cardId+'"]'
  );
 
- removeCardFromGroups(cardId);
+ if(!dragged)return;
 
- if(targetGroup){
-  const group=handGroups.find(group=>
-   group.some(item=>item.id===targetId)
-  );
-  if(group){
-   const index=group.findIndex(item=>item.id===targetId);
-   group.splice(index+1,0,card);
+ const targetCard=targetElement?.closest(".playing-card");
+
+ if(targetCard&&targetCard!==dragged&&area.contains(targetCard)){
+  const targetParent=targetCard.parentElement;
+  const rect=targetCard.getBoundingClientRect();
+  const placeBefore=clientX<rect.left+rect.width/2;
+
+  dragged.remove();
+
+  if(targetParent.classList.contains("card-group")){
+   targetParent.insertBefore(
+    dragged,
+    placeBefore?targetCard:targetCard.nextSibling
+   );
+  }else{
+   area.insertBefore(
+    dragged,
+    placeBefore?targetCard:targetCard.nextSibling
+   );
   }
  }else{
-  const oldIndex=playerHand.findIndex(c=>c.id===cardId);
-  playerHand.splice(oldIndex,1);
-  const newIndex=playerHand.findIndex(c=>c.id===targetId);
-  playerHand.splice(newIndex+1,0,card);
+  dragged.remove();
+  area.appendChild(dragged);
  }
+
+ cleanCardGroups();
+ rebuildHandFromDOM();
 
  selectedCardIds.clear();
  renderHand();
+ renderSeats();
 }
 
 function renderHand(){
  const area=$("cardArea");
  area.innerHTML="";
+
  const groupedIds=new Set();
 
  function addCard(card,target){
@@ -602,75 +638,21 @@ function renderHand(){
   element.className="playing-card";
   element.dataset.cardId=String(card.id);
 
-  if(selectedCardIds.has(card.id))element.classList.add("selected");
-  if(groupedIds.has(card.id))element.classList.add("grouped");
+  if(selectedCardIds.has(card.id)){
+   element.classList.add("selected");
+  }
+
+  if(groupedIds.has(card.id)){
+   element.classList.add("grouped");
+  }
+
   if(card.joker)element.classList.add("joker");
-  if(card.suit==="♥"||card.suit==="♦")element.classList.add("red-card");
+
+  if(card.suit==="♥"||card.suit==="♦"){
+   element.classList.add("red-card");
+  }
 
   element.textContent=cardText(card);
-
-  element.addEventListener("pointerdown",event=>{
-   if(event.button!==undefined&&event.button!==0)return;
-   draggedCardId=card.id;
-   dragStartX=event.clientX;
-   dragStartY=event.clientY;
-   dragMoved=false;
-  });
-
-  element.addEventListener("pointermove",event=>{
-   if(draggedCardId!==card.id)return;
-   const distance=Math.hypot(
-    event.clientX-dragStartX,
-    event.clientY-dragStartY
-   );
-   if(distance>7){
-    dragMoved=true;
-    element.classList.add("dragging");
-   }
-  });
-
-  element.addEventListener("pointerup",event=>{
-   if(draggedCardId!==card.id)return;
-
-   if(dragMoved){
-    event.preventDefault();
-    const targetElement=document.elementFromPoint(
-     event.clientX,event.clientY
-    );
-    const targetCard=targetElement?.closest(".playing-card");
-    const targetId=targetCard?
-     Number(targetCard.dataset.cardId):null;
-
-    if(targetId&&targetId!==card.id){
-     moveCardBeside(card.id,targetId);
-    }else if(!targetId){
-     removeCardFromGroups(card.id);
-     selectedCardIds.clear();
-     renderHand();
-    }
-   }
-
-   draggedCardId=null;
-   dragMoved=false;
-  });
-
-  element.addEventListener("pointercancel",()=>{
-   draggedCardId=null;
-   dragMoved=false;
-   element.classList.remove("dragging");
-  });
-
-  element.addEventListener("click",()=>{
-   if(dragMoved)return;
-
-   if(selectedCardIds.has(card.id)){
-    selectedCardIds.delete(card.id);
-   }else{
-    selectedCardIds.add(card.id);
-   }
-   renderHand();
-  });
-
   target.appendChild(element);
  }
 
@@ -693,9 +675,98 @@ function renderHand(){
  $("groupInfo").textContent="";
 }
 
-function renderDiscardPile(){
+/* कार्ड को केवल अपने हाथ के अंदर खिसकाने की सुविधा */
+const cardArea=$("cardArea");
+
+cardArea.addEventListener("pointerdown",event=>{
+ const cardElement=event.target.closest(".playing-card");
+
+ if(!cardElement||!cardArea.contains(cardElement))return;
+ if(event.button!==undefined&&event.button!==0)return;
+
+ draggedCardId=Number(cardElement.dataset.cardId);
+ dragStartX=event.clientX;
+ dragStartY=event.clientY;
+ dragMoved=false;
+ suppressCardClick=false;
+});
+
+document.addEventListener("pointermove",event=>{
+ if(draggedCardId===null)return;
+
+ const distance=Math.hypot(
+  event.clientX-dragStartX,
+  event.clientY-dragStartY
+ );
+
+ if(distance>7){
+  dragMoved=true;
+  suppressCardClick=true;
+
+  const dragged=cardArea.querySelector(
+   '.playing-card[data-card-id="'+draggedCardId+'"]'
+  );
+
+  if(dragged)dragged.classList.add("dragging");
+
+  event.preventDefault();
+ }
+},{passive:false});
+
+document.addEventListener("pointerup",event=>{
+ if(draggedCardId===null)return;
+
+ const cardId=draggedCardId;
+ const wasDragged=dragMoved;
+
+ draggedCardId=null;
+ dragMoved=false;
+
+ if(wasDragged){
+  event.preventDefault();
+
+  const targetElement=document.elementFromPoint(
+   event.clientX,event.clientY
+  );
+
+  /* टेबल के बाहर या किसी दूसरे हिस्से में ड्रॉप नहीं होगा */
+  if(targetElement&&cardArea.contains(targetElement)){
+   moveCardInHand(cardId,targetElement,event.clientX);
+  }else{
+   renderHand();
+  }
+
+  suppressCardClick=true;
+  setTimeout(()=>{suppressCardClick=false;},250);
+ }
+});
+
+document.addEventListener("pointercancel",()=>{
+ draggedCardId=null;
+ dragMoved=false;
+ renderHand();
+});
+
+cardArea.addEventListener("click",event=>{
+ const cardElement=event.target.closest(".playing-card");
+
+ if(!cardElement||!cardArea.contains(cardElement))return;
+ if(suppressCardClick)return;
+
+ const id=Number(cardElement.dataset.cardId);
+
+ if(selectedCardIds.has(id)){
+  selectedCardIds.delete(id);
+ }else{
+  selectedCardIds.add(id);
+ }
+
+ renderHand();
+});
+ function renderDiscardPile(){
  const pile=$("discardPile");
  const top=discardPileCards[discardPileCards.length-1];
+
  pile.innerHTML=top
   ?"<strong>"+cardText(top)+"</strong>DISCARD"
   :"<strong>?</strong>DISCARD";
@@ -715,16 +786,20 @@ function renderSeats(){
 
  seatIds.forEach((id,index)=>{
   const seat=$(id);
+
   if(practiceMode){
    seat.innerHTML="BOT "+(index+1)+"<small>Playing</small>";
   }else{
    const player=otherPlayers[index];
    seat.innerHTML="";
+
    if(player){
     const name=document.createElement("span");
     name.textContent=player[1].name||"PLAYER";
+
     const status=document.createElement("small");
     status.textContent="PLAYER";
+
     seat.append(name,status);
    }else{
     seat.innerHTML="WAITING<small>Empty seat</small>";
@@ -744,12 +819,15 @@ function startGame(isPractice=false){
  selectedCardIds.clear();
  handGroups=[];
  draggedCardId=null;
+ dragMoved=false;
+ suppressCardClick=false;
 
  for(let i=0;i<13;i++){
   playerHand.push(gameDeck.pop());
  }
 
  $("gameTitle").textContent=practiceMode?"Practice Game":"Online Game";
+
  showGameMessage("");
  hideAllSections();
  showSection("gameBox");
@@ -758,6 +836,7 @@ function startGame(isPractice=false){
  renderHand();
  renderDiscardPile();
  renderSeats();
+
  $("deckPile").innerHTML="<strong>▤</strong>DECK";
 }
 
@@ -766,6 +845,7 @@ function startOnlineGame(){
   showMessage("At least 2 players are needed.");
   return;
  }
+
  startGame(false);
 }
 
@@ -774,6 +854,7 @@ function drawFromDeck(){
  if(!gameDeck.length)return;
 
  playerHand.push(gameDeck.pop());
+
  renderHand();
  renderSeats();
 }
@@ -783,6 +864,7 @@ function drawFromDiscard(){
  if(!discardPileCards.length)return;
 
  playerHand.push(discardPileCards.pop());
+
  renderHand();
  renderDiscardPile();
  renderSeats();
@@ -794,6 +876,7 @@ function discardSelectedCard(){
 
  const id=[...selectedCardIds][0];
  const index=playerHand.findIndex(c=>c.id===id);
+
  if(index<0)return;
 
  const discarded=playerHand.splice(index,1)[0];
@@ -811,6 +894,7 @@ function discardSelectedCard(){
 
 function sortHand(){
  const suitOrder={"♠":1,"♥":2,"♦":3,"♣":4,"★":5};
+
  const rankOrder={
   "A":1,"2":2,"3":3,"4":4,"5":5,"6":6,
   "7":7,"8":8,"9":9,"10":10,"J":11,
@@ -852,6 +936,7 @@ function makeGroup(){
 
  handGroups.push(cards);
  selectedCardIds.clear();
+
  renderHand();
 }
 
@@ -862,6 +947,7 @@ function declareGame(){
 
 function exitGame(){
  selectedCardIds.clear();
+
  if(practiceMode){
   showDashboard();
  }else{
