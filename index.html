@@ -65,9 +65,10 @@ h1,h2,h3{color:var(--gold);text-align:center}
   letter-spacing:.5px;
 }
 .game-top button{padding:7px 11px;font-size:11px;min-width:55px}
-.game-message{text-align:center;color:var(--gold);font-size:11px;min-height:16px}
+.game-message{text-align:center;color:var(--gold);font-size:11px;min-height:0}
 .oval-table{
-  position:relative;width:100%;height:310px;margin:5px auto 7px;
+  position:relative;width:100%;max-width:560px;height:310px;
+  margin:5px auto 7px;
   border:6px solid #9b7130;border-radius:48% / 38%;
   background:radial-gradient(ellipse,#26734b,#155337 68%,#0c3825);
   box-shadow:inset 0 0 0 3px #e6c36a,inset 0 0 22px #071b11,0 6px 16px #0008;
@@ -242,7 +243,7 @@ body.game-active{overflow-x:hidden}
 </div>
 
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
   getAuth,
@@ -270,7 +271,7 @@ const firebaseConfig = {
   projectId: "card-club-mgp-sk-9c4a7",
   storageBucket: "card-club-mgp-sk-9c4a7.firebasestorage.app",
   messagingSenderId: "1057727688755",
-  appId: "1:1057727688755:web:8d5a82490ceca2cbf43346",
+  appId: "1:105772768875:web:8d5a82490ceca2cbf43346",
   measurementId: "G-DYM228WBST"
 };
 
@@ -285,8 +286,7 @@ let currentRoomCode = "";
 let roomListenerRef = null;
 let roomPlayersCache = {};
 let practiceMode = false;
-
-function showSection(id) {
+  function showSection(id) {
   const element = $(id);
   if (!element) return;
 
@@ -332,7 +332,8 @@ function hideAllSections() {
     "joinBox",
     "roomLobby",
     "profileBox",
-    "gameBox"
+    "gameBox",
+    "brandHeader"
   ].forEach(hideSection);
 
   document.body.classList.remove("game-active");
@@ -661,7 +662,8 @@ onAuthStateChanged(auth, user => {
     showLogin();
   }
 });
-  let gameDeck = [];
+
+let gameDeck = [];
 let discardPileCards = [];
 let playerHand = [];
 let selectedCardIndex = -1;
@@ -707,9 +709,8 @@ function shuffleDeck(deck) {
 
 function cardText(card) {
   return card.joker ? "★" : card.rank + card.suit;
-}
-
-function renderHand() {
+  }
+  function renderHand() {
   const area = $("cardArea");
   if (!area) return;
 
@@ -819,7 +820,7 @@ function startGame(isPractice = false) {
       : "Online Game";
   }
 
-  showGameMessage("Game ready.");
+  showGameMessage("");
 
   hideAllSections();
   showSection("gameBox");
@@ -981,4 +982,3 @@ showLogin();
 </script>
 </body>
 </html>
-  
