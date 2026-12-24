@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -92,27 +91,6 @@ h1,h2,h3{
  overflow-wrap:anywhere;
  min-height:15px;
 }
-.room-code{
- color:var(--gold);
- font-size:24px;
- font-weight:bold;
- letter-spacing:4px;
- text-align:center;
- padding:10px;
-}
-.player-list{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:7px;
-}
-.player-item{
- padding:9px;
- background:#0e281d;
- border:1px solid #55745b;
- border-radius:8px;
- font-size:12px;
- overflow-wrap:anywhere;
-}
 .setting-row{
  display:flex;
  align-items:center;
@@ -130,6 +108,41 @@ h1,h2,h3{
 .setting-row select{
  width:125px;
  margin:0;
+}
+.demo-card-row{
+ display:flex;
+ flex-wrap:nowrap;
+ gap:7px;
+ overflow-x:auto;
+ padding:12px 3px;
+ justify-content:flex-start;
+}
+.demo-card{
+ flex:0 0 48px;
+ height:72px;
+ border-radius:7px;
+ background:#fffdf5;
+ color:#171717;
+ border:1px solid #d7c38a;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ padding:5px;
+ font-size:15px;
+ font-weight:bold;
+}
+.demo-card.red{color:#bd2525}
+.demo-card.selected{
+ outline:3px solid var(--gold);
+ transform:translateY(-3px);
+}
+.demo-card:focus-visible{
+ outline:3px solid #fff;
+}
+.card-help{
+ color:var(--muted);
+ font-size:12px;
+ text-align:center;
 }
 body.game-active .brand{display:none}
 body.game-active .wrap{
@@ -155,19 +168,14 @@ body.game-active{overflow-x:hidden}
 <section id="loginBox" class="panel">
  <h2>LOGIN</h2>
  <p class="info">अपने ईमेल से लॉगिन करें या नया अकाउंट बनाएँ।</p>
-
  <input id="emailInput" type="email"
   placeholder="Email Address" autocomplete="email">
-
  <input id="passwordInput" type="password"
   placeholder="Password" autocomplete="current-password">
-
  <button id="loginBtn" class="full">LOGIN</button>
  <button id="registerBtn" class="full">CREATE ACCOUNT</button>
  <button id="forgotBtn" class="full">FORGOT PASSWORD</button>
-
  <div id="loginMessage" class="status"></div>
-
  <p class="small-note">
   यह केवल मुफ्त मनोरंजन के लिए है। इसमें असली पैसे,
   दाँव या लेन-देन नहीं हैं।
@@ -177,18 +185,13 @@ body.game-active{overflow-x:hidden}
 <section id="dashboardBox" class="panel hidden">
  <h2>GAME DASHBOARD</h2>
  <p class="info">13 Cards Club में आपका स्वागत है।</p>
-
  <div id="welcomeText" class="status"></div>
  <div id="playerIdText" class="info"></div>
-
  <div class="gold-line"></div>
-
  <button id="practiceBtn" class="full">PRACTICE GAME</button>
  <button id="poolRummyBtn" class="full">POOL RUMMY</button>
  <button id="dealRummyBtn" class="full">DEAL RUMMY</button>
  <button id="pointRummyBtn" class="full">POINT RUMMY</button>
- <button id="createRoomBtn" class="full">CREATE ONLINE ROOM</button>
- <button id="joinRoomBtn" class="full">JOIN ONLINE ROOM</button>
  <button id="profileBtn" class="full">MY PROFILE</button>
  <button id="settingsBtn" class="full">SETTINGS</button>
  <button id="logoutBtn" class="full">LOGOUT</button>
@@ -196,7 +199,6 @@ body.game-active{overflow-x:hidden}
 
 <section id="settingsBox" class="panel hidden">
  <h2>SETTINGS</h2>
-
  <div class="setting-row">
   <label for="languageSelect">Language / भाषा</label>
   <select id="languageSelect">
@@ -204,7 +206,6 @@ body.game-active{overflow-x:hidden}
    <option value="en">English</option>
   </select>
  </div>
-
  <div class="setting-row">
   <label for="soundSelect">Sound / आवाज</label>
   <select id="soundSelect">
@@ -212,39 +213,9 @@ body.game-active{overflow-x:hidden}
    <option value="off">OFF</option>
   </select>
  </div>
-
  <button id="saveSettingsBtn" class="full">SAVE SETTINGS</button>
  <button id="settingsBackBtn" class="full">BACK TO DASHBOARD</button>
  <div id="settingsMessage" class="status"></div>
-</section>
-
-<section id="joinBox" class="panel hidden">
- <h2>JOIN ROOM</h2>
- <p class="info">होस्ट द्वारा दिया गया Room ID डालें।</p>
-
- <input id="roomCodeInput" inputmode="text"
-  maxlength="6" placeholder="Room ID">
-
- <button id="confirmJoinBtn" class="full">JOIN NOW</button>
- <button id="cancelJoinBtn" class="full">BACK</button>
-
- <div id="joinMessage" class="status"></div>
-</section>
-
-<section id="roomLobby" class="panel hidden">
- <h2>ROOM LOBBY</h2>
-
- <div class="info">ROOM ID</div>
- <div id="roomCodeDisplay" class="room-code">------</div>
- <div id="roomCount" class="status">Players: 0/6</div>
- <div id="roomPlayers" class="player-list"></div>
-
- <p class="info">2 से 6 खिलाड़ी शामिल हो सकते हैं।</p>
-
- <button id="dealGameBtn" class="full" disabled>DEAL MY GAME</button>
- <button id="leaveRoomBtn" class="full">LEAVE ROOM</button>
-
- <div id="lobbyMessage" class="status"></div>
 </section>
 
 <section id="profileBox" class="panel hidden">
@@ -254,12 +225,13 @@ body.game-active{overflow-x:hidden}
  <button id="profileBackBtn" class="full">BACK TO DASHBOARD</button>
 </section>
 
-<!-- अगला हिस्सा पार्ट 2 और पार्ट 3 में जोड़ा जाएगा। -->
-
-</div>
-
-<!-- PART 2 यहीं से शुरू होगा -->
-
+<section id="cardDemoBox" class="panel hidden">
+ <h2 id="cardDemoTitle">CARD DEMO</h2>
+ <p class="info">यह केवल कार्डों का दृश्य डेमो है।</p>
+ <div id="demoCardRow" class="demo-card-row"></div>
+ <p class="card-help">कार्ड चुनने के लिए उस पर टैप करें।</p>
+ <button id="cardDemoBackBtn" class="full">BACK TO DASHBOARD</button>
+</section>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
@@ -272,19 +244,8 @@ import {
  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-import {
- getDatabase,
- ref,
- set,
- get,
- update,
- remove,
- onValue,
- off
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
 const firebaseConfig={
- apiKey:"AIzaSyCAtTQn53Ac9-Bc6m3yMcCn_Gje3wxfl1Q",
+ apiKey:"APNA_FIREBASE_API_KEY_YAHAN_DALEIN",
  authDomain:"card-club-mgp-sk-9c4a7.firebaseapp.com",
  databaseURL:"https://card-club-mgp-sk-9c4a7-default-rtdb.asia-southeast1.firebasedatabase.app",
  projectId:"card-club-mgp-sk-9c4a7",
@@ -296,15 +257,9 @@ const firebaseConfig={
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
-const db=getDatabase(app);
-
 const $=id=>document.getElementById(id);
 
 let currentUser=null;
-let currentRoomCode="";
-let roomListenerRef=null;
-let roomPlayersCache={};
-
 let soundEnabled=true;
 let currentLanguage="hi";
 
@@ -313,9 +268,8 @@ function hideAllSections(){
   "loginBox",
   "dashboardBox",
   "settingsBox",
-  "joinBox",
-  "roomLobby",
   "profileBox",
+  "cardDemoBox",
   "brandHeader"
  ];
 
@@ -327,17 +281,16 @@ function hideAllSections(){
 
 function showOnly(id){
  hideAllSections();
-
  const el=$(id);
  if(el)el.classList.remove("hidden");
 }
 
 function showMessage(message){
- const el=$("loginMessage");
- if(el)el.textContent=message||"";
+ $("loginMessage").textContent=message||"";
 }
 
 function showDashboard(){
+ document.body.classList.remove("game-active");
  showOnly("dashboardBox");
 
  $("welcomeText").textContent=
@@ -349,7 +302,6 @@ function showDashboard(){
 
 function showSettings(){
  showOnly("settingsBox");
-
  $("languageSelect").value=currentLanguage;
  $("soundSelect").value=soundEnabled?"on":"off";
  $("settingsMessage").textContent="";
@@ -368,7 +320,7 @@ function loadSettings(){
    soundEnabled=sound==="on";
   }
  }catch(error){
-  console.warn(error);
+  console.warn("Settings load error:",error);
  }
 }
 
@@ -378,9 +330,12 @@ function saveSettings(){
 
  try{
   localStorage.setItem("mgpsk_language",currentLanguage);
-  localStorage.setItem("mgpsk_sound",soundEnabled?"on":"off");
+  localStorage.setItem(
+   "mgpsk_sound",
+   soundEnabled?"on":"off"
+  );
  }catch(error){
-  console.warn(error);
+  console.warn("Settings save error:",error);
  }
 
  $("settingsMessage").textContent=
@@ -397,16 +352,6 @@ function showProfile(){
 
  $("profilePlayerId").textContent=
   "Player ID: "+(currentUser?.uid||"");
-}
-
-function showJoinBox(){
- showOnly("joinBox");
- $("joinMessage").textContent="";
- $("roomCodeInput").value="";
-}
-
-function showNotice(message){
- $("welcomeText").textContent=message;
 }
 
 function getAuthErrorMessage(error){
@@ -438,7 +383,9 @@ function getAuthErrorMessage(error){
    "इंटरनेट कनेक्शन जाँचें।"
  };
 
- return messages[code]||error.message||"कुछ समस्या हुई।";
+ return messages[code]||
+  error?.message||
+  "कुछ समस्या हुई।";
 }
 
 async function registerUser(){
@@ -458,7 +405,9 @@ async function registerUser(){
  showMessage("अकाउंट बनाया जा रहा है...");
 
  try{
-  await createUserWithEmailAndPassword(auth,email,password);
+  await createUserWithEmailAndPassword(
+   auth,email,password
+  );
  }catch(error){
   showMessage(getAuthErrorMessage(error));
  }
@@ -476,7 +425,9 @@ async function loginUser(){
  showMessage("लॉगिन हो रहा है...");
 
  try{
-  await signInWithEmailAndPassword(auth,email,password);
+  await signInWithEmailAndPassword(
+   auth,email,password
+  );
  }catch(error){
   showMessage(getAuthErrorMessage(error));
  }
@@ -508,201 +459,55 @@ async function logoutUser(){
  }
 }
 
-function stopRoomListener(){
- if(roomListenerRef){
-  off(roomListenerRef);
-  roomListenerRef=null;
- }
-}
+const demoCards=[
+ ["A","♠","black"],
+ ["K","♥","red"],
+ ["Q","♦","red"],
+ ["J","♣","black"],
+ ["10","♠","black"],
+ ["9","♥","red"],
+ ["8","♦","red"],
+ ["7","♣","black"],
+ ["6","♠","black"],
+ ["5","♥","red"],
+ ["4","♦","red"],
+ ["3","♣","black"],
+ ["2","♠","black"]
+];
 
-function renderRoomPlayers(players){
- roomPlayersCache=players||{};
+function showCardDemo(title){
+ document.body.classList.add("game-active");
+ showOnly("cardDemoBox");
 
- const entries=Object.entries(roomPlayersCache);
+ $("cardDemoTitle").textContent=title;
+ $("demoCardRow").textContent="";
 
- $("roomCount").textContent=
-  "Players: "+entries.length+"/6";
+ demoCards.forEach(([rank,suit,color])=>{
+  const card=document.createElement("button");
 
- $("roomPlayers").innerHTML="";
+  card.type="button";
+  card.className=
+   "demo-card "+(color==="red"?"red":"");
 
- entries.forEach(([uid,player])=>{
-  const item=document.createElement("div");
-  item.className="player-item";
+  const rankText=document.createElement("span");
+  rankText.textContent=rank;
 
-  item.textContent=
-   (player.name||"Player")+
-   (uid===currentUser?.uid?" - YOU":"");
+  const suitText=document.createElement("span");
+  suitText.textContent=suit;
 
-  $("roomPlayers").appendChild(item);
- });
-}
+  card.appendChild(rankText);
+  card.appendChild(suitText);
 
-function showRoomLobby(){
- showOnly("roomLobby");
- $("roomCodeDisplay").textContent=currentRoomCode;
- renderRoomPlayers(roomPlayersCache);
-}
-
-function listenToRoom(code){
- stopRoomListener();
-
- roomListenerRef=ref(db,"rooms/"+code);
-
- onValue(roomListenerRef,snapshot=>{
-  if(!snapshot.exists()){
-   $("lobbyMessage").textContent="Room not found.";
-   return;
-  }
-
-  const room=snapshot.val();
-  renderRoomPlayers(room.players||{});
- },error=>{
-  $("lobbyMessage").textContent=error.message;
- });
-}
-
-function makeRoomCode(){
- return Math.random().toString(36).substring(2,8).toUpperCase();
-}
-
-async function createRoom(){
- if(!currentUser)return;
-
- $("lobbyMessage").textContent="Creating room...";
-
- try{
-  let code="";
-  let roomRef=null;
-  let created=false;
-
-  for(let i=0;i<5;i++){
-   code=makeRoomCode();
-   roomRef=ref(db,"rooms/"+code);
-
-   const existing=await get(roomRef);
-
-   if(!existing.exists()){
-    created=true;
-    break;
-   }
-  }
-
-  if(!created){
-   throw new Error("Room create नहीं हो पाया।");
-  }
-
-  const players={
-   [currentUser.uid]:{
-    name:currentUser.email||"Host",
-    joinedAt:Date.now()
-   }
-  };
-
-  await set(roomRef,{
-   roomId:code,
-   hostId:currentUser.uid,
-   maxPlayers:6,
-   createdAt:Date.now(),
-   players:players
+  card.addEventListener("click",()=>{
+   card.classList.toggle("selected");
   });
 
-  currentRoomCode=code;
-  roomPlayersCache=players;
-
-  showRoomLobby();
-  listenToRoom(code);
-
-  $("lobbyMessage").textContent="Room created successfully.";
-
- }catch(error){
-  $("lobbyMessage").textContent=getAuthErrorMessage(error);
- }
-}
-
-async function joinRoom(){
- if(!currentUser)return;
-
- const code=$("roomCodeInput").value.trim().toUpperCase();
-
- if(!/^[A-Z0-9]{6}$/.test(code)){
-  $("joinMessage").textContent="6 अक्षर का सही Room ID डालें।";
-  return;
- }
-
- $("joinMessage").textContent="Room खोज रहे हैं...";
-
- try{
-  const roomRef=ref(db,"rooms/"+code);
-  const snapshot=await get(roomRef);
-
-  if(!snapshot.exists()){
-   $("joinMessage").textContent="Room not found. Room ID जाँचें।";
-   return;
-  }
-
-  const room=snapshot.val();
-  const players=room.players||{};
-  const count=Object.keys(players).length;
-
-  if(!players[currentUser.uid]&&count>=6){
-   $("joinMessage").textContent="यह Room भर चुका है।";
-   return;
-  }
-
-  players[currentUser.uid]={
-   name:currentUser.email||"Player",
-   joinedAt:Date.now()
-  };
-
-  await update(roomRef,{players:players});
-
-  currentRoomCode=code;
-  roomPlayersCache=players;
-
-  showRoomLobby();
-  listenToRoom(code);
-
-  $("lobbyMessage").textContent="Room में शामिल हो गए।";
-
- }catch(error){
-  $("joinMessage").textContent=getAuthErrorMessage(error);
- }
-}
-
-async function leaveRoom(){
- if(!currentUser||!currentRoomCode){
-  showDashboard();
-  return;
- }
-
- stopRoomListener();
-
- try{
-  const roomRef=ref(db,"rooms/"+currentRoomCode);
-  const snapshot=await get(roomRef);
-
-  if(snapshot.exists()){
-   const players=snapshot.val().players||{};
-   delete players[currentUser.uid];
-
-   if(Object.keys(players).length===0){
-    await remove(roomRef);
-   }else{
-    await update(roomRef,{players:players});
-   }
-  }
- }catch(error){
-  console.error(error);
- }
-
- currentRoomCode="";
- roomPlayersCache={};
- showDashboard();
+  $("demoCardRow").appendChild(card);
+ });
 }
 
 loadSettings();
-
-/* LOGIN BUTTONS */
+ /* LOGIN BUTTONS */
 
 $("loginBtn").addEventListener("click",loginUser);
 $("registerBtn").addEventListener("click",registerUser);
@@ -710,58 +515,40 @@ $("forgotBtn").addEventListener("click",resetPassword);
 
 /* DASHBOARD BUTTONS */
 
+$("practiceBtn").addEventListener("click",()=>{
+ showCardDemo("PRACTICE - CARD DEMO");
+});
+
+$("poolRummyBtn").addEventListener("click",()=>{
+ showCardDemo("POOL - CARD DEMO");
+});
+
+$("dealRummyBtn").addEventListener("click",()=>{
+ showCardDemo("DEAL - CARD DEMO");
+});
+
+$("pointRummyBtn").addEventListener("click",()=>{
+ showCardDemo("POINT - CARD DEMO");
+});
+
+/* PROFILE AND SETTINGS */
+
+$("profileBtn").addEventListener("click",showProfile);
+
+$("profileBackBtn").addEventListener("click",showDashboard);
+
 $("settingsBtn").addEventListener("click",showSettings);
+
 $("saveSettingsBtn").addEventListener("click",saveSettings);
 
 $("settingsBackBtn").addEventListener("click",showDashboard);
 
-$("profileBtn").addEventListener("click",showProfile);
-$("profileBackBtn").addEventListener("click",showDashboard);
+$("cardDemoBackBtn").addEventListener("click",showDashboard);
 
 $("logoutBtn").addEventListener("click",logoutUser);
 
-$("createRoomBtn").addEventListener("click",createRoom);
-$("joinRoomBtn").addEventListener("click",showJoinBox);
+/* ENTER KEY LOGIN */
 
-$("confirmJoinBtn").addEventListener("click",joinRoom);
-$("cancelJoinBtn").addEventListener("click",showDashboard);
-
-$("leaveRoomBtn").addEventListener("click",leaveRoom);
-
-/* अभी तैयार नहीं किए गए गेम विकल्पों पर स्पष्ट सूचना */
-
-["practiceBtn","poolRummyBtn","dealRummyBtn","pointRummyBtn"].forEach(id=>{
- $(id).addEventListener("click",()=>{
-  showNotice("यह विकल्प अभी तैयार किया जा रहा है।");
- });
-});
-
-$("dealGameBtn").addEventListener("click",()=>{
- $("lobbyMessage").textContent=
-  "यह सुविधा अभी उपलब्ध नहीं है।";
-});
-
-onAuthStateChanged(auth,user=>{
- currentUser=user;
-
- if(user){
-  showDashboard();
- }else{
-  stopRoomListener();
-  currentRoomCode="";
-  roomPlayersCache={};
-  showOnly("loginBox");
-  showMessage("");
- }
-});
-
-/* PART 2 समाप्त — PART 3 इसके नीचे आएगा */
-
-/* ================================
-   PART 3 — FINAL CHECKS
-================================ */
-
-// Email input में Enter दबाने पर Login
 $("emailInput").addEventListener("keydown",event=>{
  if(event.key==="Enter"){
   event.preventDefault();
@@ -769,7 +556,6 @@ $("emailInput").addEventListener("keydown",event=>{
  }
 });
 
-// Password input में Enter दबाने पर Login
 $("passwordInput").addEventListener("keydown",event=>{
  if(event.key==="Enter"){
   event.preventDefault();
@@ -777,47 +563,26 @@ $("passwordInput").addEventListener("keydown",event=>{
  }
 });
 
-// Room ID को हमेशा बड़े अक्षरों में रखें
-$("roomCodeInput").addEventListener("input",event=>{
- event.target.value=event.target.value
-  .toUpperCase()
-  .replace(/[^A-Z0-9]/g,"")
-  .slice(0,6);
-});
+/* FIREBASE LOGIN STATUS */
 
-// खाली Room ID पर Join न करें
-$("confirmJoinBtn").addEventListener("click",()=>{
- const code=$("roomCodeInput").value.trim();
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
 
- if(code.length!==6){
-  $("joinMessage").textContent=
-   "कृपया 6 अक्षर का Room ID डालें।";
+ if(user){
+  showDashboard();
+ }else{
+  document.body.classList.remove("game-active");
+  showOnly("loginBox");
+  showMessage("");
  }
 });
 
-// गेम स्क्रीन अभी उपलब्ध नहीं है।
-const gameNoticeButtons=[
- "practiceBtn",
- "poolRummyBtn",
- "dealRummyBtn",
- "pointRummyBtn"
-];
+/* INITIAL SCREEN */
 
-gameNoticeButtons.forEach(id=>{
- const button=$(id);
- if(button){
-  button.setAttribute("aria-label",button.textContent.trim());
- }
-});
-
-// ऐप शुरू होने पर सही स्क्रीन दिखाएँ
 if(!auth.currentUser){
  showOnly("loginBox");
 }
-
-// Firebase login status listener ऊपर मौजूद है।
-
-/* PART 3 समाप्त */
 </script>
+</div>
 </body>
 </html>
