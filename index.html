@@ -133,10 +133,215 @@ h1,h2,h3{
 .game-active .brand{display:none}
 .game-active .wrap{padding:4px 7px}
 
+/* TABLE DESIGN */
+
+#gameBox{
+ overflow:hidden;
+}
+
+#gameBox h2{
+ margin:5px 0 8px;
+ font-size:19px;
+}
+
+#opponentsArea{
+ display:none;
+}
+
+#tableArea{
+ position:relative;
+ width:100%;
+ height:390px;
+ margin:12px auto;
+ border:9px solid #343b3a;
+ border-radius:48% / 38%;
+ background:
+  radial-gradient(ellipse at center,#237247 0%,#145333 62%,#0d3925 100%);
+ box-shadow:
+  inset 0 0 0 3px #a8a8a8,
+  inset 0 0 0 7px #252a29,
+  inset 0 0 25px #06180e,
+  0 8px 18px #0009;
+ overflow:visible;
+}
+
+.table-label{
+ position:absolute;
+ top:43%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ color:#d9c47f;
+ font-size:13px;
+ font-weight:bold;
+ letter-spacing:2px;
+ opacity:.8;
+ white-space:nowrap;
+}
+
+.table-seat{
+ position:absolute;
+ min-width:75px;
+ max-width:105px;
+ padding:7px 9px;
+ border:1px solid #d8b85e;
+ border-radius:12px;
+ background:linear-gradient(145deg,#183b2a,#0b2117);
+ color:#fff2c8;
+ text-align:center;
+ font-size:10px;
+ box-shadow:0 3px 8px #0008;
+}
+
+.table-seat strong{
+ display:block;
+ color:var(--gold);
+ font-size:11px;
+ margin-bottom:3px;
+}
+
+.seat-top{top:-12px;left:50%;transform:translateX(-50%)}
+.seat-left-top{top:20%;left:-12px}
+.seat-left-bottom{bottom:20%;left:-12px}
+.seat-right-top{top:20%;right:-12px}
+.seat-right-bottom{bottom:20%;right:-12px}
+.seat-bottom{bottom:-12px;left:50%;transform:translateX(-50%)}
+
+.table-center{
+ position:absolute;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ width:78%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:13px;
+}
+
+.table-pile{
+ width:92px;
+ min-height:112px;
+ border:1px solid #e4c56e;
+ border-radius:9px;
+ background:linear-gradient(145deg,#17432d,#0c2b1b);
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ padding:7px;
+ box-shadow:0 4px 10px #0008;
+}
+
+.table-pile small{
+ color:#f3df9b;
+ font-weight:bold;
+ font-size:10px;
+}
+
+.table-pile button{
+ width:100%;
+ padding:8px 3px;
+ font-size:10px;
+}
+
+#deckCount,#discardTop{
+ color:white;
+ font-size:10px;
+ text-align:center;
+ min-height:12px;
+}
+
+.show-area{
+ position:absolute;
+ bottom:52px;
+ left:50%;
+ transform:translateX(-50%);
+ width:58%;
+ min-height:38px;
+ border:1px dashed #dfc36c;
+ border-radius:8px;
+ background:#092d1b77;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#f4dfa0;
+ font-size:11px;
+}
+
+.table-timer{
+ position:absolute;
+ top:17%;
+ left:50%;
+ transform:translateX(-50%);
+ color:#ffe6a1;
+ font-size:11px;
+ font-weight:bold;
+ white-space:nowrap;
+}
+
+#deckArea,#discardArea{
+ display:none!important;
+}
+
+/* PLAYER CARDS - ONE HORIZONTAL ROW */
+
+#playerCards{
+ width:100%;
+ display:flex;
+ flex-wrap:nowrap;
+ align-items:center;
+ gap:5px;
+ overflow-x:auto;
+ overflow-y:hidden;
+ padding:12px 3px 16px;
+ -webkit-overflow-scrolling:touch;
+ scrollbar-width:thin;
+}
+
+.demo-card{
+ flex:0 0 42px;
+ width:42px;
+ height:64px;
+ min-width:42px;
+ padding:5px 2px;
+ margin:0;
+ border:1px solid #e6d8b5;
+ border-radius:6px;
+ background:linear-gradient(145deg,#fffdf4,#e9e1ce);
+ color:#172019;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ font-size:15px;
+ box-shadow:0 2px 5px #0007;
+}
+
+.demo-card.red{color:#c32626}
+
+.demo-card.selected{
+ transform:translateY(-7px);
+ border:2px solid #f4c84f;
+ box-shadow:0 0 9px #f4c84f;
+}
+
+#gameBox h3{
+ font-size:14px;
+ margin:9px 0 2px;
+}
+
 @media(max-width:380px){
  .wrap{padding:7px}
- .panel{padding:11px}
+ .panel{padding:9px}
+ #tableArea{height:350px;border-width:7px}
+ .table-seat{min-width:66px;padding:6px;font-size:9px}
+ .table-pile{width:82px;min-height:105px}
+ .table-center{gap:8px;width:82%}
+ .demo-card{flex-basis:39px;width:39px;min-width:39px;height:60px}
 }
+
 </style>
 </head>
 
@@ -154,15 +359,11 @@ h1,h2,h3{
  <h2>LOGIN</h2>
  <p class="info">अपने ईमेल से लॉगिन करें या नया अकाउंट बनाएँ।</p>
 
- <input id="emailInput"
-  type="email"
-  placeholder="Email Address"
-  autocomplete="email">
+ <input id="emailInput" type="email"
+  placeholder="Email Address" autocomplete="email">
 
- <input id="passwordInput"
-  type="password"
-  placeholder="Password"
-  autocomplete="current-password">
+ <input id="passwordInput" type="password"
+  placeholder="Password" autocomplete="current-password">
 
  <button id="loginBtn" class="full">LOGIN</button>
  <button id="registerBtn" class="full">CREATE ACCOUNT</button>
@@ -239,17 +440,56 @@ h1,h2,h3{
  <h2 id="gameTitle">13 CARDS CLUB</h2>
 
  <div id="gameInfo" class="info"></div>
-
  <div id="opponentsArea"></div>
 
  <div class="gold-line"></div>
 
- <div id="tableArea" class="info">
-  PLAYING TABLE
+ <div id="tableArea">
+  <div class="table-label">13 CARDS CLUB</div>
+  <div class="table-timer">YOUR TURN</div>
+
+  <div class="table-seat seat-top">
+   <strong>SEAT 1</strong>PLAYER
+  </div>
+
+  <div class="table-seat seat-left-top">
+   <strong>SEAT 2</strong>PLAYER
+  </div>
+
+  <div class="table-seat seat-left-bottom">
+   <strong>SEAT 3</strong>PLAYER
+  </div>
+
+  <div class="table-seat seat-right-top">
+   <strong>SEAT 4</strong>PLAYER
+  </div>
+
+  <div class="table-seat seat-right-bottom">
+   <strong>SEAT 5</strong>PLAYER
+  </div>
+
+  <div class="table-seat seat-bottom">
+   <strong>YOUR SEAT</strong>YOU
+  </div>
+
+  <div class="table-center">
+   <div class="table-pile">
+    <small>DRAW PILE</small>
+    <button id="tableDrawBtn" type="button">DRAW</button>
+    <div id="deckCount">0</div>
+   </div>
+
+   <div class="table-pile">
+    <small>DISCARD PILE</small>
+    <button id="tableDiscardBtn" type="button">TAKE</button>
+    <div id="discardTop">EMPTY</div>
+   </div>
+  </div>
+
+  <div class="show-area">SHOW AREA</div>
  </div>
 
  <div id="deckArea" class="info"></div>
-
  <div id="discardArea" class="info"></div>
 
  <div class="gold-line"></div>
@@ -265,8 +505,6 @@ h1,h2,h3{
  <button id="declareBtn" class="full">DECLARE</button>
  <button id="exitGameBtn" class="full">BACK TO DASHBOARD</button>
 </section>
-
-<!-- PART 2 का कोड यहाँ से आगे जुड़ेगा -->
 
 <script type="module">
 
@@ -297,9 +535,7 @@ import {
  remove
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-/* ORIGINAL FIREBASE CONFIG
-   API KEY और PROJECT DETAILS नहीं बदले गए हैं.
-*/
+/* FIREBASE CONFIG - UNCHANGED */
 
 const firebaseConfig={
  apiKey:"AIzaSyCAtTQn53Ac9-Bc6m3yMcCn_Gje3wxfl1Q",
@@ -320,7 +556,7 @@ const db=getDatabase(app);
 
 const $=id=>document.getElementById(id);
 
-/* GLOBAL GAME VARIABLES */
+/* GLOBAL VARIABLES */
 
 let currentUser=null;
 let currentLanguage="hi";
@@ -361,6 +597,8 @@ function showOnly(id){
  hideAllSections();
  $(id)?.classList.remove("hidden");
 }
+
+/* LOGIN MESSAGE */
 
 function showLoginMessage(text){
  $("loginMessage").textContent=text||"";
@@ -445,7 +683,7 @@ function saveSettings(){
   :"Settings saved.";
 }
 
-/* FIREBASE ERROR MESSAGES */
+/* AUTH ERROR MESSAGES */
 
 function getAuthErrorMessage(error){
  const code=error?.code||"";
@@ -487,7 +725,7 @@ function getAuthErrorMessage(error){
   "कुछ समस्या हुई।";
 }
 
-/* REGISTER ACCOUNT */
+/* REGISTER */
 
 async function registerUser(){
  const email=$("emailInput").value.trim();
@@ -526,7 +764,6 @@ async function loginUser(){
  }
 
  showLoginMessage("Login हो रहा है...");
-
  $("loginBtn").disabled=true;
 
  try{
@@ -577,13 +814,13 @@ async function logoutUser(){
 
 loadSettings();
 
-/* LOGIN BUTTON EVENTS */
+/* LOGIN EVENTS */
 
 $("loginBtn").addEventListener("click",loginUser);
 $("registerBtn").addEventListener("click",registerUser);
 $("forgotBtn").addEventListener("click",resetPassword);
 
-/* DASHBOARD BUTTON EVENTS */
+/* DASHBOARD EVENTS */
 
 $("profileBtn").addEventListener("click",showProfile);
 $("profileBackBtn").addEventListener("click",showDashboard);
@@ -610,7 +847,7 @@ $("passwordInput").addEventListener("keydown",event=>{
  }
 });
 
-/* AUTH PERSISTENCE AND LOGIN STATUS */
+/* AUTH PERSISTENCE */
 
 try{
  await setPersistence(auth,browserLocalPersistence);
@@ -629,13 +866,6 @@ onAuthStateChanged(auth,user=>{
   showLoginMessage("");
  }
 });
-
-/* PART 1 समाप्त - PART 2 इसी SCRIPT के अंदर जुड़ेगा */
- 
-/* =====================================
-   PART 2 / 3
-   CARD ENGINE AND GAME MODES
-===================================== */
 
 /* CARD DECK */
 
@@ -759,36 +989,16 @@ function startGame(mode){
  renderGameStatus();
 }
 
-/* GAME TABLE */
+/* TABLE SETUP - नए टेबल को नहीं मिटाएगा */
 
 function setupGameTable(){
- $("tableArea").innerHTML=
-  '<div class="card-zone">'+
-  '<h3>PLAYING TABLE</h3>'+
-  '<p class="info">13 Cards Club</p>'+
-  '</div>';
-
- $("deckArea").innerHTML=
-  '<div class="card-zone">'+
-  '<p>DRAW PILE</p>'+
-  '<button id="tableDrawBtn">DRAW CARD</button>'+
-  '<p id="deckCount"></p>'+
-  '</div>';
-
- $("discardArea").innerHTML=
-  '<div class="card-zone">'+
-  '<p>DISCARD PILE</p>'+
-  '<button id="tableDiscardBtn">TAKE OPEN CARD</button>'+
-  '<p id="discardTop"></p>'+
-  '</div>';
-
  $("tableDrawBtn").onclick=drawCard;
  $("tableDiscardBtn").onclick=takeDiscardCard;
 
  renderGameStatus();
 }
 
-/* CARD DISPLAY */
+/* RENDER PLAYER CARDS */
 
 function renderPlayerCards(){
  const row=$("playerCards");
@@ -837,15 +1047,15 @@ function toggleCard(id){
  renderPlayerCards();
 }
 
+/* PART 2 समाप्त */
+
 /* DRAW CARD */
 
 function drawCard(){
  if(!gameStarted)return;
 
  if(gameCards.length>=14){
-  showGameMessage(
-   "पहले एक कार्ड DISCARD करें।"
-  );
+  showGameMessage("पहले एक कार्ड DISCARD करें।");
   return;
  }
 
@@ -993,8 +1203,7 @@ function checkDeclare(){
  );
 
  alert(
-  "यह शुरुआती Declare स्क्रीन है। "+
-  "पूरी Sequence और Set जाँच PART 3 में जोड़ी जाएगी।"
+  "Declare की पूरी Sequence और Set जाँच अभी उपलब्ध नहीं है।"
  );
 }
 
@@ -1026,7 +1235,7 @@ function exitGame(){
  }
 }
 
-/* BUTTON EVENTS */
+/* DASHBOARD BUTTON EVENTS */
 
 $("practiceBtn").addEventListener(
  "click",()=>startGame("practice")
@@ -1044,82 +1253,52 @@ $("pointRummyBtn").addEventListener(
  "click",()=>startGame("point")
 );
 
-$("drawBtn").addEventListener(
- "click",drawCard
-);
+/* GAME BUTTON EVENTS */
 
-$("discardBtn").addEventListener(
- "click",discardCard
-);
+$("drawBtn").addEventListener("click",drawCard);
+$("discardBtn").addEventListener("click",discardCard);
+$("sortBtn").addEventListener("click",sortCards);
+$("declareBtn").addEventListener("click",checkDeclare);
+$("exitGameBtn").addEventListener("click",exitGame);
 
-$("sortBtn").addEventListener(
- "click",sortCards
-);
+/* ERROR HANDLING */
 
-$("declareBtn").addEventListener(
- "click",checkDeclare
-);
+window.addEventListener("error",function(event){
+ console.error("13 Cards Club Error:",event.message);
 
-$("exitGameBtn").addEventListener(
- "click",exitGame
-);
-
-/* END PART 2 */
- /* ================================
-   PART 3 - FINAL CHECK & ERROR HANDLING
-================================ */
-
-// गेम में संदेश दिखाने का फ़ंक्शन
-function showClubMessage(message) {
-  const messageBox = $("gameMessage");
-
-  if (messageBox) {
-    messageBox.textContent = message;
-  }
-}
-
-// JavaScript की गलती को स्क्रीन पर दिखाना
-window.addEventListener("error", function(event) {
-  console.error("13 Cards Club Error:", event.message);
-
-  const gameBox = $("gameBox");
-
-  if (gameBox && gameBox.style.display !== "none") {
-    showClubMessage(
-      "गेम में तकनीकी समस्या आई है। पेज रिफ्रेश करके दोबारा कोशिश करें।"
-    );
-  }
+ if(gameStarted){
+  showGameMessage(
+   "गेम में तकनीकी समस्या आई है। पेज रिफ्रेश करके कोशिश करें।"
+  );
+ }
 });
 
-// Promise से जुड़ी गलती पकड़ना
-window.addEventListener("unhandledrejection", function(event) {
-  console.error("13 Cards Club Error:", event.reason);
+window.addEventListener("unhandledrejection",function(event){
+ console.error("13 Cards Club Error:",event.reason);
 
-  const gameBox = $("gameBox");
-
-  if (gameBox && gameBox.style.display !== "none") {
-    showClubMessage(
-      "गेम का एक काम पूरा नहीं हुआ। कृपया दोबारा कोशिश करें।"
-    );
-  }
+ if(gameStarted){
+  showGameMessage(
+   "गेम का एक काम पूरा नहीं हुआ। कृपया दोबारा कोशिश करें।"
+  );
+ }
 });
 
-// गेम के जरूरी बटन जाँचना
-const requiredGameButtons = [
-  "drawBtn",
-  "discardBtn",
-  "sortBtn",
-  "declareBtn",
-  "exitGameBtn"
+/* REQUIRED BUTTON CHECK */
+
+const requiredGameButtons=[
+ "drawBtn",
+ "discardBtn",
+ "sortBtn",
+ "declareBtn",
+ "exitGameBtn"
 ];
 
-requiredGameButtons.forEach(function(id) {
-  if (!$ (id)) {
-    console.warn("Button missing:", id);
-  }
+requiredGameButtons.forEach(function(id){
+ if(!$(id)){
+  console.warn("Button missing:",id);
+ }
 });
 
-// अंतिम संदेश
 console.log("13 Cards Club - MGP SK loaded.");
 
 </script>
