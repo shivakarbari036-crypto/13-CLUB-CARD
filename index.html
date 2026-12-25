@@ -310,6 +310,62 @@ h1,h2,h3{
  min-height:10px;
 }
 
+/* GROUPS INSIDE TABLE */
+#groupArea{
+ position:absolute;
+ left:12px;
+ right:12px;
+ top:62%;
+ bottom:57px;
+ display:flex;
+ flex-wrap:wrap;
+ align-content:center;
+ justify-content:center;
+ align-items:center;
+ gap:7px;
+ overflow-y:auto;
+ overflow-x:hidden;
+ padding:3px;
+ z-index:3;
+}
+
+.group-box{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-wrap:nowrap;
+ gap:4px;
+ max-width:100%;
+ padding:4px 6px;
+ border:1px dashed var(--gold);
+ border-radius:7px;
+ color:#fff2c8;
+ font-size:9px;
+ background:#0d3020;
+ box-shadow:0 2px 5px #0006;
+}
+
+.group-box strong{
+ color:var(--gold);
+ font-size:8px;
+ white-space:nowrap;
+}
+
+.group-card{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-width:22px;
+ height:27px;
+ padding:2px 4px;
+ border:1px solid #e6d8b5;
+ border-radius:4px;
+ background:#fffdf4;
+ color:#172019;
+ font-size:9px;
+ font-weight:bold;
+}
+
 /* PLAYER CARDS */
 .table-cards-title{
  position:absolute;
@@ -397,28 +453,16 @@ h1,h2,h3{
  margin:0;
 }
 
-#groupArea{
- display:flex;
- flex-wrap:wrap;
- justify-content:center;
- gap:4px;
- margin:4px 0;
-}
-
-.group-box{
- border:1px dashed var(--gold);
- border-radius:7px;
- padding:5px;
- color:#fff2c8;
- font-size:9px;
- background:#0d3020;
-}
-
 #deckArea,#discardArea{display:none}
 
+/* SMALL BACK BUTTON */
 #exitGameBtn{
- margin-top:3px;
- padding:7px;
+ display:block;
+ width:auto;
+ min-width:65px;
+ margin:4px 0 0 auto;
+ padding:5px 12px;
+ font-size:10px;
 }
 
 /* SHORT MOBILE SCREENS */
@@ -439,6 +483,8 @@ h1,h2,h3{
   height:36px;
   font-size:9px;
  }
+ .group-box{gap:3px;padding:3px 4px}
+ .group-card{height:24px;min-width:20px;font-size:8px}
  .game-options button{
   font-size:8px;
   padding:8px 3px;
@@ -463,10 +509,11 @@ h1,h2,h3{
  .table-center{top:43%}
  .you-seat{bottom:48px}
  .table-cards-title{bottom:45px}
+ #groupArea{bottom:53px;top:62%}
  .demo-card{height:34px}
  .game-options{padding:2px 0}
  .game-options button{padding:6px 3px}
- #exitGameBtn{padding:5px;margin-top:1px}
+ #exitGameBtn{padding:4px 10px;margin-top:1px}
 }
 </style>
 </head>
@@ -593,12 +640,15 @@ h1,h2,h3{
   </div>
 
   <div class="table-cards-title">YOUR CARDS</div>
+
+  <!-- GROUPS NOW INSIDE THE TABLE -->
+  <div id="groupArea"></div>
+
   <div id="playerCards"></div>
  </div>
 
  <div id="deckArea" class="info"></div>
  <div id="discardArea" class="info"></div>
- <div id="groupArea"></div>
  <div id="gameMessage" class="status"></div>
 
  <div class="game-options">
@@ -609,7 +659,7 @@ h1,h2,h3{
   <button id="declareBtn">DECLARE</button>
  </div>
 
- <button id="exitGameBtn" class="full">BACK TO DASHBOARD</button>
+ <button id="exitGameBtn" class="full">BACK</button>
 </section>
 
 <script type="module">
@@ -1068,160 +1118,138 @@ function takeDiscard(){
 }
 
 /* DISCARD CARD */
-function discardCard(){
- if(!gameStarted)return;
-
- if(selectedCards.length!==1){
-  showGameMessage("Discard करने के लिए एक कार्ड चुनें।");
-  return;
- }
-
- if(gameCards.length!==14){
-  showGameMessage("पहले DRAW या TAKE करें।");
-  return;
- }
-
- const id=selectedCards[0];
- const index=gameCards.findIndex(card=>card.id===id);
-
- if(index<0)return;
-
- const card=gameCards.splice(index,1)[0];
- discardPile.push(card);
- selectedCards=[];
-
- showGameMessage("कार्ड DISCARD हो गया।");
- renderGame();
+function discardCard(index){
+  if(!gameStarted || !gameCards[index]) return;
+  const card = gameCards.splice(index,1)[0];
+  discardPile.push(card);
+  selectedCards = [];
+  renderGame();
+  showMessage("Card discarded");
 }
 
 /* SORT CARDS */
 function sortCards(){
- if(!gameStarted)return;
+  if(!gameStarted) return;
+  gameCards.sort((a,b)=>{
+    const suits = ["♠","♥","♣","♦"];
+    const suitA = suits.indexOf(a.suit);
+    const suitB = suits.indexOf(b.suit);
+    if(suitA !== suitB) return suitA-suitB;
+    return a.value-b.value;
+  });
+  selectedCards = [];
+  renderGame();
+}
 
- const suitOrder={"♠":1,"♥":2,"♦":3,"♣":4,"★":5};
+/* MAKE GROUP: MINIMUM 2 CARDS, MAXIMUM 5 GROUPS */
+function makeGroup(){
+  if(!gameStarted) return;
 
- gameCards.sort((a,b)=>{
-  if(a.joker)return 1;
-  if(b.joker)return -1;
-
-  if(suitOrder[a.suit]!==suitOrder[b.suit]){
-   return suitOrder[a.suit]-suitOrder[b.suit];
+  if(selectedCards.length < 2){
+    showMessage("Group बनाने के लिए कम से कम 2 कार्ड चुनें");
+    return;
   }
 
-  return a.value-b.value;
- });
+  if(cardGroups.length >= 5){
+    showMessage("एक टेबल पर अधिकतम 5 GROUP बन सकते हैं");
+    return;
+  }
 
- selectedCards=[];
- showGameMessage("आपके कार्ड SORT हो गए।");
- renderGame();
+  const group = [];
+
+  selectedCards.forEach(index=>{
+    if(gameCards[index]){
+      group.push(gameCards[index]);
+    }
+  });
+
+  if(group.length < 2){
+    showMessage("कम से कम 2 कार्ड चुनें");
+    return;
+  }
+
+  cardGroups.push(group);
+
+  const removeIndexes = [...selectedCards].sort((a,b)=>b-a);
+  removeIndexes.forEach(index=>{
+    gameCards.splice(index,1);
+  });
+
+  selectedCards = [];
+  renderGame();
+  renderGroups();
+  showMessage("GROUP बन गया");
 }
 
-/* MAKE GROUP */
-function makeGroup(){
- if(!gameStarted)return;
-
- if(selectedCards.length<3){
-  showGameMessage("Group बनाने के लिए कम से कम 3 कार्ड चुनें।");
-  return;
- }
-
- const group=gameCards.filter(card=>
-  selectedCards.includes(card.id)
- );
-
- if(group.length<3)return;
-
- cardGroups.push(group);
-
- gameCards=gameCards.filter(card=>
-  !selectedCards.includes(card.id)
- );
-
- selectedCards=[];
-
- showGameMessage("चुने हुए कार्ड का Group बनाया गया।");
- renderGame();
-}
-
-/* SHOW GROUPS */
+/* SHOW GROUPS INSIDE TABLE */
 function renderGroups(){
- const area=$("groupArea");
- area.innerHTML="";
+  const area = document.getElementById("groupArea");
+  if(!area) return;
 
- cardGroups.forEach((group,index)=>{
-  const box=document.createElement("div");
-  box.className="group-box";
+  area.innerHTML = "";
 
-  const heading=document.createElement("strong");
-  heading.textContent="GROUP "+(index+1)+": ";
-  box.appendChild(heading);
+  cardGroups.forEach((group,index)=>{
+    const box = document.createElement("div");
+    box.className = "group-box";
 
-  const content=document.createElement("span");
-  content.textContent=group.map(cardText).join("  ");
-  box.appendChild(content);
+    const heading = document.createElement("strong");
+    heading.textContent = "GROUP " + (index+1) + ":";
+    box.appendChild(heading);
 
-  area.appendChild(box);
- });
+    group.forEach(card=>{
+      const cardElement = document.createElement("span");
+      cardElement.className = "group-card";
+      cardElement.textContent = cardText(card);
+
+      if(card.suit === "♥" || card.suit === "♦"){
+        cardElement.style.color = "#ff7777";
+      }
+
+      box.appendChild(cardElement);
+    });
+
+    area.appendChild(box);
+  });
 }
 
-/* DECLARE */
+/* DECLARE GAME */
 function declareGame(){
- if(!gameStarted)return;
+  if(!gameStarted) return;
 
- if(gameCards.length!==13){
-  showGameMessage("Declare करने के लिए आपके पास 13 कार्ड होने चाहिए।");
-  return;
- }
+  if(gameCards.length > 0){
+    showMessage("पहले अपने कार्ड GROUP में लगाइए");
+    return;
+  }
 
- showGameMessage(
-  "यह अभी Practice Demo है। असली Rummy Declaration और जीत की जाँच अभी लागू नहीं है।"
- );
+  showMessage("Game declared");
 }
 
 /* EXIT GAME */
 function exitGame(){
- gameStarted=false;
- selectedCards=[];
- gameCards=[];
- deck=[];
- discardPile=[];
- cardGroups=[];
+  gameStarted = false;
+  selectedCards = [];
+  gameCards = [];
+  cardGroups = [];
+  discardPile = [];
 
- document.body.classList.remove("game-active");
- showDashboard();
+  const gameBox = document.getElementById("gameBox");
+  const dashboard = document.getElementById("dashboard");
+
+  if(gameBox) gameBox.style.display = "none";
+  if(dashboard) dashboard.style.display = "block";
+
+  renderGroups();
 }
 
-/* DASHBOARD BUTTONS */
-$("practiceBtn").addEventListener("click",()=>{
- startGame("practice");
-});
+/* BUTTON EVENTS */
+document.getElementById("sortBtn")?.addEventListener("click",sortCards);
+document.getElementById("makeGroupBtn")?.addEventListener("click",makeGroup);
+document.getElementById("declareBtn")?.addEventListener("click",declareGame);
+document.getElementById("exitGameBtn")?.addEventListener("click",exitGame);
 
-$("poolRummyBtn").addEventListener("click",()=>{
- startGame("pool101");
-});
-
-$("dealRummyBtn").addEventListener("click",()=>{
- startGame("deals");
-});
-
-$("pointRummyBtn").addEventListener("click",()=>{
- startGame("point");
-});
-
-/* GAME BUTTONS */
-$("drawBtn").addEventListener("click",drawCard);
-$("tableDrawBtn").addEventListener("click",drawCard);
-$("tableDiscardBtn").addEventListener("click",takeDiscard);
-
-$("sortBtn").addEventListener("click",sortCards);
-$("makeGroupBtn").addEventListener("click",makeGroup);
-$("discardBtn").addEventListener("click",discardCard);
-$("declareBtn").addEventListener("click",declareGame);
-
-$("exitGameBtn").addEventListener("click",exitGame);
-
-console.log("13 Cards Club - MGP SK Loaded");
+console.log("13 Cards Club ready");
 </script>
 </div>
 </body>
 </html>
+
