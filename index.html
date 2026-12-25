@@ -45,14 +45,23 @@ h1,h2,h3{color:var(--gold);text-align:center}
  border-radius:15px;padding:14px;margin:10px 0;
  box-shadow:0 8px 24px #0005;
 }
-.brand{text-align:center;padding:12px 2px;margin-bottom:10px;width:100%}
+.brand{
+ display:block;
+ text-align:center;
+ padding:12px 2px;
+ margin-bottom:10px;
+ width:100%;
+}
 .brand h1{
  color:var(--gold);font-size:22px;line-height:1.2;
  margin:3px 0 7px;letter-spacing:2px;
 }
 .brand h2{
- color:var(--gold);font-size:clamp(15px,4.7vw,22px);
- line-height:1.2;margin:0;white-space:nowrap;letter-spacing:0;
+ color:var(--gold);
+ font-size:clamp(15px,4.7vw,22px);
+ line-height:1.2;margin:0;
+ white-space:nowrap;
+ letter-spacing:0;
 }
 .gold-line{
  height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
@@ -235,7 +244,8 @@ h1,h2,h3{color:var(--gold);text-align:center}
 <body>
 <div class="wrap">
 
-<div id="brandHeader" class="brand hidden">
+<!-- WELCOME HEADING -->
+<div id="brandHeader" class="brand">
  <h1>WELCOME TO</h1>
  <h2>13 CARDS CLUB MGP SK</h2>
  <div class="gold-line"></div>
@@ -416,6 +426,7 @@ function showOnly(id) {
   });
 
   const brand = $("brandHeader");
+
   if (brand) {
     brand.classList.toggle("hidden", id !== "loginBox");
   }
@@ -517,7 +528,7 @@ $("logoutBtn")?.addEventListener("click", async () => {
 
 
 // PROFILE
-$("profileBtn")?.addEventListener("click", async () => {
+$("profileBtn")?.addEventListener("click", () => {
   if (!currentUser) return;
 
   if ($("profileEmail")) {
@@ -539,16 +550,20 @@ $("settingsBtn")?.addEventListener("click", () => {
 
 
 // BACK BUTTONS
-$("backDashboardBtn")?.addEventListener("click", () => {
-  showOnly("dashboardBox");
-});
-
 $("profileBackBtn")?.addEventListener("click", () => {
   showOnly("dashboardBox");
 });
 
 $("settingsBackBtn")?.addEventListener("click", () => {
   showOnly("dashboardBox");
+});
+
+
+// SAVE SETTINGS
+$("saveSettingsBtn")?.addEventListener("click", () => {
+  if ($("settingsMessage")) {
+    $("settingsMessage").textContent = "सेटिंग सेव हो गई।";
+  }
 });
 
 
@@ -609,122 +624,98 @@ function openGame(mode) {
 
 
 // अगला हिस्सा: कार्ड गेम लॉजिक
-// ===============================
-// CARD GAME LOGIC
-// ===============================
+// ==================================
+// 13 CARDS CLUB - CARD GAME LOGIC
+// ==================================
 
-let deck = [];
-let playerHand = [];
+let gameDeck = [];
+let myCards = [];
 let discardPile = [];
 let selectedCards = [];
-
+let cardGroups = [];
 
 const suits = ["♠", "♥", "♦", "♣"];
 const ranks = [
-  "A", "2", "3", "4", "5", "6",
-  "7", "8", "9", "10", "J", "Q", "K"
+  "A", "2", "3", "4", "5", "6", "7",
+  "8", "9", "10", "J", "Q", "K"
 ];
 
-
 function createDeck() {
-  const cards = [];
+  const deck = [];
 
-  // दो सामान्य ताश की गड्डियाँ
-  for (let pack = 0; pack < 2; pack++) {
+  // दो डेक और कुल दो जोकर
+  for (let d = 0; d < 2; d++) {
     for (const suit of suits) {
       for (const rank of ranks) {
-        cards.push({
+        deck.push({
           suit,
           rank,
           joker: false,
-          id: pack + "-" + suit + "-" + rank
+          id: d + "-" + suit + "-" + rank
         });
       }
     }
   }
 
-  // कुल दो जोकर
-  cards.push({
-    suit: "★",
-    rank: "JOKER",
-    joker: true,
-    id: "joker-1"
-  });
+  deck.push({ suit: "★", rank: "JOKER", joker: true, id: "joker-1" });
+  deck.push({ suit: "★", rank: "JOKER", joker: true, id: "joker-2" });
 
-  cards.push({
-    suit: "★",
-    rank: "JOKER",
-    joker: true,
-    id: "joker-2"
-  });
-
-  return cards;
+  return deck;
 }
 
-
-function shuffleDeck(cards) {
-  for (let i = cards.length - 1; i > 0; i--) {
+function shuffleDeck(deck) {
+  for (let i = deck.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-
-    [cards[i], cards[j]] = [cards[j], cards[i]];
+    [deck[i], deck[j]] = [deck[j], deck[i]];
   }
-
-  return cards;
+  return deck;
 }
-
 
 function startCardsGame() {
-  deck = shuffleDeck(createDeck());
-
-  playerHand = [];
+  gameDeck = shuffleDeck(createDeck());
+  myCards = [];
   discardPile = [];
   selectedCards = [];
+  cardGroups = [];
 
-  // खिलाड़ी को 13 कार्ड
   for (let i = 0; i < 13; i++) {
-    playerHand.push(deck.pop());
+    myCards.push(gameDeck.pop());
   }
 
-  // खुले पत्तों का ढेर शुरू
-  discardPile.push(deck.pop());
+  discardPile.push(gameDeck.pop());
+
+  const title = document.getElementById("gameTitle");
+  const info = document.getElementById("gameInfo");
+
+  if (title) title.textContent = "13 Cards Club";
+  if (info) info.textContent = "आपके पास 13 कार्ड हैं";
 
   renderCards();
-  updateGameInfo();
+  renderGameInfo();
+  showGameMessage("आपका गेम शुरू हो गया है।");
 }
-
-
-function cardColor(card) {
-  if (card.joker) return "red";
-
-  if (card.suit === "♥" || card.suit === "♦") {
-    return "red";
-  }
-
-  return "black";
-}
-
 
 function renderCards() {
-  const area = $("playerCards");
+  const area = document.getElementById("playerCards");
   if (!area) return;
 
   area.innerHTML = "";
 
-  playerHand.forEach((card, index) => {
-    const cardElement = document.createElement("button");
+  myCards.forEach((card, index) => {
+    const cardElement = document.createElement("div");
+    cardElement.className = "demo-card";
 
-    cardElement.type = "button";
-    cardElement.className = "playing-card";
+    if (card.suit === "♥" || card.suit === "♦") {
+      cardElement.classList.add("red");
+    }
 
     if (selectedCards.includes(index)) {
       cardElement.classList.add("selected");
     }
 
-    cardElement.style.color = cardColor(card);
-
-    cardElement.textContent = card.joker
-      ? "★ JOKER"
-      : card.rank + card.suit;
+    cardElement.innerHTML = card.joker
+      ? `<div>★</div><strong>JOKER</strong>`
+      : `<div>${card.rank}</div><strong>${card.suit}</strong>`;
 
     cardElement.addEventListener("click", () => {
       toggleCardSelection(index);
@@ -733,23 +724,12 @@ function renderCards() {
     area.appendChild(cardElement);
   });
 
-  if ($("discardTop")) {
-    const topCard = discardPile[discardPile.length - 1];
-
-    $("discardTop").textContent = topCard
-      ? (topCard.joker ? "★ JOKER" : topCard.rank + topCard.suit)
-      : "खाली";
-  }
-
-  if ($("deckCount")) {
-    $("deckCount").textContent = deck.length;
-  }
+  renderGameInfo();
 }
-
 
 function toggleCardSelection(index) {
   if (selectedCards.includes(index)) {
-    selectedCards = selectedCards.filter(i => i !== index);
+    selectedCards = selectedCards.filter(item => item !== index);
   } else {
     selectedCards.push(index);
   }
@@ -757,24 +737,94 @@ function toggleCardSelection(index) {
   renderCards();
 }
 
+function renderGameInfo() {
+  const deckCount = document.getElementById("deckCount");
+  const discardTop = document.getElementById("discardTop");
+  const info = document.getElementById("gameInfo");
 
-function updateGameInfo() {
-  if ($("gameInfo")) {
-    $("gameInfo").textContent =
-      selectedMode + " | आपके पास " + playerHand.length + " कार्ड हैं।";
+  if (deckCount) {
+    deckCount.textContent = gameDeck.length;
   }
 
-  if ($("gameMessage")) {
-    $("gameMessage").textContent = "कार्ड चुनने के लिए उन पर टैप करें।";
+  if (discardTop) {
+    const topCard = discardPile[discardPile.length - 1];
+
+    if (topCard) {
+      discardTop.textContent = topCard.joker
+        ? "★ JOKER"
+        : topCard.rank + " " + topCard.suit;
+    } else {
+      discardTop.textContent = "खाली";
+    }
+  }
+
+  if (info) {
+    info.textContent = "आपके कार्ड: " + myCards.length;
   }
 }
 
+function showGameMessage(message) {
+  const box = document.getElementById("gameMessage");
+  if (box) box.textContent = message;
+}
 
-// SORT BUTTON
-$("sortBtn")?.addEventListener("click", () => {
-  playerHand.sort((a, b) => {
+function drawCard() {
+  if (gameDeck.length === 0) {
+    showGameMessage("डेक में कार्ड नहीं बचे हैं।");
+    return;
+  }
+
+  if (myCards.length >= 14) {
+    showGameMessage("पहले एक कार्ड डिस्कार्ड करें।");
+    return;
+  }
+
+  myCards.push(gameDeck.pop());
+  selectedCards = [];
+
+  renderCards();
+  showGameMessage("आपने एक कार्ड उठाया।");
+}
+
+function drawFromTable() {
+  if (discardPile.length === 0) {
+    showGameMessage("टेबल पर कोई कार्ड नहीं है।");
+    return;
+  }
+
+  if (myCards.length >= 14) {
+    showGameMessage("पहले एक कार्ड डिस्कार्ड करें।");
+    return;
+  }
+
+  myCards.push(discardPile.pop());
+
+  renderCards();
+  showGameMessage("टेबल से कार्ड उठाया गया।");
+}
+
+function discardSelectedCard() {
+  if (selectedCards.length !== 1) {
+    showGameMessage("डिस्कार्ड करने के लिए एक कार्ड चुनें।");
+    return;
+  }
+
+  const index = selectedCards[0];
+  const card = myCards.splice(index, 1)[0];
+
+  discardPile.push(card);
+  selectedCards = [];
+
+  renderCards();
+  showGameMessage("कार्ड डिस्कार्ड हो गया।");
+}
+
+function sortCards() {
+  myCards.sort((a, b) => {
+    if (a.joker) return 1;
+    if (b.joker) return -1;
+
     const suitOrder = suits.indexOf(a.suit) - suits.indexOf(b.suit);
-
     if (suitOrder !== 0) return suitOrder;
 
     return ranks.indexOf(a.rank) - ranks.indexOf(b.rank);
@@ -782,138 +832,92 @@ $("sortBtn")?.addEventListener("click", () => {
 
   selectedCards = [];
   renderCards();
+  showGameMessage("कार्ड क्रम में लगा दिए गए हैं।");
+}
 
-  if ($("gameMessage")) {
-    $("gameMessage").textContent = "कार्ड क्रम में लगा दिए गए हैं।";
-  }
-});
-
-
-// MAKE GROUP BUTTON
-$("makeGroupBtn")?.addEventListener("click", () => {
+function makeGroup() {
   if (selectedCards.length < 3) {
-    if ($("gameMessage")) {
-      $("gameMessage").textContent =
-        "ग्रुप बनाने के लिए कम से कम 3 कार्ड चुनिए।";
-    }
+    showGameMessage("ग्रुप बनाने के लिए कम से कम 3 कार्ड चुनें।");
     return;
   }
 
-  if ($("gameMessage")) {
-    $("gameMessage").textContent =
-      selectedCards.length + " कार्ड चुने गए हैं।";
-  }
-});
+  const group = selectedCards
+    .slice()
+    .sort((a, b) => a - b)
+    .map(index => myCards[index]);
 
+  cardGroups.push(group);
 
-// DRAW BUTTON
-$("drawBtn")?.addEventListener("click", () => {
-  if (playerHand.length >= 14) {
-    if ($("gameMessage")) {
-      $("gameMessage").textContent =
-        "पहले एक कार्ड डिस्कार्ड कीजिए।";
-    }
-    return;
-  }
+  const groupArea = document.getElementById("groupArea");
 
-  if (deck.length === 0) {
-    if ($("gameMessage")) {
-      $("gameMessage").textContent = "डेक में कार्ड खत्म हो गए हैं।";
-    }
-    return;
+  if (groupArea) {
+    const groupBox = document.createElement("div");
+    groupBox.className = "card-group";
+    groupBox.textContent = group.map(card =>
+      card.joker ? "JOKER" : card.rank + card.suit
+    ).join("  ");
+
+    groupArea.appendChild(groupBox);
   }
 
-  playerHand.push(deck.pop());
   selectedCards = [];
-
   renderCards();
-  updateGameInfo();
-});
+  showGameMessage("आपका कार्ड ग्रुप बनाया गया।");
+}
 
-
-// DISCARD BUTTON
-$("discardBtn")?.addEventListener("click", () => {
-  if (selectedCards.length !== 1) {
-    if ($("gameMessage")) {
-      $("gameMessage").textContent =
-        "डिस्कार्ड करने के लिए एक कार्ड चुनिए।";
-    }
+function declareGame() {
+  if (myCards.length !== 13) {
+    showGameMessage("डिक्लेयर करने के लिए 13 कार्ड होने चाहिए।");
     return;
   }
 
-  const index = selectedCards[0];
-  const removedCard = playerHand.splice(index, 1)[0];
+  showGameMessage(
+    "डिक्लेयर अनुरोध प्राप्त हुआ। पूरी रम्मी वैधता जाँच अभी उपलब्ध नहीं है।"
+  );
+}
 
-  discardPile.push(removedCard);
+function exitCardsGame() {
   selectedCards = [];
+  myCards = [];
+  gameDeck = [];
+  discardPile = [];
+  cardGroups = [];
 
-  renderCards();
-  updateGameInfo();
-});
-
-
-// TABLE DRAW BUTTON
-$("tableDrawBtn")?.addEventListener("click", () => {
-  if (playerHand.length >= 14) return;
-
-  if (discardPile.length === 0) return;
-
-  playerHand.push(discardPile.pop());
-  selectedCards = [];
-
-  renderCards();
-  updateGameInfo();
-});
-
-
-// TABLE DISCARD BUTTON
-$("tableDiscardBtn")?.addEventListener("click", () => {
-  if (selectedCards.length !== 1) {
-    if ($("gameMessage")) {
-      $("gameMessage").textContent =
-        "पहले एक कार्ड चुनिए।";
-    }
-    return;
-  }
-
-  const index = selectedCards[0];
-  const removedCard = playerHand.splice(index, 1)[0];
-
-  discardPile.push(removedCard);
-  selectedCards = [];
-
-  renderCards();
-  updateGameInfo();
-});
-
-
-// DECLARE BUTTON
-$("declareBtn")?.addEventListener("click", () => {
-  if (playerHand.length !== 13) {
-    if ($("gameMessage")) {
-      $("gameMessage").textContent =
-        "डिक्लेयर करने से पहले आपके पास 13 कार्ड होने चाहिए।";
-    }
-    return;
-  }
-
-  if ($("gameMessage")) {
-    $("gameMessage").textContent =
-      "डिक्लेयर विकल्प चुना गया है। कार्डों की वैधता जाँचना अभी बाकी है।";
-  }
-});
-
-
-// EXIT GAME BUTTON
-$("exitGameBtn")?.addEventListener("click", () => {
-  selectedCards = [];
   showOnly("dashboardBox");
-});
+}
 
+// ==================================
+// BUTTON EVENTS
+// ==================================
 
-// ===============================
-// END OF SCRIPT
-// ===============================
+const drawBtn = document.getElementById("drawBtn");
+if (drawBtn) drawBtn.addEventListener("click", drawCard);
+
+const sortBtn = document.getElementById("sortBtn");
+if (sortBtn) sortBtn.addEventListener("click", sortCards);
+
+const makeGroupBtn = document.getElementById("makeGroupBtn");
+if (makeGroupBtn) makeGroupBtn.addEventListener("click", makeGroup);
+
+const discardBtn = document.getElementById("discardBtn");
+if (discardBtn) discardBtn.addEventListener("click", discardSelectedCard);
+
+const declareBtn = document.getElementById("declareBtn");
+if (declareBtn) declareBtn.addEventListener("click", declareGame);
+
+const tableDrawBtn = document.getElementById("tableDrawBtn");
+if (tableDrawBtn) tableDrawBtn.addEventListener("click", drawFromTable);
+
+const tableDiscardBtn = document.getElementById("tableDiscardBtn");
+if (tableDiscardBtn) {
+  tableDiscardBtn.addEventListener("click", discardSelectedCard);
+}
+
+const exitGameBtn = document.getElementById("exitGameBtn");
+if (exitGameBtn) {
+  exitGameBtn.addEventListener("click", exitCardsGame);
+}
+
 </script>
 </body>
 </html>
