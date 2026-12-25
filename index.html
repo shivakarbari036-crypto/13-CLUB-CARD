@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -143,7 +142,7 @@ h1,h2,h3{color:var(--gold);text-align:center}
  font-size:12px;margin:0 auto 2px;
 }
 .you-seat{
- position:absolute;bottom:53px;left:50%;
+ position:absolute;bottom:91px;left:50%;
  transform:translateX(-50%);z-index:3;
  padding:2px 11px;border:1px solid #d8b85e;
  border-radius:18px;background:#0b291b;
@@ -151,30 +150,48 @@ h1,h2,h3{color:var(--gold);text-align:center}
  text-align:center;white-space:nowrap;
 }
 .you-seat .player-avatar{width:22px;height:22px}
+
+/* बीच में ताश की गड्डियाँ */
 .table-center{
  position:absolute;top:43%;left:50%;
  transform:translate(-50%,-50%);
- width:55%;display:flex;align-items:center;
- justify-content:center;gap:7px;z-index:2;
+ width:58%;display:flex;align-items:center;
+ justify-content:center;gap:30px;z-index:2;
 }
-.table-pile{
- width:72px;min-height:58px;
- border:1px solid #d8c16e;border-radius:7px;
- background:linear-gradient(145deg,#17432d,#0c2b1b);
- display:flex;flex-direction:column;
- align-items:center;justify-content:center;
- gap:3px;padding:4px;box-shadow:0 3px 8px #0008;
+.table-stack{
+ position:relative;width:48px;height:65px;
+ display:flex;align-items:center;justify-content:center;
 }
-.table-pile small{
- color:#f3df9b;font-weight:bold;font-size:8px;
+.table-stack::before,
+.table-stack::after{
+ content:"";position:absolute;width:43px;height:59px;
+ border:2px solid #f1dfaa;border-radius:5px;
+ background:repeating-linear-gradient(45deg,#17432d,#17432d 4px,#d7b75d 4px,#d7b75d 6px);
+ box-shadow:0 2px 5px #0009;
 }
-.table-pile button{width:100%;padding:5px 2px;font-size:9px}
+.table-stack::before{transform:translate(-4px,-3px)}
+.table-stack::after{transform:translate(-2px,-1px)}
+.table-stack button{
+ position:absolute;inset:0;width:100%;height:100%;
+ z-index:3;opacity:0;padding:0;border:0;
+}
+.table-stack.discard-stack::before,
+.table-stack.discard-stack::after{
+ background:linear-gradient(145deg,#fffdf4,#e9e1ce);
+}
 #deckCount,#discardTop{
- color:white;font-size:8px;text-align:center;min-height:10px;
+ position:absolute;z-index:4;bottom:-16px;
+ color:#fff2c8;font-size:9px;font-weight:bold;
+ text-align:center;width:100%;text-shadow:0 1px 3px #000;
+ pointer-events:none;
+}
+#discardTop{
+ bottom:auto;top:50%;transform:translateY(-50%);
+ color:#172019;font-size:10px;
 }
 #groupArea{
  position:absolute;left:12px;right:12px;
- top:62%;bottom:57px;
+ top:62%;bottom:100px;
  display:flex;flex-wrap:wrap;
  align-content:center;justify-content:center;
  align-items:center;gap:7px;overflow-y:auto;
@@ -195,34 +212,42 @@ h1,h2,h3{color:var(--gold);text-align:center}
  background:#fffdf4;color:#172019;font-size:9px;font-weight:bold;
 }
 .table-cards-title{
- position:absolute;bottom:49px;left:0;right:0;
+ position:absolute;bottom:47px;left:0;right:0;
  text-align:center;color:#f3df9b;
  font-size:8px;font-weight:bold;
 }
+
+/* आपके 13 पत्ते बीच में, एक-दूसरे पर चढ़े हुए */
 #playerCards{
- position:absolute;bottom:4px;left:5px;right:5px;
+ position:absolute;bottom:4px;left:50%;
+ transform:translateX(-50%);
+ width:96%;max-width:520px;
  display:flex;flex-wrap:nowrap;align-items:center;
- justify-content:flex-start;gap:2px;
- overflow-x:auto;overflow-y:hidden;padding:4px 2px;
- -webkit-overflow-scrolling:touch;scrollbar-width:thin;
- border:1px solid #b99a4c;border-radius:7px;
- background:#092d1b99;z-index:4;
+ justify-content:center;gap:0;
+ overflow:visible;padding:5px 2px;
+ border:none;border-radius:0;
+ background:transparent;z-index:4;
 }
 .demo-card{
- flex:0 0 clamp(22px,6.8vw,34px);
- width:clamp(22px,6.8vw,34px);
- min-width:clamp(22px,6.8vw,34px);
- height:40px;padding:2px 1px;margin:0;
+ position:relative;
+ flex:0 0 clamp(29px,8vw,39px);
+ width:clamp(29px,8vw,39px);
+ min-width:clamp(29px,8vw,39px);
+ height:43px;padding:2px 1px;margin:0 0 0 -12px;
  border:1px solid #e6d8b5;border-radius:5px;
  background:linear-gradient(145deg,#fffdf4,#e9e1ce);
  color:#172019;display:flex;flex-direction:column;
  align-items:center;justify-content:center;
  gap:2px;font-size:10px;box-shadow:0 2px 5px #0007;
+ cursor:pointer;
 }
+.demo-card:first-child{margin-left:0}
 .demo-card.red{color:#c32626}
 .demo-card.selected{
- transform:translateY(-4px);border:2px solid #f4c84f;
+ transform:translateY(-9px);
+ border:2px solid #f4c84f;
  box-shadow:0 0 8px #f4c84f;
+ z-index:20;
 }
 #gameBox h3{font-size:11px;margin:3px 0}
 .game-options{
@@ -249,9 +274,18 @@ h1,h2,h3{color:var(--gold);text-align:center}
  .table-seat{font-size:7px;padding:2px 1px}
  .table-seat strong{font-size:8px}
  .player-avatar{width:22px;height:22px}
- .table-center{width:60%;gap:4px}
- .table-pile{width:65px;min-height:54px}
- .demo-card{height:36px;font-size:9px}
+ .table-center{width:65%;gap:22px}
+ .table-stack{width:43px;height:58px}
+ .table-stack::before,.table-stack::after{
+  width:39px;height:53px;
+ }
+ .demo-card{
+  flex-basis:clamp(27px,7.6vw,33px);
+  width:clamp(27px,7.6vw,33px);
+  min-width:clamp(27px,7.6vw,33px);
+  height:38px;margin-left:-11px;font-size:9px;
+ }
+ .demo-card:first-child{margin-left:0}
  .group-box{gap:3px;padding:3px 4px}
  .group-card{height:24px;min-width:20px;font-size:8px}
  .game-options button{font-size:8px;padding:8px 3px}
@@ -264,9 +298,9 @@ h1,h2,h3{color:var(--gold);text-align:center}
   margin:3px auto;
  }
  .table-center{top:43%}
- .you-seat{bottom:48px}
+ .you-seat{bottom:82px}
  .table-cards-title{bottom:45px}
- #groupArea{bottom:53px;top:62%}
+ #groupArea{bottom:95px;top:62%}
  .demo-card{height:34px}
  .game-options{padding:2px 0}
  .game-options button{padding:6px 3px}
@@ -361,14 +395,12 @@ h1,h2,h3{color:var(--gold);text-align:center}
   </div>
 
   <div class="table-center">
-   <div class="table-pile">
-    <small>DRAW PILE</small>
-    <button id="tableDrawBtn" type="button">DRAW</button>
+   <div class="table-stack">
+    <button id="tableDrawBtn" type="button" aria-label="Draw a card"></button>
     <div id="deckCount">0</div>
    </div>
-   <div class="table-pile">
-    <small>DISCARD PILE</small>
-    <button id="tableDiscardBtn" type="button">TAKE</button>
+   <div class="table-stack discard-stack">
+    <button id="tableDiscardBtn" type="button" aria-label="Take discard card"></button>
     <div id="discardTop">EMPTY</div>
    </div>
   </div>
@@ -638,8 +670,7 @@ function openGame(mode) {
  showOnly("gameBox");
  startCardsGame();
 }
-
-// ==================================
+ // ==================================
 // 13 CARDS CLUB - CARD GAME LOGIC
 // ==================================
 
@@ -692,6 +723,9 @@ function startCardsGame() {
  discardPile = [];
  selectedCards = [];
  cardGroups = [];
+
+ const groupArea = document.getElementById("groupArea");
+ if (groupArea) groupArea.innerHTML = "";
 
  for (let i = 0; i < 13; i++) {
   myCards.push(gameDeck.pop());
@@ -760,10 +794,10 @@ function renderGameInfo() {
 
   if (topCard) {
    discardTop.textContent = topCard.joker
-    ? "★ JOKER"
-    : topCard.rank + " " + topCard.suit;
+    ? "★"
+    : topCard.rank + topCard.suit;
   } else {
-   discardTop.textContent = "खाली";
+   discardTop.textContent = "";
   }
  }
 
