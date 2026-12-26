@@ -445,8 +445,6 @@ h1,h2,h3{color:var(--gold);text-align:center}
  </div>
 </section>
 
-<!-- अगला हिस्सा इसी के नीचे जोड़ा जाएगा -->
-
 <script type="module">
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
@@ -460,7 +458,7 @@ import {
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
-/* FIREBASE CONFIGURATION — आपके दिए हुए मूल मान */
+/* FIREBASE CONFIGURATION — ORIGINAL VALUES */
 const firebaseConfig = {
   apiKey: "AIzaSyCAtTQn53Ac9-Bc6m3yMcCn_Gje3wxfl1Q",
   authDomain: "card-club-mgp-sk-9c4a7.firebaseapp.com",
@@ -816,133 +814,160 @@ function toggleCardSelection(cardId) {
   renderCards();
 }
 
-/* REMOVE CARDS FROM GROUPS */
+/* अगला हिस्सा तीसरे भाग में जारी रहेगा */
+
+/* =========================================
+   कार्ड को हाथ और किसी भी ग्रुप में ले जाना
+========================================= */
+
 function removeCardFromGroups(cardId) {
-  groups = groups.map(group =>
-    group.filter(card => card.id !== cardId)
-  ).filter(group => group.length > 0);
+  groups = groups
+    .map(group => group.filter(card => card.id !== cardId))
+    .filter(group => group.length > 0);
 }
 
-/* MAKE GROUP */
-function moveCardsIntoGroup() {
-  const chosen = myCards.filter(card =>
-    selectedCards.includes(card.id)
-  );
+function removeCardEverywhereKeepGroups(cardId) {
+  myCards = myCards.filter(card => card.id !== cardId);
 
-  if (chosen.length < 2) {
-    showGameMessage("ग्रुप बनाने के लिए कम से कम 2 पत्ते चुनें।");
+  // खाली ग्रुप अभी नहीं हटाएँगे,
+  // ताकि ड्रैग के दौरान ग्रुप का इंडेक्स न बदले।
+  groups = groups.map(group =>
+    group.filter(card => card.id !== cardId)
+  );
+}
+
+function moveCardsIntoGroup() {
+  if (!selectedCards.length) {
+    alert("पहले पत्ते चुनिए।");
     return;
   }
 
-  const chosenIds = new Set(chosen.map(card => card.id));
+  const chosen = selectedCards
+    .map(cardId => findCard(cardId))
+    .filter(Boolean);
 
-  myCards = myCards.filter(card => !chosenIds.has(card.id));
+  if (!chosen.length) {
+    alert("चुने हुए पत्ते नहीं मिले।");
+    return;
+  }
+
+  const chosenIds = chosen.map(card => card.id);
+
+  myCards = myCards.filter(card =>
+    !chosenIds.includes(card.id)
+  );
+
+  groups = groups.map(group =>
+    group.filter(card => !chosenIds.includes(card.id))
+  );
+
+  groups = groups.filter(group => group.length > 0);
   groups.push(chosen);
 
   selectedCards = [];
   renderCards();
-  showGameMessage("पत्तों का ग्रुप बन गया।");
 }
 
-/* SORT CARDS */
+/* =========================================
+   पत्तों को क्रम में लगाना
+========================================= */
+
 function sortCards() {
-  const suitOrder = {
-    "♠": 0,
-    "♥": 1,
-    "♦": 2,
-    "♣": 3,
-    "JOKER": 4
-  };
-
-  const rankOrder = Object.fromEntries(
-    ranks.map((rank, index) => [rank, index])
-  );
-
   myCards.sort((a, b) => {
-    const suitDifference =
-      suitOrder[a.suit] - suitOrder[b.suit];
+    const suits = ["♠", "♥", "♦", "♣"];
+    const suitA = suits.indexOf(a.suit);
+    const suitB = suits.indexOf(b.suit);
 
-    if (suitDifference !== 0) return suitDifference;
-
-    return (rankOrder[a.rank] ?? 0) -
-      (rankOrder[b.rank] ?? 0);
+    if (suitA !== suitB) return suitA - suitB;
+    return (a.value || 0) - (b.value || 0);
   });
 
   renderCards();
-  showGameMessage("पत्ते क्रम में लगा दिए गए।");
 }
 
-/* DRAW FROM DECK */
+/* =========================================
+   डेक से पत्ता उठाना
+========================================= */
+
 function drawCard() {
   if (!gameDeck.length) {
-    showGameMessage("ड्रॉ पाइल में पत्ते नहीं बचे हैं।");
+    alert("डेक में पत्ते खत्म हो गए हैं।");
+    return;
+  }
+
+  if (myCards.length >= 14) {
+    alert("आपके पास पहले से 14 पत्ते हैं।");
     return;
   }
 
   const card = gameDeck.pop();
   myCards.push(card);
-  selectedCards = [];
-
   renderCards();
-  showGameMessage("एक नया पत्ता उठाया गया।");
 }
 
-/* TAKE DISCARD CARD */
+/* =========================================
+   डिस्कार्ड पाइल से पत्ता उठाना
+========================================= */
+
 function takeDiscardCard() {
   if (!discardPile.length) {
-    showGameMessage("डिस्कार्ड पाइल में कोई पत्ता नहीं है।");
+    alert("डिस्कार्ड पाइल में कोई पत्ता नहीं है।");
     return;
   }
 
-  const card = discardPile.pop();
-  myCards.push(card);
-  selectedCards = [];
+  if (myCards.length >= 14) {
+    alert("आपके पास पहले से 14 पत्ते हैं।");
+    return;
+  }
 
+  myCards.push(discardPile.pop());
   renderCards();
-  showGameMessage("ऊपर वाला पत्ता उठा लिया गया।");
 }
 
-/* DISCARD ONE SELECTED CARD */
+/* =========================================
+   चुना हुआ पत्ता डिस्कार्ड करना
+========================================= */
+
 function discardCard() {
   if (selectedCards.length !== 1) {
-    showGameMessage("फेंकने के लिए एक पत्ता चुनें।");
+    alert("डिस्कार्ड करने के लिए एक पत्ता चुनिए।");
     return;
   }
 
   const cardId = selectedCards[0];
-  const index = myCards.findIndex(card => card.id === cardId);
-
-  if (index === -1) {
-    showGameMessage("अपने हाथ का एक पत्ता चुनें।");
-    return;
-  }
-
-  const [card] = myCards.splice(index, 1);
-
-  removeCardFromGroups(card.id);
-  discardPile.push(card);
-  selectedCards = [];
-
-  renderCards();
-  showGameMessage("पत्ता डिस्कार्ड पाइल में रख दिया गया।");
-}
-
-/* DECLARE CHECK */
-function declareGame() {
-  const totalCards = myCards.length +
-    groups.reduce((sum, group) => sum + group.length, 0);
-
-  if (totalCards !== 13) {
-    showGameMessage("घोषणा से पहले अपने 13 पत्तों की जाँच करें।");
-    return;
-  }
-
-  showGameMessage(
-    "आपके 13 पत्ते जाँच के लिए तैयार हैं। पूरी रमी घोषणा-जाँच अभी शामिल नहीं है।"
+  const cardIndex = myCards.findIndex(card =>
+    card.id === cardId
   );
+
+  if (cardIndex === -1) {
+    alert("डिस्कार्ड करने के लिए पत्ता अपने हाथ से चुनिए।");
+    return;
+  }
+
+  const card = myCards.splice(cardIndex, 1)[0];
+  discardPile.push(card);
+
+  selectedCards = [];
+  renderCards();
 }
 
-/* DRAG AND DROP */
+/* =========================================
+   गेम घोषित करना
+========================================= */
+
+function declareGame() {
+  if (myCards.length !== 13) {
+    alert("गेम घोषित करने के लिए आपके हाथ में 13 पत्ते होने चाहिए।");
+    return;
+  }
+
+  alert("आपके पत्ते जाँच के लिए तैयार हैं।");
+}
+
+/* =========================================
+   किसी भी पत्ते को कहीं भी ड्रैग करना
+========================================= */
+
 function startCardDrag(event, cardId) {
   if (event.button !== undefined && event.button !== 0) return;
 
@@ -957,12 +982,10 @@ function startCardDrag(event, cardId) {
 document.addEventListener("pointermove", event => {
   if (!dragState) return;
 
-  const distance = Math.hypot(
-    event.clientX - dragState.startX,
-    event.clientY - dragState.startY
-  );
+  const dx = event.clientX - dragState.startX;
+  const dy = event.clientY - dragState.startY;
 
-  if (distance > 8) {
+  if (Math.abs(dx) > 7 || Math.abs(dy) > 7) {
     dragState.moved = true;
   }
 });
@@ -975,58 +998,117 @@ document.addEventListener("pointerup", event => {
 
   if (!currentDrag.moved) return;
 
-  const target = document.elementFromPoint(
-    event.clientX,
-    event.clientY
-  );
+  const draggedCard = findCard(currentDrag.cardId);
+  if (!draggedCard) return;
 
-  const groupBox = target?.closest(".group-box");
+  const targetCardElement =
+    event.target.closest("[data-card-id]");
 
-  if (!groupBox) return;
+  const targetGroupElement =
+    event.target.closest(".group-box");
 
-  const groupIndex = Number(groupBox.dataset.groupIndex);
-  const cardIndex = myCards.findIndex(
-    card => card.id === currentDrag.cardId
-  );
+  const targetCardId = targetCardElement
+    ? targetCardElement.dataset.cardId
+    : null;
 
-  if (
-    !Number.isInteger(groupIndex) ||
-    !groups[groupIndex] ||
-    cardIndex === -1
-  ) return;
+  // उसी पत्ते पर छोड़ने से कोई बदलाव नहीं होगा।
+  if (targetCardId === currentDrag.cardId) return;
 
-  const [card] = myCards.splice(cardIndex, 1);
+  let destinationGroupIndex = -1;
+  let destinationHandCardId = null;
+  let destinationHandIndex = myCards.length;
 
-  groups[groupIndex].push(card);
-  selectedCards = selectedCards.filter(id => id !== card.id);
+  if (targetCardId) {
+    const targetHandIndex = myCards.findIndex(card =>
+      card.id === targetCardId
+    );
+
+    if (targetHandIndex !== -1) {
+      destinationHandCardId = targetCardId;
+    } else {
+      destinationGroupIndex = groups.findIndex(group =>
+        group.some(card => card.id === targetCardId)
+      );
+    }
+  } else if (targetGroupElement) {
+    destinationGroupIndex = Number(
+      targetGroupElement.dataset.groupIndex
+    );
+  }
+
+  // हाथ में किसी पत्ते के ऊपर छोड़ने पर उसी जगह डालें।
+  if (destinationHandCardId) {
+    destinationHandIndex = myCards.findIndex(card =>
+      card.id === destinationHandCardId
+    );
+  }
+
+  // पहले पत्ता हटाएँ, लेकिन खाली ग्रुप अभी बनाए रखें।
+  removeCardEverywhereKeepGroups(currentDrag.cardId);
+
+  if (destinationGroupIndex >= 0 &&
+      groups[destinationGroupIndex]) {
+
+    const destinationGroup = groups[destinationGroupIndex];
+
+    if (targetCardId) {
+      const insertIndex = destinationGroup.findIndex(card =>
+        card.id === targetCardId
+      );
+
+      if (insertIndex >= 0) {
+        destinationGroup.splice(insertIndex, 0, draggedCard);
+      } else {
+        destinationGroup.push(draggedCard);
+      }
+    } else {
+      destinationGroup.push(draggedCard);
+    }
+
+  } else if (destinationHandCardId) {
+
+    const newIndex = myCards.findIndex(card =>
+      card.id === destinationHandCardId
+    );
+
+    if (newIndex >= 0) {
+      myCards.splice(newIndex, 0, draggedCard);
+    } else {
+      myCards.push(draggedCard);
+    }
+
+  } else {
+    // खाली हाथ वाले क्षेत्र में छोड़ने पर हाथ में जोड़ें।
+    myCards.push(draggedCard);
+  }
+
+  // अब खाली ग्रुप हटाएँ।
+  groups = groups.filter(group => group.length > 0);
+
+  selectedCards = [];
+  renderCards();
 
   suppressCardClick = true;
-  renderCards();
-  showGameMessage("पत्ता ग्रुप में जोड़ दिया गया।");
-
   setTimeout(() => {
     suppressCardClick = false;
-  }, 300);
+  }, 250);
 });
 
-/* GAME BUTTONS */
+/* =========================================
+   सभी बटन
+========================================= */
+
 $("makeGroupBtn").addEventListener("click", moveCardsIntoGroup);
 $("sortBtn").addEventListener("click", sortCards);
-
 $("drawBtn").addEventListener("click", drawCard);
 $("tableDrawBtn").addEventListener("click", drawCard);
-
 $("tableDiscardBtn").addEventListener("click", takeDiscardCard);
-
 $("discardBtn").addEventListener("click", discardCard);
 $("declareBtn").addEventListener("click", declareGame);
-
-/* BACK TO DASHBOARD */
 $("exitGameBtn").addEventListener("click", () => {
   showOnly("dashboardBox");
 });
 
-/* INITIAL SCREEN */
 showOnly("loginBox");
 
 </script>
