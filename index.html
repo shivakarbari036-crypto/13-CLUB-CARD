@@ -433,7 +433,6 @@ h1,h2,h3{color:var(--gold);text-align:center}
 
  <div id="deckArea" class="info"></div>
  <div id="discardArea" class="info"></div>
- <div id="gameMessage" class="status"></div>
 
  <div class="game-options">
   <button id="exitGameBtn" type="button">BACK</button>
@@ -710,14 +709,9 @@ function startCardsGame() {
 
   renderCards();
   renderGameInfo();
-  showGameMessage("आपके 13 पत्ते बाँट दिए गए हैं।");
 }
 
-function showGameMessage(message) {
-  const box = $("gameMessage");
-  if (box) box.textContent = message;
-}
-
+/* TABLE COUNTS */
 function renderGameInfo() {
   $("deckCount").textContent = gameDeck.length;
 
@@ -814,27 +808,11 @@ function toggleCardSelection(cardId) {
   renderCards();
 }
 
-/* अगला हिस्सा तीसरे भाग में जारी रहेगा */
+/* तीसरा हिस्सा यहाँ से जारी होगा */
 
 /* =========================================
-   कार्ड को हाथ और किसी भी ग्रुप में ले जाना
+   CARD GROUP MANAGEMENT
 ========================================= */
-
-function removeCardFromGroups(cardId) {
-  groups = groups
-    .map(group => group.filter(card => card.id !== cardId))
-    .filter(group => group.length > 0);
-}
-
-function removeCardEverywhereKeepGroups(cardId) {
-  myCards = myCards.filter(card => card.id !== cardId);
-
-  // खाली ग्रुप अभी नहीं हटाएँगे,
-  // ताकि ड्रैग के दौरान ग्रुप का इंडेक्स न बदले।
-  groups = groups.map(group =>
-    group.filter(card => card.id !== cardId)
-  );
-}
 
 function moveCardsIntoGroup() {
   if (!selectedCards.length) {
@@ -843,13 +821,10 @@ function moveCardsIntoGroup() {
   }
 
   const chosen = selectedCards
-    .map(cardId => findCard(cardId))
+    .map(id => findCard(id))
     .filter(Boolean);
 
-  if (!chosen.length) {
-    alert("चुने हुए पत्ते नहीं मिले।");
-    return;
-  }
+  if (!chosen.length) return;
 
   const chosenIds = chosen.map(card => card.id);
 
@@ -869,24 +844,43 @@ function moveCardsIntoGroup() {
 }
 
 /* =========================================
-   पत्तों को क्रम में लगाना
+   REMOVE CARD WITHOUT CHANGING GROUP INDEX
+========================================= */
+
+function removeCardEverywhereKeepGroups(cardId) {
+  myCards = myCards.filter(card => card.id !== cardId);
+
+  groups = groups.map(group =>
+    group.filter(card => card.id !== cardId)
+  );
+}
+
+/* =========================================
+   SORT CARDS
 ========================================= */
 
 function sortCards() {
-  myCards.sort((a, b) => {
-    const suits = ["♠", "♥", "♦", "♣"];
-    const suitA = suits.indexOf(a.suit);
-    const suitB = suits.indexOf(b.suit);
+  const suitOrder = ["♠", "♥", "♦", "♣"];
+  const rankOrder = [
+    "A", "2", "3", "4", "5", "6", "7",
+    "8", "9", "10", "J", "Q", "K"
+  ];
 
-    if (suitA !== suitB) return suitA - suitB;
-    return (a.value || 0) - (b.value || 0);
+  myCards.sort((a, b) => {
+    const suitDifference =
+      suitOrder.indexOf(a.suit) - suitOrder.indexOf(b.suit);
+
+    if (suitDifference !== 0) return suitDifference;
+
+    return rankOrder.indexOf(a.rank) -
+      rankOrder.indexOf(b.rank);
   });
 
   renderCards();
 }
 
 /* =========================================
-   डेक से पत्ता उठाना
+   DRAW CARD
 ========================================= */
 
 function drawCard() {
@@ -900,13 +894,12 @@ function drawCard() {
     return;
   }
 
-  const card = gameDeck.pop();
-  myCards.push(card);
+  myCards.push(gameDeck.pop());
   renderCards();
 }
 
 /* =========================================
-   डिस्कार्ड पाइल से पत्ता उठाना
+   TAKE DISCARD CARD
 ========================================= */
 
 function takeDiscardCard() {
@@ -925,7 +918,7 @@ function takeDiscardCard() {
 }
 
 /* =========================================
-   चुना हुआ पत्ता डिस्कार्ड करना
+   DISCARD CARD
 ========================================= */
 
 function discardCard() {
@@ -944,15 +937,14 @@ function discardCard() {
     return;
   }
 
-  const card = myCards.splice(cardIndex, 1)[0];
-  discardPile.push(card);
+  discardPile.push(myCards.splice(cardIndex, 1)[0]);
 
   selectedCards = [];
   renderCards();
 }
 
 /* =========================================
-   गेम घोषित करना
+   DECLARE GAME
 ========================================= */
 
 function declareGame() {
@@ -965,19 +957,25 @@ function declareGame() {
 }
 
 /* =========================================
-   किसी भी पत्ते को कहीं भी ड्रैग करना
+   START DRAG
 ========================================= */
 
 function startCardDrag(event, cardId) {
   if (event.button !== undefined && event.button !== 0) return;
 
+  event.preventDefault();
+
   dragState = {
-    cardId,
+    cardId: cardId,
     startX: event.clientX,
     startY: event.clientY,
     moved: false
   };
 }
+
+/* =========================================
+   TRACK DRAG MOVEMENT
+========================================= */
 
 document.addEventListener("pointermove", event => {
   if (!dragState) return;
@@ -990,6 +988,10 @@ document.addEventListener("pointermove", event => {
   }
 });
 
+/* =========================================
+   FIND REAL DROP LOCATION
+========================================= */
+
 document.addEventListener("pointerup", event => {
   if (!dragState) return;
 
@@ -1001,54 +1003,67 @@ document.addEventListener("pointerup", event => {
   const draggedCard = findCard(currentDrag.cardId);
   if (!draggedCard) return;
 
-  const targetCardElement =
-    event.target.closest("[data-card-id]");
+  // मोबाइल पर pointerup का target कभी गलत हो सकता है।
+  // इसलिए स्क्रीन के वास्तविक स्थान से element खोजें।
+  const targetElement = document.elementFromPoint(
+    event.clientX,
+    event.clientY
+  );
 
-  const targetGroupElement =
-    event.target.closest(".group-box");
+  const targetCardElement = targetElement
+    ? targetElement.closest("[data-card-id]")
+    : null;
+
+  const targetGroupElement = targetElement
+    ? targetElement.closest(".group-box")
+    : null;
 
   const targetCardId = targetCardElement
     ? targetCardElement.dataset.cardId
     : null;
 
-  // उसी पत्ते पर छोड़ने से कोई बदलाव नहीं होगा।
   if (targetCardId === currentDrag.cardId) return;
 
   let destinationGroupIndex = -1;
   let destinationHandCardId = null;
-  let destinationHandIndex = myCards.length;
 
+  // ग्रुप के किसी कार्ड पर छोड़ा गया।
   if (targetCardId) {
-    const targetHandIndex = myCards.findIndex(card =>
+    const handTargetIndex = myCards.findIndex(card =>
       card.id === targetCardId
     );
 
-    if (targetHandIndex !== -1) {
+    if (handTargetIndex >= 0) {
       destinationHandCardId = targetCardId;
     } else {
       destinationGroupIndex = groups.findIndex(group =>
         group.some(card => card.id === targetCardId)
       );
     }
-  } else if (targetGroupElement) {
+  }
+
+  // ग्रुप के खाली हिस्से पर छोड़ा गया।
+  else if (targetGroupElement) {
     destinationGroupIndex = Number(
       targetGroupElement.dataset.groupIndex
     );
   }
 
-  // हाथ में किसी पत्ते के ऊपर छोड़ने पर उसी जगह डालें।
-  if (destinationHandCardId) {
-    destinationHandIndex = myCards.findIndex(card =>
-      card.id === destinationHandCardId
-    );
-  }
+  // हाथ में किसी कार्ड पर छोड़ने के लिए पहले उसका index रखें।
+  const handInsertIndex = destinationHandCardId
+    ? myCards.findIndex(card =>
+        card.id === destinationHandCardId
+      )
+    : -1;
 
-  // पहले पत्ता हटाएँ, लेकिन खाली ग्रुप अभी बनाए रखें।
+  // कार्ड हटाएँ, लेकिन खाली ग्रुप अभी न हटाएँ।
   removeCardEverywhereKeepGroups(currentDrag.cardId);
 
-  if (destinationGroupIndex >= 0 &&
-      groups[destinationGroupIndex]) {
-
+  // दूसरे ग्रुप या उसी ग्रुप में कार्ड डालें।
+  if (
+    destinationGroupIndex >= 0 &&
+    groups[destinationGroupIndex]
+  ) {
     const destinationGroup = groups[destinationGroupIndex];
 
     if (targetCardId) {
@@ -1064,21 +1079,20 @@ document.addEventListener("pointerup", event => {
     } else {
       destinationGroup.push(draggedCard);
     }
+  }
 
-  } else if (destinationHandCardId) {
-
-    const newIndex = myCards.findIndex(card =>
-      card.id === destinationHandCardId
+  // हाथ के कार्ड के पास छोड़ने पर उसके पहले डालें।
+  else if (destinationHandCardId) {
+    const safeIndex = Math.max(
+      0,
+      Math.min(handInsertIndex, myCards.length)
     );
 
-    if (newIndex >= 0) {
-      myCards.splice(newIndex, 0, draggedCard);
-    } else {
-      myCards.push(draggedCard);
-    }
+    myCards.splice(safeIndex, 0, draggedCard);
+  }
 
-  } else {
-    // खाली हाथ वाले क्षेत्र में छोड़ने पर हाथ में जोड़ें।
+  // हाथ के खाली हिस्से या अन्य खाली जगह पर छोड़ने पर हाथ में डालें।
+  else {
     myCards.push(draggedCard);
   }
 
@@ -1089,13 +1103,19 @@ document.addEventListener("pointerup", event => {
   renderCards();
 
   suppressCardClick = true;
+
   setTimeout(() => {
     suppressCardClick = false;
-  }, 250);
+  }, 300);
+});
+
+/* CANCEL DRAG SAFELY */
+document.addEventListener("pointercancel", () => {
+  dragState = null;
 });
 
 /* =========================================
-   सभी बटन
+   BUTTON EVENTS
 ========================================= */
 
 $("makeGroupBtn").addEventListener("click", moveCardsIntoGroup);
@@ -1105,6 +1125,7 @@ $("tableDrawBtn").addEventListener("click", drawCard);
 $("tableDiscardBtn").addEventListener("click", takeDiscardCard);
 $("discardBtn").addEventListener("click", discardCard);
 $("declareBtn").addEventListener("click", declareGame);
+
 $("exitGameBtn").addEventListener("click", () => {
   showOnly("dashboardBox");
 });
