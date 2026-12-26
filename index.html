@@ -95,8 +95,6 @@ h1,h2,h3{color:var(--gold);text-align:center}
  width:100%;max-width:1000px;
  margin:0 auto;padding:5px;border-radius:12px;overflow:hidden;
 }
-
-/* गेम के ऊपर का नाम और हिंदी टेक्स्ट छिपाया गया */
 .game-active #gameBox > h2,
 .game-active #gameBox > #gameInfo,
 .game-active #gameBox > .gold-line{
@@ -120,8 +118,6 @@ h1,h2,h3{color:var(--gold);text-align:center}
  display:flex;justify-content:space-around;align-items:flex-start;
  gap:3px;z-index:3;
 }
-
-/* खिलाड़ियों के बड़े बॉक्स हटाकर सिर्फ गोल अवतार रखा */
 .table-seat{
  flex:1 1 0;min-width:0;max-width:125px;
  padding:2px 1px;border:none;border-radius:0;
@@ -190,69 +186,79 @@ h1,h2,h3{color:var(--gold);text-align:center}
  color:#172019;font-size:10px;
 }
 
-/* ग्रुप एक ही लाइन में रहेंगे */
-#groupArea{
- position:absolute;left:12px;right:12px;
- top:62%;bottom:100px;
- display:flex;flex-wrap:nowrap;
- align-content:center;justify-content:flex-start;
- align-items:center;gap:10px;
- overflow-x:auto;overflow-y:hidden;
- padding:3px;z-index:3;
-}
-.group-box{
- display:flex;align-items:center;justify-content:center;
- flex-wrap:nowrap;flex:0 0 auto;gap:4px;max-width:100%;
- padding:4px 6px;border:1px dashed var(--gold);
- border-radius:7px;color:#fff2c8;
- font-size:9px;background:#0d3020;box-shadow:0 2px 5px #0006;
-}
-.group-box strong{color:var(--gold);font-size:8px;white-space:nowrap}
-.group-card{
- display:inline-flex;align-items:center;justify-content:center;
- min-width:22px;height:27px;padding:2px 4px;
- border:1px solid #e6d8b5;border-radius:4px;
- background:#fffdf4;color:#172019;font-size:9px;font-weight:bold;
-}
-.table-cards-title{
- position:absolute;bottom:47px;left:0;right:0;
- text-align:center;color:#f3df9b;
- font-size:8px;font-weight:bold;
-}
-
-/* आपके 13 पत्ते बीच में, एक-दूसरे पर चढ़े हुए */
+/* सभी कार्ड और ग्रुप एक ही लाइन में */
 #playerCards{
  position:absolute;bottom:4px;left:50%;
  transform:translateX(-50%);
- width:96%;max-width:520px;
+ width:98%;max-width:700px;
  display:flex;flex-wrap:nowrap;align-items:center;
  justify-content:center;gap:0;
- overflow:visible;padding:5px 2px;
+ overflow-x:auto;overflow-y:visible;
+ padding:10px 5px 5px;
  border:none;border-radius:0;
  background:transparent;z-index:4;
+ scrollbar-width:none;
+ -webkit-overflow-scrolling:touch;
 }
+#playerCards::-webkit-scrollbar{display:none}
+
+/* सामान्य पत्ते */
 .demo-card{
  position:relative;
- flex:0 0 clamp(29px,8vw,39px);
- width:clamp(29px,8vw,39px);
- min-width:clamp(29px,8vw,39px);
- height:48px;padding:2px 1px;margin:0 0 0 -12px;
+ flex:0 0 clamp(34px,10vw,43px);
+ width:clamp(34px,10vw,43px);
+ min-width:clamp(34px,10vw,43px);
+ height:58px;padding:3px 2px;margin:0 0 0 -9px;
  border:1px solid #e6d8b5;border-radius:5px;
  background:linear-gradient(145deg,#fffdf4,#e9e1ce);
  color:#172019;display:flex;flex-direction:column;
  align-items:center;justify-content:center;
- gap:2px;font-size:10px;box-shadow:0 2px 5px #0007;
+ gap:3px;font-size:13px;box-shadow:0 2px 5px #0007;
  cursor:pointer;
 }
 .demo-card:first-child{margin-left:0}
 .demo-card.red{color:#c32626}
+.demo-card strong{font-size:16px}
 .demo-card.selected{
  transform:translateY(-9px);
  border:2px solid #f4c84f;
  box-shadow:0 0 8px #f4c84f;
  z-index:20;
 }
- #gameBox h3{font-size:11px;margin:3px 0}
+
+/* ग्रुप उसी लाइन में, ग्रुपों के बीच खाली जगह */
+.group-box{
+ display:flex;align-items:center;justify-content:center;
+ flex-wrap:nowrap;flex:0 0 auto;
+ gap:0;margin-left:15px;
+ padding:0;border:0;
+ background:transparent;box-shadow:none;
+}
+.group-box:first-child{margin-left:0}
+.group-card{
+ position:relative;flex:0 0 clamp(34px,10vw,43px);
+ width:clamp(34px,10vw,43px);
+ min-width:clamp(34px,10vw,43px);
+ height:58px;padding:3px 2px;
+ margin-left:-9px;
+ border:1px solid #e6d8b5;border-radius:5px;
+ background:linear-gradient(145deg,#fffdf4,#e9e1ce);
+ color:#172019;font-size:13px;font-weight:bold;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ box-shadow:0 2px 5px #0007;
+}
+.group-card:first-child{margin-left:0}
+.group-card.red{color:#c32626}
+.group-card strong{font-size:16px}
+
+.table-cards-title{
+ position:absolute;bottom:70px;left:0;right:0;
+ text-align:center;color:#f3df9b;
+ font-size:8px;font-weight:bold;
+}
+
+#gameBox h3{font-size:11px;margin:3px 0}
 .game-options{
  display:flex;flex-wrap:nowrap;gap:3px;width:100%;
  overflow-x:auto;padding:4px 1px 6px;
@@ -267,6 +273,7 @@ h1,h2,h3{color:var(--gold);text-align:center}
  display:block;width:auto;min-width:65px;
  margin:4px 0 0 auto;padding:5px 12px;font-size:10px;
 }
+
 @media(max-width:380px){
  .game-active .wrap{padding:2px}
  .game-active #gameBox{padding:3px}
@@ -282,15 +289,17 @@ h1,h2,h3{color:var(--gold);text-align:center}
  .table-stack::before,.table-stack::after{
   width:39px;height:53px;
  }
- .demo-card{
-  flex-basis:clamp(27px,7.6vw,33px);
-  width:clamp(27px,7.6vw,33px);
-  min-width:clamp(27px,7.6vw,33px);
-  height:43px;margin-left:-11px;font-size:9px;
+ .demo-card,.group-card{
+  flex-basis:clamp(32px,9.5vw,38px);
+  width:clamp(32px,9.5vw,38px);
+  min-width:clamp(32px,9.5vw,38px);
+  height:54px;font-size:12px;
  }
+ .demo-card{margin-left:-8px}
  .demo-card:first-child{margin-left:0}
- .group-box{gap:3px;padding:3px 4px}
- .group-card{height:24px;min-width:20px;font-size:8px}
+ .group-card{margin-left:-8px}
+ .group-card:first-child{margin-left:0}
+ .group-box{margin-left:13px}
  .game-options button{font-size:8px;padding:8px 3px}
 }
 @media(max-height:430px) and (orientation:landscape){
@@ -302,9 +311,8 @@ h1,h2,h3{color:var(--gold);text-align:center}
  }
  .table-center{top:43%}
  .you-seat{bottom:82px}
- .table-cards-title{bottom:45px}
- #groupArea{bottom:95px;top:62%}
- .demo-card{height:39px}
+ .table-cards-title{bottom:66px}
+ .demo-card,.group-card{height:43px}
  .game-options{padding:2px 0}
  .game-options button{padding:6px 3px}
  #exitGameBtn{padding:4px 10px;margin-top:1px}
@@ -410,7 +418,6 @@ h1,h2,h3{color:var(--gold);text-align:center}
 
   <div class="you-seat"><div class="player-avatar">👤</div><strong>YOU</strong></div>
   <div class="table-cards-title">YOUR CARDS</div>
-  <div id="groupArea"></div>
   <div id="playerCards"></div>
  </div>
 
@@ -429,7 +436,7 @@ h1,h2,h3{color:var(--gold);text-align:center}
 </section>
 
 <script type="module">
- import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 
 import {
  getAuth,
@@ -672,9 +679,8 @@ function openGame(mode) {
 
  showOnly("gameBox");
  startCardsGame();
-}
-
-// ==================================
+  }
+ // ==================================
 // 13 CARDS CLUB - CARD GAME LOGIC
 // ==================================
 
@@ -728,9 +734,6 @@ function startCardsGame() {
  selectedCards = [];
  cardGroups = [];
 
- const groupArea = document.getElementById("groupArea");
- if (groupArea) groupArea.innerHTML = "";
-
  for (let i = 0; i < 13; i++) {
   myCards.push(gameDeck.pop());
  }
@@ -748,7 +751,63 @@ function renderCards() {
 
  area.innerHTML = "";
 
+ // कार्ड और ग्रुप को एक ही लाइन में दिखाना
+ const groupedIds = new Set();
+
+ cardGroups.forEach(group => {
+  group.forEach(card => groupedIds.add(card.id));
+ });
+
+ const items = [];
+
  myCards.forEach((card, index) => {
+  if (!groupedIds.has(card.id)) {
+   items.push({
+    type: "card",
+    card,
+    index
+   });
+  }
+ });
+
+ cardGroups.forEach(group => {
+  items.push({
+   type: "group",
+   group
+  });
+ });
+
+ // पहले बचे हुए कार्ड और फिर बने हुए ग्रुप
+ items.forEach(item => {
+  if (item.type === "group") {
+   const groupBox = document.createElement("div");
+   groupBox.className = "group-box";
+
+   item.group.forEach(card => {
+    const cardElement = document.createElement("div");
+    cardElement.className = "group-card";
+
+    if (card.suit === "♥" || card.suit === "♦") {
+     cardElement.classList.add("red");
+    }
+
+    if (card.joker) {
+     cardElement.innerHTML = `<div>★</div><strong>JOKER</strong>`;
+    } else {
+     cardElement.innerHTML =
+      `<div>${card.rank}</div><strong>${card.suit}</strong>`;
+    }
+
+    groupBox.appendChild(cardElement);
+   });
+
+   area.appendChild(groupBox);
+   return;
+  }
+
+  const card = item.card;
+  const index = item.index;
+
   const cardElement = document.createElement("div");
   cardElement.className = "demo-card";
 
@@ -895,27 +954,9 @@ function makeGroup() {
 
  cardGroups.push(group);
 
- const groupArea = document.getElementById("groupArea");
-
- if (groupArea) {
-  const groupBox = document.createElement("div");
-  groupBox.className = "group-box";
-
-  group.forEach(card => {
-   const cardElement = document.createElement("span");
-   cardElement.className = "group-card";
-   cardElement.textContent = card.joker
-    ? "★"
-    : card.rank + card.suit;
-   groupBox.appendChild(cardElement);
-  });
-
-  groupArea.appendChild(groupBox);
- }
-
  selectedCards = [];
  renderCards();
- showGameMessage("आपका कार्ड ग्रुप बनाया गया।");
+ showGameMessage("आपका कार्ड ग्रुप उसी लाइन में बन गया।");
 }
 
 function declareGame() {
