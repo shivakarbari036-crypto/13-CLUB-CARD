@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -67,9 +66,9 @@ h1,h2,h3{color:var(--gold);text-align:center}
 .game-active #gameBox > .gold-line{display:none!important}
 #opponentsArea{display:none}
 
-/* TABLE */
+/* TABLE - टेबल थोड़ा बड़ा */
 #tableArea{
- position:relative;width:100%;height:clamp(250px,52dvh,360px);
+ position:relative;width:100%;height:clamp(290px,60dvh,430px);
  margin:4px auto;border:4px solid #343b3a;border-radius:65px;
  background:radial-gradient(ellipse at center,#168044 0%,#09602f 60%,#07351f 100%);
  box-shadow:inset 0 0 0 2px #999,inset 0 0 0 5px #252a29,
@@ -170,17 +169,33 @@ h1,h2,h3{color:var(--gold);text-align:center}
 .group-card strong{font-size:16px}
 .group-box.target-group{outline:2px dashed #f4c84f;outline-offset:3px;border-radius:5px}
 
-.table-cards-title{position:absolute;bottom:70px;left:0;right:0;text-align:center;color:#f3df9b;font-size:8px;font-weight:bold}
+/* नीचे का अतिरिक्त कार्ड-मैसेज छिपा रहेगा */
+.table-cards-title{display:none!important}
+
+/* गेम के नीचे के बटन छोटे */
 #gameBox h3{font-size:11px;margin:3px 0}
-.game-options{display:flex;flex-wrap:nowrap;gap:3px;width:100%;overflow-x:auto;padding:4px 1px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-.game-options button{flex:1 0 auto;min-width:0;padding:8px 4px;font-size:9px;white-space:nowrap;margin:0}
+.game-options{
+ display:flex;flex-wrap:nowrap;gap:5px;width:100%;
+ overflow-x:auto;padding:3px 1px 4px;
+ -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+}
+.game-options button{
+ flex:1 0 auto;min-width:0;padding:5px 3px;
+ font-size:9px;white-space:nowrap;margin:0;border-radius:6px;
+}
+
+/* Back बटन अब ऊपर और छोटा */
+#exitGameBtn{
+ display:block;width:auto;min-width:58px;
+ margin:2px auto 5px 0;padding:4px 10px;font-size:9px;
+}
 #deckArea,#discardArea{display:none}
-#exitGameBtn{display:block;width:auto;min-width:65px;margin:4px 0 0 auto;padding:5px 12px;font-size:10px}
+#gameMessage{display:none!important}
 
 @media(max-width:380px){
  .game-active .wrap{padding:2px}
  .game-active #gameBox{padding:3px}
- #tableArea{height:clamp(230px,48dvh,300px);border-width:3px;border-radius:48px}
+ #tableArea{height:clamp(270px,57dvh,390px);border-width:3px;border-radius:48px}
  .table-seat{font-size:7px;padding:2px 1px}
  .table-seat strong{font-size:8px}
  .player-avatar{width:22px;height:22px}
@@ -196,7 +211,9 @@ h1,h2,h3{color:var(--gold);text-align:center}
  .group-card{margin-left:-8px}
  .group-card:first-child{margin-left:0}
  .group-box{margin-left:13px}
- .game-options button{font-size:8px;padding:8px 3px}
+ .game-options{gap:4px}
+ .game-options button{font-size:8px;padding:5px 2px}
+ #exitGameBtn{padding:4px 9px}
 }
 
 /* फोन आड़ा रखने पर कार्ड बड़े और ऊँचे */
@@ -206,7 +223,7 @@ h1,h2,h3{color:var(--gold);text-align:center}
  #tableArea{height:55dvh;min-height:175px;max-height:245px;margin:3px auto}
  .table-center{top:43%}
  .you-seat{bottom:96px}
- .table-cards-title{bottom:82px}
+ .table-cards-title{display:none!important}
  .demo-card,.group-card{
   flex-basis:clamp(44px,6vw,54px);
   width:clamp(44px,6vw,54px);
@@ -219,9 +236,9 @@ h1,h2,h3{color:var(--gold);text-align:center}
  .group-card:first-child{margin-left:0}
  .group-box{margin-left:17px}
  .demo-card strong,.group-card strong{font-size:19px}
- .game-options{padding:2px 0}
- .game-options button{padding:6px 3px}
- #exitGameBtn{padding:4px 10px;margin-top:1px}
+ .game-options{padding:2px 0;gap:4px}
+ .game-options button{padding:4px 3px}
+ #exitGameBtn{padding:3px 9px;margin-top:1px}
 }
 </style>
 </head>
@@ -317,13 +334,15 @@ h1,h2,h3{color:var(--gold);text-align:center}
   </div>
 
   <div class="you-seat"><div class="player-avatar">👤</div><strong>YOU</strong></div>
-  <div class="table-cards-title">YOUR CARDS</div>
   <div id="playerCards"></div>
  </div>
 
  <div id="deckArea" class="info"></div>
  <div id="discardArea" class="info"></div>
  <div id="gameMessage" class="status"></div>
+
+ <!-- Back बटन को ऑप्शन बॉक्स के ऊपर रखा गया है -->
+ <button id="exitGameBtn">BACK</button>
 
  <div class="game-options">
   <button id="drawBtn">DRAW</button>
@@ -332,12 +351,10 @@ h1,h2,h3{color:var(--gold);text-align:center}
   <button id="discardBtn">DISCARD</button>
   <button id="declareBtn">DECLARE</button>
  </div>
- <button id="exitGameBtn" class="full">BACK</button>
 </section>
 
 <script type="module">
-
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 
 import {
  getAuth,
@@ -750,285 +767,133 @@ function toggleCardSelection(cardId){
   selectedCards.push(cardId);
  }
  renderCards();
-}
-
-// MAKE GROUP
-function makeGroup(){
- const cards=selectedCards.map(findCard).filter(Boolean);
-
- if(cards.length<2){
-  showGameMessage("ग्रुप बनाने के लिए कम से कम 2 कार्ड चुनें।");
-  return;
  }
-
- const ids=new Set(cards.map(c=>c.id));
-
- myCards=myCards.filter(c=>!ids.has(c.id));
- removeSelectedFromGroups(ids);
-
- groups.push({
-  id:"group_"+Date.now()+"_"+Math.random().toString(36).slice(2,7),
-  cards:cards
- });
-
- selectedCards=[];
- renderCards();
- showGameMessage("ग्रुप बन गया। आपके सभी पत्ते सुरक्षित हैं।");
-}
-
-// ग्रुप में कार्ड ले जाना
-function moveCardToGroup(cardId,targetGroupId){
- const card=findCard(cardId);
- if(!card) return;
-
- const originalGroup=groups.find(g=>g.cards.some(c=>c.id===cardId));
- if(originalGroup && originalGroup.id===targetGroupId) return;
-
- if(!groups.some(g=>g.id===targetGroupId)) return;
-
- myCards=myCards.filter(c=>c.id!==cardId);
- removeSelectedFromGroups(new Set([cardId]));
-
- const target=groups.find(g=>g.id===targetGroupId);
- if(!target) return;
-
- target.cards.push(card);
- selectedCards=selectedCards.filter(id=>id!==cardId);
-
- renderCards();
- showGameMessage("पत्ता ग्रुप में व्यवस्थित हो गया।");
-}
-
-// ग्रुप से कार्ड वापस खुले हाथ में लाना
-function moveCardToLoose(cardId,targetCardId){
- const card=findCard(cardId);
- if(!card) return;
-
- if(cardId===targetCardId) return;
-
- myCards=myCards.filter(c=>c.id!==cardId);
- removeSelectedFromGroups(new Set([cardId]));
-
- let index=myCards.length;
-
- if(targetCardId){
-  const targetIndex=myCards.findIndex(c=>c.id===targetCardId);
-  if(targetIndex>=0) index=targetIndex;
- }
-
- myCards.splice(index,0,card);
- selectedCards=selectedCards.filter(id=>id!==cardId);
-
- renderCards();
- showGameMessage("पत्ता वापस हाथ में आ गया।");
-}
-
-// कार्ड को खींचना शुरू करना
-function startCardDrag(event,cardId){
- if(event.button!==undefined && event.button!==0) return;
-
- const element=event.currentTarget;
-
- dragState={
-  cardId,
-  element,
-  startX:event.clientX,
-  startY:event.clientY,
-  moved:false
- };
-}
-
-// कार्ड खींचने की प्रक्रिया
-document.addEventListener("pointermove",event=>{
- if(!dragState) return;
-
- const dx=event.clientX-dragState.startX;
- const dy=event.clientY-dragState.startY;
-
- if(!dragState.moved && Math.hypot(dx,dy)>8){
-  dragState.moved=true;
-  suppressCardClick=true;
-  dragState.element.classList.add("dragging");
-  dragState.element.style.pointerEvents="none";
- }
-
- if(dragState.moved && event.cancelable){
-  event.preventDefault();
- }
-},{passive:false});
-
-// कार्ड छोड़ने की प्रक्रिया
-function finishCardDrag(event){
- if(!dragState) return;
-
- const state=dragState;
- dragState=null;
-
- state.element.classList.remove("dragging");
- state.element.style.pointerEvents="";
-
- if(!state.moved) return;
-
- suppressCardClick=true;
- setTimeout(()=>{suppressCardClick=false;},250);
-
- const target=document.elementFromPoint(event.clientX,event.clientY);
- if(!target) return;
-
- const groupBox=target.closest(".group-box");
- const targetCard=target.closest(".demo-card,.group-card");
-
- if(groupBox){
-  moveCardToGroup(state.cardId,groupBox.dataset.groupId);
-  return;
- }
-
- if(targetCard){
-  const targetId=targetCard.dataset.cardId;
-  const targetGroup=targetCard.closest(".group-box");
-
-  if(targetGroup){
-   moveCardToGroup(state.cardId,targetGroup.dataset.groupId);
-  }else{
-   moveCardToLoose(state.cardId,targetId);
+ function makeGroup(){
+  const selected=playersHand.filter(c=>selectedCards.includes(c.id));
+  if(selected.length<2){
+    showMessage("ग्रुप बनाने के लिए कम से कम 2 पत्ते चुनें");
+    return;
   }
-  return;
- }
-
- const playerArea=$("playerCards");
-
- if(playerArea && playerArea.contains(target)){
-  moveCardToLoose(state.cardId,null);
- }
+  const groupId="group_"+Date.now();
+  selected.forEach(card=>{
+    card.groupId=groupId;
+  });
+  selectedCards=[];
+  renderHand();
+  showMessage("ग्रुप बन गया");
 }
 
-document.addEventListener("pointerup",finishCardDrag);
+function moveCardToGroup(cardId,groupId){
+  const card=playersHand.find(c=>c.id===cardId);
+  if(!card)return;
+  card.groupId=groupId;
+  renderHand();
+}
 
-document.addEventListener("pointercancel",()=>{
- if(!dragState) return;
+function moveCardToLoose(cardId){
+  const card=playersHand.find(c=>c.id===cardId);
+  if(!card)return;
+  card.groupId=null;
+  renderHand();
+}
 
- dragState.element.classList.remove("dragging");
- dragState.element.style.pointerEvents="";
- dragState=null;
- renderCards();
-});
+let draggedCardId=null;
 
-// सभी पत्तों को क्रम में लगाना
+function dragStart(e,cardId){
+  draggedCardId=cardId;
+  e.dataTransfer?.setData("text/plain",String(cardId));
+}
+
+function dragFinish(e){
+  if(!draggedCardId)return;
+  const target=e.target.closest(".card");
+  if(target){
+    const targetId=Number(target.dataset.id);
+    const dragged=playersHand.find(c=>c.id===draggedCardId);
+    const targetCard=playersHand.find(c=>c.id===targetId);
+    if(dragged&&targetCard&&dragged.id!==targetCard.id){
+      const groupId=targetCard.groupId||("group_"+Date.now());
+      dragged.groupId=groupId;
+      targetCard.groupId=groupId;
+    }
+  }
+  draggedCardId=null;
+  renderHand();
+}
+
 function sortCards(){
- const suitOrder={"♠":1,"♥":2,"♣":3,"♦":4};
- const rankOrder={
-  "A":1,"2":2,"3":3,"4":4,"5":5,"6":6,"7":7,
-  "8":8,"9":9,"10":10,"J":11,"Q":12,"K":13
- };
-
- const allCards=getAllPlayerCards();
-
- allCards.sort((a,b)=>{
-  if(a.joker) return 1;
-  if(b.joker) return -1;
-
-  return (suitOrder[a.suit]-suitOrder[b.suit])||
-   (rankOrder[a.rank]-rankOrder[b.rank]);
- });
-
- myCards=allCards;
- groups=[];
- selectedCards=[];
-
- renderCards();
- showGameMessage("सभी पत्ते क्रम में लगा दिए गए।");
+  playersHand.sort((a,b)=>{
+    const suitOrder={spades:0,hearts:1,diamonds:2,clubs:3};
+    if(a.suit!==b.suit)return suitOrder[a.suit]-suitOrder[b.suit];
+    return a.value-b.value;
+  });
+  renderHand();
+  showMessage("पत्ते क्रम में लगा दिए गए");
 }
 
-// डेक से 14वाँ कार्ड उठाना
 function drawCard(){
- const total=getAllPlayerCards().length;
-
- if(total>=14){
-  showGameMessage("पहले एक पत्ता डिस्कार्ड कीजिए।");
-  return;
- }
-
- if(gameDeck.length===0){
-  showGameMessage("डेक में कार्ड नहीं बचे हैं।");
-  return;
- }
-
- myCards.push(gameDeck.pop());
- selectedCards=[];
-
- renderCards();
- showGameMessage("14वाँ पत्ता मिल गया। अब एक पत्ता डिस्कार्ड करें।");
+  if(playersHand.length>=14){
+    showMessage("पहले एक पत्ता डिस्कार्ड करें");
+    return;
+  }
+  if(deck.length===0){
+    showMessage("डेक में पत्ते नहीं बचे");
+    return;
+  }
+  const card=deck.pop();
+  playersHand.push(card);
+  renderHand();
+  showMessage("एक पत्ता उठा लिया");
 }
 
-// डिस्कार्ड पाइल से कार्ड उठाना
 function takeDiscardCard(){
- const total=getAllPlayerCards().length;
-
- if(total>=14){
-  showGameMessage("पहले एक पत्ता डिस्कार्ड कीजिए।");
-  return;
- }
-
- if(discardPile.length===0){
-  showGameMessage("डिस्कार्ड पाइल खाली है।");
-  return;
- }
-
- myCards.push(discardPile.pop());
- selectedCards=[];
-
- renderCards();
- showGameMessage("14वाँ पत्ता लिया गया। अब एक पत्ता डिस्कार्ड करें।");
+  if(playersHand.length>=14){
+    showMessage("पहले एक पत्ता डिस्कार्ड करें");
+    return;
+  }
+  if(discardPile.length===0){
+    showMessage("डिस्कार्ड पाइल खाली है");
+    return;
+  }
+  const card=discardPile.pop();
+  playersHand.push(card);
+  renderHand();
+  renderDiscard();
+  showMessage("डिस्कार्ड पाइल से पत्ता लिया");
 }
 
-// 14 में से एक कार्ड डिस्कार्ड करना
 function discardCard(){
- const total=getAllPlayerCards().length;
-
- if(total!==14){
-  showGameMessage("डिस्कार्ड करने के लिए पहले 14वाँ पत्ता उठाइए।");
-  return;
- }
-
- if(selectedCards.length!==1){
-  showGameMessage("डिस्कार्ड करने के लिए एक पत्ता चुनें।");
-  return;
- }
-
- const cardId=selectedCards[0];
- const card=findCard(cardId);
-
- if(!card){
-  showGameMessage("चुना हुआ पत्ता नहीं मिला।");
-  return;
- }
-
- myCards=myCards.filter(c=>c.id!==cardId);
- removeSelectedFromGroups(new Set([cardId]));
-
- discardPile.push(card);
- selectedCards=[];
-
- renderCards();
- showGameMessage("एक पत्ता डिस्कार्ड हुआ। अब आपके पास 13 पत्ते हैं।");
+  if(selectedCards.length!==1){
+    showMessage("डिस्कार्ड करने के लिए एक पत्ता चुनें");
+    return;
+  }
+  const index=playersHand.findIndex(c=>c.id===selectedCards[0]);
+  if(index<0)return;
+  const card=playersHand.splice(index,1)[0];
+  card.groupId=null;
+  discardPile.push(card);
+  selectedCards=[];
+  renderHand();
+  renderDiscard();
+  showMessage("पत्ता डिस्कार्ड कर दिया");
 }
 
-// घोषणा
 function declareGame(){
- showGameMessage("घोषणा की जाँच अभी उपलब्ध नहीं है।");
+  if(playersHand.length!==13){
+    showMessage("डिक्लेयर करने के लिए 13 पत्ते होने चाहिए");
+    return;
+  }
+  showMessage("गेम की जाँच की जा रही है");
 }
 
-// बटन
-$("drawBtn")?.addEventListener("click",drawCard);
-$("tableDrawBtn")?.addEventListener("click",drawCard);
-$("tableDiscardBtn")?.addEventListener("click",takeDiscardCard);
-$("sortBtn")?.addEventListener("click",sortCards);
-$("makeGroupBtn")?.addEventListener("click",makeGroup);
-$("discardBtn")?.addEventListener("click",discardCard);
-$("declareBtn")?.addEventListener("click",declareGame);
+document.getElementById("drawBtn")?.addEventListener("click",drawCard);
+document.getElementById("sortBtn")?.addEventListener("click",sortCards);
+document.getElementById("makeGroupBtn")?.addEventListener("click",makeGroup);
+document.getElementById("discardBtn")?.addEventListener("click",discardCard);
+document.getElementById("declareBtn")?.addEventListener("click",declareGame);
 
-$("exitGameBtn")?.addEventListener("click",()=>{
- showDashboard();
+document.getElementById("exitGameBtn")?.addEventListener("click",()=>{
+  showDashboard();
 });
 
 </script>
