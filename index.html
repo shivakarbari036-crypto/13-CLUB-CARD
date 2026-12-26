@@ -84,22 +84,26 @@ h1,h2,h3{color:var(--gold);text-align:center}
 .setting-row label{color:var(--gold);font-weight:bold;font-size:14px}
 .setting-row select{width:125px;margin:0}
 
-/* GAME SCREEN */
+/* GAME SCREEN — FULL HEIGHT */
 .game-active{
+ height:100vh;height:100dvh;
  min-height:100vh;min-height:100dvh;
- overflow-x:hidden;overflow-y:auto;
+ overflow:hidden;
 }
 .game-active .brand{display:none}
 .game-active .wrap{
  width:100%;max-width:1000px;
+ height:100vh;height:100dvh;
  min-height:100vh;min-height:100dvh;
  margin:0 auto;padding:3px;
- display:flex;align-items:center;justify-content:center;
+ display:flex;align-items:stretch;justify-content:center;
 }
 .game-active #gameBox{
  width:100%;max-width:1000px;
+ height:100%;min-height:0;
  margin:0 auto;padding:5px;
  border-radius:12px;overflow:hidden;
+ display:flex;flex-direction:column;
 }
 .game-active #gameBox > h2,
 .game-active #gameBox > #gameInfo,
@@ -108,11 +112,13 @@ h1,h2,h3{color:var(--gold);text-align:center}
 }
 #opponentsArea{display:none}
 
-/* GAME TABLE */
+/* GAME TABLE — FILL AVAILABLE SCREEN */
 #tableArea{
  position:relative;width:100%;
- height:clamp(290px,60dvh,430px);
- margin:12px auto 5px;
+ flex:1 1 auto;
+ min-height:0;
+ height:auto;
+ margin:2px auto 4px;
  border:4px solid #343b3a;border-radius:65px;
  background:radial-gradient(ellipse at center,#168044 0%,#09602f 60%,#07351f 100%);
  box-shadow:inset 0 0 0 2px #999,inset 0 0 0 5px #252a29,
@@ -143,19 +149,21 @@ h1,h2,h3{color:var(--gold);text-align:center}
  align-items:center;justify-content:center;
  font-size:12px;margin:0 auto 2px;
 }
+
+/* YOU — BOTTOM CENTER */
 .you-seat{
- position:absolute;bottom:91px;left:50%;
- transform:translateX(-50%);z-index:3;
+ position:absolute;bottom:5px;left:50%;
+ transform:translateX(-50%);z-index:5;
  padding:2px 11px;border:1px solid #d8b85e;
  border-radius:18px;background:#0b291b;
  color:#fff2c8;font-size:8px;
  text-align:center;white-space:nowrap;
 }
-.you-seat .player-avatar{width:22px;height:22px}
+.you-seat .player-avatar{width:25px;height:25px}
 
 /* CENTER DECKS */
 .table-center{
- position:absolute;top:40%;left:50%;
+ position:absolute;top:39%;left:50%;
  transform:translate(-50%,-50%);
  width:58%;display:flex;
  align-items:center;justify-content:center;
@@ -192,9 +200,9 @@ h1,h2,h3{color:var(--gold);text-align:center}
  color:#172019;font-size:10px;
 }
 
-/* PLAYER CARDS */
+/* PLAYER CARDS — ABOVE YOU ICON */
 #playerCards{
- position:absolute;bottom:4px;left:50%;
+ position:absolute;bottom:55px;left:50%;
  transform:translateX(-50%);
  width:98%;max-width:700px;
  display:flex;flex-wrap:nowrap;
@@ -267,6 +275,7 @@ h1,h2,h3{color:var(--gold);text-align:center}
  padding:4px 1px 5px;
  -webkit-overflow-scrolling:touch;
  scrollbar-width:none;
+ flex:0 0 auto;
 }
 .game-options::-webkit-scrollbar{display:none}
 .game-options button{
@@ -286,7 +295,6 @@ h1,h2,h3{color:var(--gold);text-align:center}
  .game-active .wrap{padding:2px}
  .game-active #gameBox{padding:3px}
  #tableArea{
-  height:clamp(270px,57dvh,390px);
   border-width:3px;border-radius:48px;
  }
  .table-seat{font-size:7px;padding:2px 1px}
@@ -309,18 +317,20 @@ h1,h2,h3{color:var(--gold);text-align:center}
  .game-options{gap:3px}
  .game-options button{font-size:8px;padding:5px 3px}
  #exitGameBtn{padding:5px 4px;min-width:43px;font-size:8px}
+ .you-seat{bottom:4px}
+ #playerCards{bottom:48px}
 }
 
 /* LANDSCAPE */
 @media(max-height:430px) and (orientation:landscape){
- .game-active .wrap{align-items:flex-start;padding:2px}
+ .game-active .wrap{padding:2px}
  .game-active #gameBox{padding:3px}
  #tableArea{
-  height:55dvh;min-height:175px;max-height:245px;
-  margin:8px auto 3px;
+  border-width:3px;border-radius:48px;
  }
- .table-center{top:40%}
- .you-seat{bottom:96px}
+ .table-center{top:39%}
+ .you-seat{bottom:4px}
+ #playerCards{bottom:48px}
  .demo-card,.group-card{
   flex-basis:clamp(44px,6vw,54px);
   width:clamp(44px,6vw,54px);
@@ -843,9 +853,7 @@ function moveCardsIntoGroup() {
   renderCards();
 }
 
-/* =========================================
-   REMOVE CARD WITHOUT CHANGING GROUP INDEX
-========================================= */
+/* REMOVE CARD WITHOUT CHANGING GROUP INDEX */
 
 function removeCardEverywhereKeepGroups(cardId) {
   myCards = myCards.filter(card => card.id !== cardId);
@@ -855,9 +863,7 @@ function removeCardEverywhereKeepGroups(cardId) {
   );
 }
 
-/* =========================================
-   SORT CARDS
-========================================= */
+/* SORT CARDS */
 
 function sortCards() {
   const suitOrder = ["♠", "♥", "♦", "♣"];
@@ -879,9 +885,7 @@ function sortCards() {
   renderCards();
 }
 
-/* =========================================
-   DRAW CARD
-========================================= */
+/* DRAW CARD */
 
 function drawCard() {
   if (!gameDeck.length) {
@@ -898,9 +902,7 @@ function drawCard() {
   renderCards();
 }
 
-/* =========================================
-   TAKE DISCARD CARD
-========================================= */
+/* TAKE DISCARD CARD */
 
 function takeDiscardCard() {
   if (!discardPile.length) {
@@ -917,9 +919,7 @@ function takeDiscardCard() {
   renderCards();
 }
 
-/* =========================================
-   DISCARD CARD
-========================================= */
+/* DISCARD CARD */
 
 function discardCard() {
   if (selectedCards.length !== 1) {
@@ -943,9 +943,7 @@ function discardCard() {
   renderCards();
 }
 
-/* =========================================
-   DECLARE GAME
-========================================= */
+/* DECLARE GAME */
 
 function declareGame() {
   if (myCards.length !== 13) {
@@ -956,9 +954,7 @@ function declareGame() {
   alert("आपके पत्ते जाँच के लिए तैयार हैं।");
 }
 
-/* =========================================
-   START DRAG
-========================================= */
+/* START DRAG */
 
 function startCardDrag(event, cardId) {
   if (event.button !== undefined && event.button !== 0) return;
@@ -973,9 +969,7 @@ function startCardDrag(event, cardId) {
   };
 }
 
-/* =========================================
-   TRACK DRAG MOVEMENT
-========================================= */
+/* TRACK DRAG MOVEMENT */
 
 document.addEventListener("pointermove", event => {
   if (!dragState) return;
@@ -988,9 +982,7 @@ document.addEventListener("pointermove", event => {
   }
 });
 
-/* =========================================
-   FIND REAL DROP LOCATION
-========================================= */
+/* FIND REAL DROP LOCATION */
 
 document.addEventListener("pointerup", event => {
   if (!dragState) return;
@@ -1003,8 +995,6 @@ document.addEventListener("pointerup", event => {
   const draggedCard = findCard(currentDrag.cardId);
   if (!draggedCard) return;
 
-  // मोबाइल पर pointerup का target कभी गलत हो सकता है।
-  // इसलिए स्क्रीन के वास्तविक स्थान से element खोजें।
   const targetElement = document.elementFromPoint(
     event.clientX,
     event.clientY
@@ -1027,7 +1017,6 @@ document.addEventListener("pointerup", event => {
   let destinationGroupIndex = -1;
   let destinationHandCardId = null;
 
-  // ग्रुप के किसी कार्ड पर छोड़ा गया।
   if (targetCardId) {
     const handTargetIndex = myCards.findIndex(card =>
       card.id === targetCardId
@@ -1040,26 +1029,20 @@ document.addEventListener("pointerup", event => {
         group.some(card => card.id === targetCardId)
       );
     }
-  }
-
-  // ग्रुप के खाली हिस्से पर छोड़ा गया।
-  else if (targetGroupElement) {
+  } else if (targetGroupElement) {
     destinationGroupIndex = Number(
       targetGroupElement.dataset.groupIndex
     );
   }
 
-  // हाथ में किसी कार्ड पर छोड़ने के लिए पहले उसका index रखें।
   const handInsertIndex = destinationHandCardId
     ? myCards.findIndex(card =>
         card.id === destinationHandCardId
       )
     : -1;
 
-  // कार्ड हटाएँ, लेकिन खाली ग्रुप अभी न हटाएँ।
   removeCardEverywhereKeepGroups(currentDrag.cardId);
 
-  // दूसरे ग्रुप या उसी ग्रुप में कार्ड डालें।
   if (
     destinationGroupIndex >= 0 &&
     groups[destinationGroupIndex]
@@ -1079,24 +1062,17 @@ document.addEventListener("pointerup", event => {
     } else {
       destinationGroup.push(draggedCard);
     }
-  }
-
-  // हाथ के कार्ड के पास छोड़ने पर उसके पहले डालें।
-  else if (destinationHandCardId) {
+  } else if (destinationHandCardId) {
     const safeIndex = Math.max(
       0,
       Math.min(handInsertIndex, myCards.length)
     );
 
     myCards.splice(safeIndex, 0, draggedCard);
-  }
-
-  // हाथ के खाली हिस्से या अन्य खाली जगह पर छोड़ने पर हाथ में डालें।
-  else {
+  } else {
     myCards.push(draggedCard);
   }
 
-  // अब खाली ग्रुप हटाएँ।
   groups = groups.filter(group => group.length > 0);
 
   selectedCards = [];
@@ -1110,13 +1086,12 @@ document.addEventListener("pointerup", event => {
 });
 
 /* CANCEL DRAG SAFELY */
+
 document.addEventListener("pointercancel", () => {
   dragState = null;
 });
 
-/* =========================================
-   BUTTON EVENTS
-========================================= */
+/* BUTTON EVENTS */
 
 $("makeGroupBtn").addEventListener("click", moveCardsIntoGroup);
 $("sortBtn").addEventListener("click", sortCards);
