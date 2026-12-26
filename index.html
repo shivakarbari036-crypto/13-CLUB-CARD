@@ -118,11 +118,11 @@ h1,h2,h3{color:var(--gold);text-align:center}
 }
 #discardTop{bottom:auto;top:50%;transform:translateY(-50%);color:#172019;font-size:10px}
 
-/* सभी कार्ड एक ही लाइन में */
+/* सभी कार्ड एक लाइन में और बीच में */
 #playerCards{
  position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
  width:98%;max-width:700px;display:flex;flex-wrap:nowrap;align-items:center;
- justify-content:flex-start;gap:0;overflow-x:auto;overflow-y:visible;padding:10px 5px 5px;
+ justify-content:center;gap:0;overflow-x:auto;overflow-y:visible;padding:10px 5px 5px;
  border:none;border-radius:0;background:transparent;z-index:4;
  scrollbar-width:none;-webkit-overflow-scrolling:touch;
 }
@@ -198,14 +198,27 @@ h1,h2,h3{color:var(--gold);text-align:center}
  .group-box{margin-left:13px}
  .game-options button{font-size:8px;padding:8px 3px}
 }
+
+/* फोन आड़ा रखने पर कार्ड बड़े और ऊँचे */
 @media(max-height:430px) and (orientation:landscape){
  .game-active .wrap{align-items:flex-start;padding:2px}
  .game-active #gameBox{padding:3px}
  #tableArea{height:55dvh;min-height:175px;max-height:245px;margin:3px auto}
  .table-center{top:43%}
- .you-seat{bottom:82px}
- .table-cards-title{bottom:66px}
- .demo-card,.group-card{height:43px}
+ .you-seat{bottom:96px}
+ .table-cards-title{bottom:82px}
+ .demo-card,.group-card{
+  flex-basis:clamp(44px,6vw,54px);
+  width:clamp(44px,6vw,54px);
+  min-width:clamp(44px,6vw,54px);
+  height:68px;font-size:15px;
+ }
+ .demo-card{margin-left:-10px}
+ .demo-card:first-child{margin-left:0}
+ .group-card{margin-left:-10px}
+ .group-card:first-child{margin-left:0}
+ .group-box{margin-left:17px}
+ .demo-card strong,.group-card strong{font-size:19px}
  .game-options{padding:2px 0}
  .game-options button{padding:6px 3px}
  #exitGameBtn{padding:4px 10px;margin-top:1px}
@@ -750,11 +763,9 @@ function makeGroup(){
 
  const ids=new Set(cards.map(c=>c.id));
 
- // कार्ड को खुले हाथ से हटाकर पुराने ग्रुप से भी हटाएँ
  myCards=myCards.filter(c=>!ids.has(c.id));
  removeSelectedFromGroups(ids);
 
- // हर कार्ड केवल एक ही जगह रहेगा
  groups.push({
   id:"group_"+Date.now()+"_"+Math.random().toString(36).slice(2,7),
   cards:cards
