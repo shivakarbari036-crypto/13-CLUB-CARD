@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -319,7 +320,7 @@ h1,h2,h3{color:var(--gold);text-align:center}
 </section>
 
 <script type="module">
- import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 
 import {
  getAuth,
@@ -580,8 +581,9 @@ function openGame(mode) {
  showOnly("gameBox");
 
  startCardsGame();
-  }
- // ===== CARD GAME LOGIC =====
+}
+
+// ===== CARD GAME LOGIC =====
 
 let gameDeck = [];
 let myCards = [];
@@ -664,13 +666,14 @@ function removeCardFromGroups(cardId) {
     .filter(group => group.cards.length > 0);
 }
 
-function createCardElement(card) {
+function createCardElement(card, grouped = false) {
   const el = document.createElement("div");
-  el.className = "playing-card";
+
+  el.className = grouped ? "group-card" : "demo-card";
   el.dataset.id = card.id;
 
   if (card.color === "red") {
-    el.classList.add("red-card");
+    el.classList.add("red");
   }
 
   if (selectedCards.includes(card.id)) {
@@ -690,7 +693,7 @@ function createCardElement(card) {
 }
 
 function renderCards() {
-  const area = $("cardsArea");
+  const area = $("playerCards");
   if (!area) return;
 
   area.innerHTML = "";
@@ -703,20 +706,24 @@ function renderCards() {
 
   myCards
     .filter(card => !groupedIds.has(card.id))
-    .forEach(card => area.appendChild(createCardElement(card)));
+    .forEach(card => {
+      area.appendChild(createCardElement(card));
+    });
 
   cardGroups.forEach(group => {
     const groupBox = document.createElement("div");
-    groupBox.className = "card-group";
+    groupBox.className = "group-box";
+    groupBox.dataset.groupId = group.id;
 
     group.cards.forEach(card => {
-      groupBox.appendChild(createCardElement(card));
+      groupBox.appendChild(createCardElement(card, true));
     });
 
     area.appendChild(groupBox);
   });
 
   renderGameInfo();
+  updateTableStacks();
 }
 
 function toggleCardSelection(cardId) {
@@ -737,6 +744,29 @@ function renderGameInfo() {
     `आपके कार्ड: ${myCards.length} | चुने हुए कार्ड: ${selectedCards.length} | बाकी डेक: ${gameDeck.length}`;
 }
 
+function updateTableStacks() {
+  const deckCount = $("deckCount");
+  const discardTop = $("discardTop");
+
+  if (deckCount) {
+    deckCount.textContent = gameDeck.length;
+  }
+
+  if (discardTop) {
+    const topCard = discardPile[discardPile.length - 1];
+
+    discardTop.textContent = topCard
+      ? `${topCard.rank} ${topCard.suit}`
+      : "EMPTY";
+
+    if (topCard && topCard.color === "red") {
+      discardTop.style.color = "#c32626";
+    } else {
+      discardTop.style.color = "#172019";
+    }
+  }
+}
+
 function showGameMessage(message) {
   const box = $("gameMessage");
   if (box) box.textContent = message;
@@ -755,6 +785,7 @@ function drawCard() {
 
   const card = gameDeck.pop();
   myCards.push(card);
+
   renderCards();
   showGameMessage("डेक से एक कार्ड उठाया गया।");
 }
@@ -772,6 +803,7 @@ function drawFromTable() {
 
   const card = discardPile.pop();
   myCards.push(card);
+
   renderCards();
   showGameMessage("टेबल से आखिरी फेंका हुआ कार्ड उठाया गया।");
 }
@@ -802,8 +834,8 @@ function discardSelectedCard() {
 }
 
 function makeGroup() {
-  if (selectedCards.length < 3) {
-    showGameMessage("ग्रुप बनाने के लिए कम से कम 3 कार्ड चुनिए।");
+  if (selectedCards.length < 2) {
+    showGameMessage("ग्रुप बनाने के लिए कम से कम 2 कार्ड चुनिए।");
     return;
   }
 
@@ -811,18 +843,40 @@ function makeGroup() {
     .map(id => findCard(id))
     .filter(Boolean);
 
-  if (cards.length < 3) return;
+  if (cards.length < 2) {
+    showGameMessage("कम से कम 2 सही कार्ड चुनिए।");
+    return;
+  }
 
-  cards.forEach(card => removeCardFromGroups(card.id));
+  const selectedIds = new Set(selectedCards);
+
+  const remainingGroups = cardGroups
+    .map(group => ({
+      ...group,
+      cards: group.cards.filter(
+        card => !selectedIds.has(card.id)
+      )
+    }))
+    .filter(group => group.cards.length > 0);
+
+  if (remainingGroups.length >= 5) {
+    showGameMessage("अधिकतम 5 ग्रुप ही बना सकते हैं।");
+    return;
+  }
+
+  cardGroups = remainingGroups;
 
   cardGroups.push({
     id: ++groupCounter,
-    cards
+    cards: cards
   });
 
   selectedCards = [];
+
   renderCards();
-  showGameMessage("कार्ड का ग्रुप बनाया गया।");
+  showGameMessage(
+    `नया ग्रुप बन गया। कुल ग्रुप: ${cardGroups.length}/5`
+  );
 }
 
 function sortCards() {
@@ -842,6 +896,7 @@ function sortCards() {
 
   cardGroups = [];
   selectedCards = [];
+
   renderCards();
   showGameMessage("कार्ड सॉर्ट कर दिए गए हैं।");
 }
@@ -859,43 +914,28 @@ function exitCardsGame() {
   gameDeck = [];
   discardPile = [];
 
-  showOnly("dashboard");
+  showOnly("dashboardBox");
 }
 
 // ===== BUTTON CONNECTIONS =====
 
-if ($("deckBtn")) {
-  $("deckBtn").addEventListener("click", drawCard);
-}
+$("drawBtn")?.addEventListener("click", drawCard);
 
-if ($("tableDrawBtn")) {
-  $("tableDrawBtn").addEventListener("click", drawCard);
-}
+$("tableDrawBtn")?.addEventListener("click", drawCard);
 
-if ($("tableDiscardBtn")) {
-  $("tableDiscardBtn").addEventListener("click", drawFromTable);
-}
+$("tableDiscardBtn")?.addEventListener("click", drawFromTable);
 
-if ($("discardBtn")) {
-  $("discardBtn").addEventListener("click", discardSelectedCard);
-}
+$("discardBtn")?.addEventListener("click", discardSelectedCard);
 
-if ($("groupBtn")) {
-  $("groupBtn").addEventListener("click", makeGroup);
-}
+$("makeGroupBtn")?.addEventListener("click", makeGroup);
 
-if ($("sortBtn")) {
-  $("sortBtn").addEventListener("click", sortCards);
-}
+$("sortBtn")?.addEventListener("click", sortCards);
 
-if ($("declareBtn")) {
-  $("declareBtn").addEventListener("click", declareGame);
-}
+$("declareBtn")?.addEventListener("click", declareGame);
 
-if ($("exitGameBtn")) {
-  $("exitGameBtn").addEventListener("click", exitCardsGame);
-}
-
+$("exitGameBtn")?.addEventListener("click", exitCardsGame);
 </script>
+</div>
 </body>
 </html>
+
