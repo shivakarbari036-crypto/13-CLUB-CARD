@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -83,7 +84,7 @@ h1,h2,h3{color:var(--gold);text-align:center}
 .setting-row label{color:var(--gold);font-weight:bold;font-size:14px}
 .setting-row select{width:125px;margin:0}
 
-/* GAME SCREEN — FULL HEIGHT */
+/* GAME SCREEN */
 .game-active{
  height:100vh;height:100dvh;
  min-height:100vh;min-height:100dvh;
@@ -111,7 +112,7 @@ h1,h2,h3{color:var(--gold);text-align:center}
 }
 #opponentsArea{display:none}
 
-/* GAME TABLE — FILL AVAILABLE SCREEN */
+/* GAME TABLE */
 #tableArea{
  position:relative;width:100%;
  flex:1 1 auto;
@@ -149,7 +150,7 @@ h1,h2,h3{color:var(--gold);text-align:center}
  font-size:12px;margin:0 auto 2px;
 }
 
-/* YOU — BOTTOM CENTER */
+/* YOU */
 .you-seat{
  position:absolute;bottom:5px;left:50%;
  transform:translateX(-50%);z-index:5;
@@ -199,7 +200,7 @@ h1,h2,h3{color:var(--gold);text-align:center}
  color:#172019;font-size:10px;
 }
 
-/* PLAYER CARDS — ABOVE YOU ICON */
+/* PLAYER CARDS */
 #playerCards{
  position:absolute;bottom:55px;left:50%;
  transform:translateX(-50%);
@@ -267,7 +268,7 @@ h1,h2,h3{color:var(--gold);text-align:center}
 .group-card.red{color:#c32626}
 .group-card strong{font-size:16px}
 
-/* ALL SIX BUTTONS IN ONE ROW */
+/* BUTTONS */
 .game-options{
  display:flex;flex-wrap:nowrap;gap:4px;
  width:100%;overflow-x:auto;
@@ -293,9 +294,7 @@ h1,h2,h3{color:var(--gold);text-align:center}
 @media(max-width:380px){
  .game-active .wrap{padding:2px}
  .game-active #gameBox{padding:3px}
- #tableArea{
-  border-width:3px;border-radius:48px;
- }
+ #tableArea{border-width:3px;border-radius:48px}
  .table-seat{font-size:7px;padding:2px 1px}
  .table-seat strong{font-size:8px}
  .player-avatar{width:22px;height:22px}
@@ -324,9 +323,7 @@ h1,h2,h3{color:var(--gold);text-align:center}
 @media(max-height:430px) and (orientation:landscape){
  .game-active .wrap{padding:2px}
  .game-active #gameBox{padding:3px}
- #tableArea{
-  border-width:3px;border-radius:48px;
- }
+ #tableArea{border-width:3px;border-radius:48px}
  .table-center{top:39%}
  .you-seat{bottom:4px}
  #playerCards{bottom:48px}
@@ -454,7 +451,7 @@ h1,h2,h3{color:var(--gold);text-align:center}
 </section>
 
 <script type="module">
- 
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 
 import {
@@ -486,7 +483,7 @@ const $ = id => document.getElementById(id);
 let currentUser = null;
 let selectedMode = "practice";
 
-/* SCREEN CONTROL */
+/* SCREEN CONTROL — GAME FLEX FIX */
 function showOnly(sectionId) {
   const sectionIds = [
     "loginBox",
@@ -501,7 +498,13 @@ function showOnly(sectionId) {
     if (!element) return;
 
     element.classList.toggle("hidden", id !== sectionId);
-    element.style.display = id === sectionId ? "block" : "none";
+
+    if (id !== sectionId) {
+      element.style.display = "none";
+    } else {
+      element.style.display =
+        id === "gameBox" ? "flex" : "block";
+    }
   });
 
   document.body.classList.toggle(
@@ -816,8 +819,7 @@ function toggleCardSelection(cardId) {
 
   renderCards();
 }
-
-/* REMOVE CARD FROM HAND OR GROUP */
+ /* REMOVE CARD FROM HAND OR GROUP */
 function removeCardFromEverywhere(cardId) {
   myCards = myCards.filter(card => card.id !== cardId);
 
@@ -1118,4 +1120,3 @@ showOnly("loginBox");
 </div>
 </body>
 </html>
-
