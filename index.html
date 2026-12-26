@@ -189,17 +189,20 @@ h1,h2,h3{color:var(--gold);text-align:center}
  bottom:auto;top:50%;transform:translateY(-50%);
  color:#172019;font-size:10px;
 }
+
+/* ग्रुप एक ही लाइन में रहेंगे */
 #groupArea{
  position:absolute;left:12px;right:12px;
  top:62%;bottom:100px;
- display:flex;flex-wrap:wrap;
- align-content:center;justify-content:center;
- align-items:center;gap:7px;overflow-y:auto;
- overflow-x:hidden;padding:3px;z-index:3;
+ display:flex;flex-wrap:nowrap;
+ align-content:center;justify-content:flex-start;
+ align-items:center;gap:10px;
+ overflow-x:auto;overflow-y:hidden;
+ padding:3px;z-index:3;
 }
 .group-box{
  display:flex;align-items:center;justify-content:center;
- flex-wrap:nowrap;gap:4px;max-width:100%;
+ flex-wrap:nowrap;flex:0 0 auto;gap:4px;max-width:100%;
  padding:4px 6px;border:1px dashed var(--gold);
  border-radius:7px;color:#fff2c8;
  font-size:9px;background:#0d3020;box-shadow:0 2px 5px #0006;
@@ -233,7 +236,7 @@ h1,h2,h3{color:var(--gold);text-align:center}
  flex:0 0 clamp(29px,8vw,39px);
  width:clamp(29px,8vw,39px);
  min-width:clamp(29px,8vw,39px);
- height:43px;padding:2px 1px;margin:0 0 0 -12px;
+ height:48px;padding:2px 1px;margin:0 0 0 -12px;
  border:1px solid #e6d8b5;border-radius:5px;
  background:linear-gradient(145deg,#fffdf4,#e9e1ce);
  color:#172019;display:flex;flex-direction:column;
@@ -249,7 +252,7 @@ h1,h2,h3{color:var(--gold);text-align:center}
  box-shadow:0 0 8px #f4c84f;
  z-index:20;
 }
-#gameBox h3{font-size:11px;margin:3px 0}
+ #gameBox h3{font-size:11px;margin:3px 0}
 .game-options{
  display:flex;flex-wrap:nowrap;gap:3px;width:100%;
  overflow-x:auto;padding:4px 1px 6px;
@@ -283,7 +286,7 @@ h1,h2,h3{color:var(--gold);text-align:center}
   flex-basis:clamp(27px,7.6vw,33px);
   width:clamp(27px,7.6vw,33px);
   min-width:clamp(27px,7.6vw,33px);
-  height:38px;margin-left:-11px;font-size:9px;
+  height:43px;margin-left:-11px;font-size:9px;
  }
  .demo-card:first-child{margin-left:0}
  .group-box{gap:3px;padding:3px 4px}
@@ -301,7 +304,7 @@ h1,h2,h3{color:var(--gold);text-align:center}
  .you-seat{bottom:82px}
  .table-cards-title{bottom:45px}
  #groupArea{bottom:95px;top:62%}
- .demo-card{height:34px}
+ .demo-card{height:39px}
  .game-options{padding:2px 0}
  .game-options button{padding:6px 3px}
  #exitGameBtn{padding:4px 10px;margin-top:1px}
@@ -426,7 +429,7 @@ h1,h2,h3{color:var(--gold);text-align:center}
 </section>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 
 import {
  getAuth,
@@ -670,7 +673,8 @@ function openGame(mode) {
  showOnly("gameBox");
  startCardsGame();
 }
- // ==================================
+
+// ==================================
 // 13 CARDS CLUB - CARD GAME LOGIC
 // ==================================
 
