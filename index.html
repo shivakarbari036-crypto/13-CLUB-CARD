@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -25,20 +25,14 @@ body{
   color:var(--white);
   font-family:Arial,sans-serif;
 }
-button,input,select{
-  font:inherit;
-}
-button{
-  cursor:pointer;
-}
+button,input,select{font:inherit}
+button{cursor:pointer}
 .screen{
   display:none;
   min-height:100vh;
   padding:14px;
 }
-#loginBox{
-  display:block;
-}
+#loginBox{display:block}
 .main-panel{
   max-width:650px;
   margin:20px auto;
@@ -67,32 +61,30 @@ input,select{
   background:#10251c;
   color:white;
 }
-.gold-btn{
+.gold-btn,.dark-btn{
   display:block;
   width:100%;
   padding:13px;
   margin:9px 0;
-  border:0;
   border-radius:9px;
-  background:linear-gradient(135deg,#f1d887,#c69b3c);
-  color:#18271d;
   font-weight:bold;
 }
+.gold-btn{
+  border:0;
+  background:linear-gradient(135deg,#f1d887,#c69b3c);
+  color:#18271d;
+}
 .dark-btn{
-  width:100%;
-  padding:12px;
-  margin:6px 0;
   border:1px solid var(--gold2);
-  border-radius:9px;
   background:#10251c;
   color:var(--gold);
-  font-weight:bold;
 }
 .message{
   color:var(--gold);
   text-align:center;
-  min-height:22px;
+  min-height:20px;
   overflow-wrap:anywhere;
+  font-size:13px;
 }
 .small-text{
   color:var(--muted);
@@ -104,9 +96,7 @@ input,select{
   grid-template-columns:1fr 1fr;
   gap:10px;
 }
-.dashboard-grid button{
-  min-height:65px;
-}
+.dashboard-grid button{min-height:65px}
 .room-panel,.profile-panel,.settings-panel{
   background:var(--panel2);
   padding:14px;
@@ -118,18 +108,21 @@ input,select{
   justify-content:space-between;
   align-items:center;
   gap:8px;
-  flex-wrap:wrap;
   color:var(--gold);
+  font-weight:bold;
+  padding:4px 2px 12px;
 }
 .player-info{
   display:flex;
   align-items:center;
   justify-content:center;
   gap:8px;
+  min-width:0;
+  font-size:13px;
 }
 .player-avatar{
-  width:21px;
-  height:21px;
+  width:25px;
+  height:25px;
   border-radius:50%;
   background:var(--gold);
   color:#10251c;
@@ -141,21 +134,32 @@ input,select{
   flex-shrink:0;
 }
 .table-area{
-  margin:12px 0;
-  padding:12px;
+  margin:8px 0 12px;
+  padding:14px 10px;
   background:#174b32;
   border:1px solid #64804c;
   border-radius:15px;
+  min-height:205px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:18px;
 }
 .table-top{
   display:flex;
   justify-content:space-around;
   align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
+  gap:12px;
+  flex-wrap:nowrap;
+}
+.pile-column{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  min-width:100px;
 }
 .deck-pile,.discard-pile{
-  width:62px;
+  width:66px;
   height:88px;
   border:2px solid var(--gold);
   border-radius:8px;
@@ -166,10 +170,13 @@ input,select{
   color:var(--gold);
   font-weight:bold;
   text-align:center;
+  white-space:pre-line;
+  box-shadow:0 3px 8px #07170f88;
 }
 .hand-panel{
   margin-top:14px;
-  padding:10px 5px;
+  padding:12px 6px 8px;
+  border:1px solid #42634d;
   border-radius:12px;
   background:#173629;
 }
@@ -177,30 +184,31 @@ input,select{
   text-align:center;
   color:var(--gold);
   font-weight:bold;
-  margin-bottom:10px;
+  margin:2px 0 8px;
+  letter-spacing:.5px;
 }
 #playerCards{
   display:flex;
   flex-wrap:nowrap;
   align-items:center;
-  justify-content:center;
+  justify-content:flex-start;
   gap:0;
   width:100%;
-  min-height:78px;
+  min-height:88px;
   overflow-x:auto;
-  overflow-y:visible;
-  padding:8px 4px 12px;
-  left:0;
-  transform:none;
+  overflow-y:hidden;
+  padding:12px 5px 14px;
   scrollbar-width:thin;
-  touch-action:pan-y;
+  scrollbar-color:var(--gold2) #10251c;
+  touch-action:pan-x pan-y;
+  -webkit-overflow-scrolling:touch;
 }
 .demo-card{
   position:relative;
-  flex:0 0 clamp(30px,8.5vw,40px);
-  width:clamp(30px,8.5vw,40px);
-  height:62px;
-  margin-left:-4px;
+  flex:0 0 clamp(32px,8.5vw,43px);
+  width:clamp(32px,8.5vw,43px);
+  height:64px;
+  margin-left:-3px;
   border:1px solid #d7d7d7;
   border-radius:6px;
   background:#fff;
@@ -214,51 +222,26 @@ input,select{
   user-select:none;
   -webkit-user-select:none;
   touch-action:pan-y;
+  box-shadow:0 2px 4px #0005;
 }
-.demo-card:first-child{
-  margin-left:0;
-}
-.demo-card.red{
-  color:#d52222;
-}
+.demo-card:first-child{margin-left:0}
+.demo-card.red{color:#d52222}
 .demo-card.selected{
-  transform:translateY(-9px);
+  transform:translateY(-8px);
   border:2px solid var(--gold2);
   box-shadow:0 0 8px var(--gold);
+  z-index:2;
 }
 .demo-card.grouped{
   border:2px solid var(--gold2);
   box-shadow:0 0 5px var(--gold);
 }
+/* Small space between visually grouped card sets */
+.demo-card.group-start{margin-left:9px}
 .demo-card.dragging{
   opacity:.7;
   transform:scale(1.05);
   z-index:10;
-}
-.group-mark{
-  position:absolute;
-  right:1px;
-  bottom:1px;
-  font-size:8px;
-  background:var(--gold);
-  color:#10251c;
-  border-radius:3px;
-  padding:1px 2px;
-}
-#groupArea{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:6px;
-  margin:8px 0;
-}
-.group-chip{
-  background:#294d36;
-  border:1px solid var(--gold2);
-  color:var(--gold);
-  border-radius:12px;
-  padding:5px 9px;
-  font-size:11px;
 }
 .game-controls{
   display:grid;
@@ -266,23 +249,25 @@ input,select{
   gap:8px;
   margin-top:12px;
 }
-.game-controls button{
-  margin:0;
+.game-controls button{margin:0}
+#sortGroupBtn{
+  border-color:var(--gold);
+  color:var(--gold);
 }
 @media(max-width:380px){
   .screen{padding:8px}
   .main-panel{padding:12px}
-  .player-avatar{
-    width:19px;
-    height:19px;
-  }
+  .table-area{padding:12px 6px}
+  .player-avatar{width:21px;height:21px}
   .demo-card{
-    flex-basis:clamp(27px,8.1vw,31px);
-    width:clamp(27px,8.1vw,31px);
-    height:56px;
-    margin-left:-5px;
+    flex-basis:clamp(29px,8.1vw,34px);
+    width:clamp(29px,8.1vw,34px);
+    height:58px;
+    margin-left:-4px;
     font-size:11px;
   }
+  .demo-card.group-start{margin-left:8px}
+  .pile-column{min-width:90px}
 }
 </style>
 </head>
@@ -356,7 +341,7 @@ input,select{
   </div>
 </section>
 
-<!-- GAME -->
+<!-- GAME TABLE -->
 <section id="gameBox" class="screen">
   <div class="main-panel">
     <div class="game-header">
@@ -376,13 +361,13 @@ input,select{
         </div>
       </div>
 
-      <div class="table-top" style="margin-top:15px">
-        <div>
+      <div class="table-top">
+        <div class="pile-column">
           <div class="deck-pile" id="deckCount">DECK</div>
           <p class="small-text">Draw pile</p>
           <button id="tableDrawBtn" class="dark-btn">DRAW</button>
         </div>
-        <div>
+        <div class="pile-column">
           <div class="discard-pile" id="discardTop">EMPTY</div>
           <p class="small-text">Discard pile</p>
           <button id="tableDiscardBtn" class="dark-btn">PICK</button>
@@ -392,14 +377,12 @@ input,select{
 
     <div class="hand-panel">
       <div class="hand-title">YOUR 13 CARDS</div>
-      <div id="groupArea"></div>
       <div id="playerCards"></div>
     </div>
 
     <div class="game-controls">
       <button id="drawBtn" class="gold-btn">DRAW CARD</button>
-      <button id="sortBtn" class="dark-btn">SORT CARDS</button>
-      <button id="makeGroupBtn" class="dark-btn">MAKE GROUP</button>
+      <button id="sortGroupBtn" class="dark-btn">SORT</button>
       <button id="discardBtn" class="dark-btn">DISCARD</button>
       <button id="declareBtn" class="gold-btn">DECLARE</button>
       <button id="exitGameBtn" class="dark-btn">EXIT GAME</button>
@@ -410,6 +393,7 @@ input,select{
 </section>
 
 <script type="module">
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 
 import {
@@ -418,8 +402,7 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   sendPasswordResetEmail,
-  signOut,
-  updateProfile
+  signOut
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
 import {
@@ -431,7 +414,7 @@ import {
   onValue
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
-// आपकी Firebase Configuration — बिना बदलाव
+// Existing Firebase configuration preserved
 const firebaseConfig = {
   apiKey: "AIzaSyCAtTQn53Ac9-Bc6m3yMcCn_Gje3wxfl1Q",
   authDomain: "card-club-mgp-sk-9c4a7.firebaseapp.com",
@@ -462,29 +445,26 @@ function showBox(id) {
 }
 
 function showLoginMessage(message) {
-  const box = $("loginMessage") || $("authMessage");
+  const box = $("loginMessage");
   if (box) box.textContent = message;
-  else alert(message);
 }
 
 function showRoomMessage(message) {
   const box = $("roomMessage");
   if (box) box.textContent = message;
-  else alert(message);
 }
 
 function showGameMessage(message) {
   const box = $("gameMessage");
   if (box) box.textContent = message;
-  else alert(message);
 }
 
 function getEmail() {
-  return ($("emailInput")?.value || $("loginEmail")?.value || "").trim();
+  return ($("emailInput")?.value || "").trim();
 }
 
 function getPassword() {
-  return $("passwordInput")?.value || $("loginPassword")?.value || "";
+  return $("passwordInput")?.value || "";
 }
 
 async function loginUser() {
@@ -492,13 +472,13 @@ async function loginUser() {
   const password = getPassword();
 
   if (!email || !password) {
-    showLoginMessage("Email और Password भरिए।");
+    showLoginMessage("Enter your email and password.");
     return;
   }
 
   try {
     await signInWithEmailAndPassword(auth, email, password);
-    showLoginMessage("Login successful!");
+    showLoginMessage("Login successful.");
   } catch (error) {
     showLoginMessage(error.message);
   }
@@ -509,18 +489,18 @@ async function registerUser() {
   const password = getPassword();
 
   if (!email || !password) {
-    showLoginMessage("Email और Password भरिए।");
+    showLoginMessage("Enter your email and password.");
     return;
   }
 
   if (password.length < 6) {
-    showLoginMessage("Password कम से कम 6 अक्षर का होना चाहिए।");
+    showLoginMessage("Password must be at least 6 characters.");
     return;
   }
 
   try {
     await createUserWithEmailAndPassword(auth, email, password);
-    showLoginMessage("Account created successfully!");
+    showLoginMessage("Account created successfully.");
   } catch (error) {
     showLoginMessage(error.message);
   }
@@ -530,13 +510,13 @@ async function resetUserPassword() {
   const email = getEmail();
 
   if (!email) {
-    showLoginMessage("पहले अपना Email लिखिए।");
+    showLoginMessage("Enter your email address first.");
     return;
   }
 
   try {
     await sendPasswordResetEmail(auth, email);
-    showLoginMessage("Password reset link आपके Email पर भेज दिया गया है।");
+    showLoginMessage("Password reset link sent to your email.");
   } catch (error) {
     showLoginMessage(error.message);
   }
@@ -544,12 +524,12 @@ async function resetUserPassword() {
 
 async function logoutUser() {
   try {
-    if (activeRoomListener && activeRoomId) {
-      // Room listener को बंद करना
+    if (activeRoomListener) {
       activeRoomListener();
       activeRoomListener = null;
     }
 
+    activeRoomId = null;
     await signOut(auth);
   } catch (error) {
     alert(error.message);
@@ -585,31 +565,21 @@ function loadUserProfile() {
   const user = auth.currentUser;
   if (!user) return;
 
-  const emailBox = $("profileEmail");
-  if (emailBox) emailBox.textContent = user.email || "";
-
-  const nameBox = $("profileName");
-  if (nameBox) {
-    nameBox.textContent = user.displayName || "Player";
-  }
+  $("profileEmail").textContent = user.email || "";
+  $("profileName").textContent = user.displayName || "Player";
 }
 
-async function openProfile() {
+function openProfile() {
   loadUserProfile();
   showBox("profileBox");
 }
 
-async function openDashboard() {
+function openDashboard() {
   showBox("dashboardBox");
 }
 
 function openSettings() {
   showBox("settingsBox");
-}
-
-function loadSettings() {
-  const sound = $("soundSetting");
-  if (sound) sound.checked = true;
 }
 
 function saveSettings() {
@@ -628,7 +598,7 @@ async function createRoomRecord() {
   const user = auth.currentUser;
 
   if (!user) {
-    showRoomMessage("पहले Login कीजिए।");
+    showRoomMessage("Please login first.");
     return;
   }
 
@@ -653,11 +623,9 @@ async function createRoomRecord() {
     await set(ref(database, "rooms/" + roomId), roomData);
 
     activeRoomId = roomId;
+    $("roomCodeInput").value = roomId;
 
-    const roomInput = $("roomCodeInput") || $("joinRoomInput");
-    if (roomInput) roomInput.value = roomId;
-
-    showRoomMessage("Room Created: " + roomId);
+    showRoomMessage("Room created: " + roomId);
     listenToRoom(roomId);
   } catch (error) {
     showRoomMessage("Room create error: " + error.message);
@@ -668,15 +636,14 @@ async function joinRoomRecord() {
   const user = auth.currentUser;
 
   if (!user) {
-    showRoomMessage("पहले Login कीजिए।");
+    showRoomMessage("Please login first.");
     return;
   }
 
-  const roomInput = $("roomCodeInput") || $("joinRoomInput");
-  const roomId = cleanRoomId(roomInput?.value);
+  const roomId = cleanRoomId($("roomCodeInput").value);
 
   if (!roomId) {
-    showRoomMessage("Room ID डालिए।");
+    showRoomMessage("Enter a Room ID.");
     return;
   }
 
@@ -685,7 +652,7 @@ async function joinRoomRecord() {
     const snapshot = await get(roomRef);
 
     if (!snapshot.exists()) {
-      showRoomMessage("Room नहीं मिला। Room ID जाँचिए।");
+      showRoomMessage("Room not found. Check the Room ID.");
       return;
     }
 
@@ -695,18 +662,18 @@ async function joinRoomRecord() {
 
     if (players[user.uid]) {
       activeRoomId = roomId;
-      showRoomMessage("आप पहले से इस Room में हैं।");
+      showRoomMessage("You are already in this room.");
       listenToRoom(roomId);
       return;
     }
 
     if (room.status !== "waiting") {
-      showRoomMessage("यह Room अभी Join नहीं किया जा सकता।");
+      showRoomMessage("This room is not accepting players.");
       return;
     }
 
     if (playerIds.length >= (room.maxPlayers || 6)) {
-      showRoomMessage("Room में 6 खिलाड़ी पूरे हो चुके हैं।");
+      showRoomMessage("This room is full.");
       return;
     }
 
@@ -717,7 +684,7 @@ async function joinRoomRecord() {
     });
 
     activeRoomId = roomId;
-    showRoomMessage("Room Joined Successfully!");
+    showRoomMessage("Room joined successfully.");
     listenToRoom(roomId);
 
   } catch (error) {
@@ -732,12 +699,11 @@ function listenToRoom(roomId) {
   }
 
   activeRoomId = roomId;
-
   const roomRef = ref(database, "rooms/" + roomId);
 
   activeRoomListener = onValue(roomRef, snapshot => {
     if (!snapshot.exists()) {
-      showRoomMessage("Room अब उपलब्ध नहीं है।");
+      showRoomMessage("Room is no longer available.");
       return;
     }
 
@@ -745,62 +711,36 @@ function listenToRoom(roomId) {
     const players = room.players || {};
     const count = Object.keys(players).length;
 
-    const countBox = $("roomPlayerCount");
-    if (countBox) {
-      countBox.textContent = count + "/" + (room.maxPlayers || 6);
-    }
+    $("roomPlayerCount").textContent =
+      count + "/" + (room.maxPlayers || 6);
 
-    const idBox = $("currentRoomId");
-    if (idBox) idBox.textContent = roomId;
+    $("currentRoomId").textContent = roomId;
   }, error => {
     showRoomMessage("Room listener error: " + error.message);
   });
 }
 
-// Button connections
+// Button helper
 function connectButton(ids, callback) {
-  for (const id of ids) {
+  ids.forEach(id => {
     const button = $(id);
     if (button) button.addEventListener("click", callback);
-  }
+  });
 }
 
-connectButton(["loginBtn", "signInBtn"], loginUser);
-connectButton(["registerBtn", "signUpBtn"], registerUser);
-connectButton(["forgotPasswordBtn", "resetPasswordBtn"], resetUserPassword);
+// Login and dashboard buttons
+connectButton(["loginBtn"], loginUser);
+connectButton(["registerBtn"], registerUser);
+connectButton(["forgotPasswordBtn"], resetUserPassword);
 connectButton(["logoutBtn"], logoutUser);
 
 connectButton(["profileBtn"], openProfile);
 connectButton(["settingsBtn"], openSettings);
-connectButton(["backDashboardBtn"], openDashboard);
+connectButton(["backDashboardBtn","backDashboardBtn2"], openDashboard);
 connectButton(["saveSettingsBtn"], saveSettings);
 
 connectButton(["createRoomBtn"], createRoomRecord);
 connectButton(["joinRoomBtn"], joinRoomRecord);
-
-connectButton(["practiceBtn", "startPracticeBtn"], () => {
-  if (typeof startCardsGame === "function") {
-    startCardsGame("Practice");
-  }
-});
-
-connectButton(["pointRummyBtn"], () => {
-  if (typeof startCardsGame === "function") {
-    startCardsGame("Point Rummy");
-  }
-});
-
-connectButton(["poolRummyBtn"], () => {
-  if (typeof startCardsGame === "function") {
-    startCardsGame("Pool Rummy");
-  }
-});
-
-connectButton(["dealsRummyBtn"], () => {
-  if (typeof startCardsGame === "function") {
-    startCardsGame("Deals Rummy");
-  }
-});
 
 onAuthStateChanged(auth, async user => {
   if (user) {
@@ -813,9 +753,9 @@ onAuthStateChanged(auth, async user => {
 });
 
 console.log("13 Cards Club Firebase connected.");
- 
+
 // ========================================
-// 13 CARDS CLUB - CARD GAME ENGINE
+// CARD GAME ENGINE
 // ========================================
 
 let gameDeck = [];
@@ -826,12 +766,13 @@ let playerGroups = [];
 let gameStarted = false;
 let hasDrawnCard = false;
 let dragState = null;
+let sortModeActive = false;
 
 const suits = [
-  { symbol: "♠", color: "black" },
-  { symbol: "♥", color: "red" },
-  { symbol: "♦", color: "red" },
-  { symbol: "♣", color: "black" }
+  {symbol:"♠",color:"black"},
+  {symbol:"♥",color:"red"},
+  {symbol:"♦",color:"red"},
+  {symbol:"♣",color:"black"}
 ];
 
 const ranks = [
@@ -844,23 +785,23 @@ function createDeck() {
 
   for (let pack = 0; pack < 2; pack++) {
     for (const suit of suits) {
-      for (let i = 0; i < ranks.length; i++) {
+      for (const rank of ranks) {
         deck.push({
-          id: "p" + pack + "-" + suit.symbol + "-" + ranks[i],
-          rank: ranks[i],
-          suit: suit.symbol,
-          color: suit.color,
-          joker: false
+          id:"p" + pack + "-" + suit.symbol + "-" + rank,
+          rank,
+          suit:suit.symbol,
+          color:suit.color,
+          joker:false
         });
       }
     }
 
     deck.push({
-      id: "joker-" + pack,
-      rank: "JOKER",
-      suit: "★",
-      color: "red",
-      joker: true
+      id:"joker-" + pack,
+      rank:"JOKER",
+      suit:"★",
+      color:"red",
+      joker:true
     });
   }
 
@@ -870,15 +811,13 @@ function createDeck() {
 function shuffleDeck(deck) {
   for (let i = deck.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [deck[i], deck[j]] = [deck[j], deck[i]];
+    [deck[i],deck[j]] = [deck[j],deck[i]];
   }
-
   return deck;
 }
 
 function startCardsGame(gameName = "Practice") {
   gameDeck = shuffleDeck(createDeck());
-
   playerHand = [];
   discardPile = [];
   selectedCards = [];
@@ -886,6 +825,7 @@ function startCardsGame(gameName = "Practice") {
 
   gameStarted = true;
   hasDrawnCard = false;
+  sortModeActive = false;
 
   for (let i = 0; i < 13; i++) {
     playerHand.push(gameDeck.pop());
@@ -893,25 +833,23 @@ function startCardsGame(gameName = "Practice") {
 
   discardPile.push(gameDeck.pop());
 
-  const modeLabel = $("gameModeLabel");
-  if (modeLabel) modeLabel.textContent = gameName;
-
-  const message = $("gameMessage");
-  if (message) {
-    message.textContent =
-      "आपके 13 कार्ड तैयार हैं। कार्ड को खींचकर अपनी जगह बदल सकते हैं।";
-  }
+  $("gameModeLabel").textContent = gameName;
+  $("sortGroupBtn").textContent = "SORT";
+  showGameMessage("Your 13 cards are ready.");
 
   showBox("gameBox");
-  document.body.classList.add("game-active");
-
   renderCards();
-  renderGroups();
   updateGameTable();
 }
 
+// Start selected game mode
+connectButton(["practiceBtn"], () => startCardsGame("Practice"));
+connectButton(["pointRummyBtn"], () => startCardsGame("Point Rummy"));
+connectButton(["poolRummyBtn"], () => startCardsGame("Pool Rummy"));
+connectButton(["dealsRummyBtn"], () => startCardsGame("Deals Rummy"));
+
 // ========================================
-// CARD RENDER
+// CARD RENDERING
 // ========================================
 
 function getGroupForCard(cardId) {
@@ -926,7 +864,7 @@ function renderCards() {
 
   area.innerHTML = "";
 
-  playerHand.forEach(card => {
+  playerHand.forEach((card, index) => {
     const button = document.createElement("button");
 
     button.type = "button";
@@ -934,6 +872,9 @@ function renderCards() {
     button.dataset.cardId = card.id;
 
     const groupIndex = getGroupForCard(card.id);
+    const previousGroupIndex = index > 0
+      ? getGroupForCard(playerHand[index - 1].id)
+      : -1;
 
     if (card.color === "red") {
       button.classList.add("red");
@@ -945,31 +886,25 @@ function renderCards() {
 
     if (groupIndex !== -1) {
       button.classList.add("grouped");
-      button.title = "Group " + (groupIndex + 1);
+
+      if (groupIndex !== previousGroupIndex) {
+        button.classList.add("group-start");
+      }
     }
 
     button.textContent = card.joker
       ? "★"
       : card.rank + card.suit;
 
-    if (groupIndex !== -1) {
-      const mark = document.createElement("span");
-      mark.className = "group-mark";
-      mark.textContent = "G" + (groupIndex + 1);
-      button.appendChild(mark);
-    }
-
     button.addEventListener("click", () => {
       if (button.dataset.dragged === "1") {
         button.dataset.dragged = "0";
         return;
       }
-
       toggleCardSelection(card.id);
     });
 
     attachCardDrag(button, card);
-
     area.appendChild(button);
   });
 }
@@ -985,7 +920,7 @@ function toggleCardSelection(cardId) {
 }
 
 // ========================================
-// DRAG CARD LEFT / RIGHT
+// DRAG AND REORDER CARDS
 // ========================================
 
 function attachCardDrag(button, card) {
@@ -994,18 +929,16 @@ function attachCardDrag(button, card) {
 
     dragState = {
       button,
-      cardId: card.id,
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      moved: false
+      cardId:card.id,
+      pointerId:event.pointerId,
+      startX:event.clientX,
+      startY:event.clientY,
+      moved:false
     };
 
     try {
       button.setPointerCapture(event.pointerId);
-    } catch (error) {
-      // Pointer capture may not be supported.
-    }
+    } catch (error) {}
   });
 
   button.addEventListener("pointermove", event => {
@@ -1025,10 +958,8 @@ function attachCardDrag(button, card) {
       button.classList.add("dragging");
 
       const target = document.elementFromPoint(
-        event.clientX,
-        event.clientY
+        event.clientX,event.clientY
       );
-
       const targetCard = target?.closest(".demo-card");
 
       if (
@@ -1040,14 +971,10 @@ function attachCardDrag(button, card) {
         const middle = rect.left + rect.width / 2;
 
         if (event.clientX < middle) {
-          targetCard.parentElement.insertBefore(
-            button,
-            targetCard
-          );
+          targetCard.parentElement.insertBefore(button,targetCard);
         } else {
           targetCard.parentElement.insertBefore(
-            button,
-            targetCard.nextSibling
+            button,targetCard.nextSibling
           );
         }
       }
@@ -1060,18 +987,16 @@ function attachCardDrag(button, card) {
     if (dragState.pointerId !== event.pointerId) return;
 
     const wasMoved = dragState.moved;
-
     button.classList.remove("dragging");
 
     if (wasMoved) {
       const area = $("playerCards");
-
       const newOrder = Array.from(
         area.querySelectorAll(".demo-card")
       ).map(el => el.dataset.cardId);
 
       const handMap = new Map(
-        playerHand.map(item => [item.id, item])
+        playerHand.map(item => [item.id,item])
       );
 
       playerHand = newOrder
@@ -1079,99 +1004,27 @@ function attachCardDrag(button, card) {
         .filter(Boolean);
 
       button.dataset.dragged = "1";
-      selectedCards = selectedCards.filter(
-        id => id !== card.id
-      );
+      selectedCards = selectedCards.filter(id => id !== card.id);
     }
 
     dragState = null;
-
-    if (wasMoved) {
-      renderCards();
-    }
+    if (wasMoved) renderCards();
   }
 
-  button.addEventListener("pointerup", finishDrag);
-  button.addEventListener("pointercancel", finishDrag);
+  button.addEventListener("pointerup",finishDrag);
+  button.addEventListener("pointercancel",finishDrag);
 }
 
 // ========================================
-// GROUP SYSTEM
-// ========================================
-
-function makeGroup() {
-  if (selectedCards.length < 2) {
-    showGameMessage("ग्रुप बनाने के लिए कम से कम 2 कार्ड चुनिए।");
-    return;
-  }
-
-  if (selectedCards.length > 13) {
-    showGameMessage("एक ग्रुप में अधिकतम 13 कार्ड हो सकते हैं।");
-    return;
-  }
-
-  // पुराने ग्रुप से चुने कार्ड हटाएँ,
-  // लेकिन कार्ड हाथ से गायब नहीं होंगे।
-  playerGroups.forEach(group => {
-    group.cardIds = group.cardIds.filter(
-      id => !selectedCards.includes(id)
-    );
-  });
-
-  playerGroups = playerGroups.filter(
-    group => group.cardIds.length > 0
-  );
-
-  if (playerGroups.length >= 5) {
-    showGameMessage("अधिकतम 5 ग्रुप ही बना सकते हैं।");
-    return;
-  }
-
-  const newGroup = {
-    id: "group-" + Date.now(),
-    cardIds: [...selectedCards]
-  };
-
-  playerGroups.push(newGroup);
-
-  selectedCards = [];
-
-  renderCards();
-  renderGroups();
-
-  showGameMessage(
-    "ग्रुप बन गया! आपके कार्ड अपनी जगह पर ही रहेंगे।"
-  );
-}
-
-function renderGroups() {
-  const area = $("groupArea");
-  if (!area) return;
-
-  area.innerHTML = "";
-
-  playerGroups.forEach((group, index) => {
-    const chip = document.createElement("div");
-
-    chip.className = "group-chip";
-    chip.textContent =
-      "GROUP " + (index + 1) +
-      " • " + group.cardIds.length + " CARDS";
-
-    area.appendChild(chip);
-  });
-}
-
-// ========================================
-// SORT CARDS
+// SORT AND GROUP BUTTON
 // ========================================
 
 function sortCards() {
-  playerHand.sort((a, b) => {
+  const suitOrder = ["♠","♥","♦","♣"];
+
+  playerHand.sort((a,b) => {
     if (a.joker) return 1;
     if (b.joker) return -1;
-
-    const suitOrder = ["♠","♥","♦","♣"];
 
     const suitDifference =
       suitOrder.indexOf(a.suit) -
@@ -1182,25 +1035,83 @@ function sortCards() {
     return ranks.indexOf(a.rank) - ranks.indexOf(b.rank);
   });
 
+  selectedCards = [];
   renderCards();
+  showGameMessage("Cards sorted. Select cards to create groups.");
+}
 
-  showGameMessage("कार्ड क्रम में लगा दिए गए।");
+function handleSortGroupButton() {
+  if (!sortModeActive) {
+    sortCards();
+    sortModeActive = true;
+    $("sortGroupBtn").textContent = "GROUP";
+    return;
+  }
+
+  makeGroup();
 }
 
 // ========================================
-// DRAW CARD
+// GROUP SYSTEM
+// ========================================
+
+function makeGroup() {
+  if (selectedCards.length < 2) {
+    showGameMessage("Select at least 2 cards to create a group.");
+    return;
+  }
+
+  if (selectedCards.length > 13) {
+    showGameMessage("A group can contain up to 13 cards.");
+    return;
+  }
+
+  const selectedIds = [...selectedCards];
+
+  // Remove selected cards from their previous groups.
+  playerGroups.forEach(group => {
+    group.cardIds = group.cardIds.filter(
+      id => !selectedIds.includes(id)
+    );
+  });
+
+  playerGroups = playerGroups.filter(
+    group => group.cardIds.length > 0
+  );
+
+  // Do not create more than five groups.
+  if (playerGroups.length >= 5) {
+    selectedCards = [];
+    renderCards();
+    showGameMessage("Maximum 5 groups allowed.");
+    return;
+  }
+
+  playerGroups.push({
+    id:"group-" + Date.now(),
+    cardIds:selectedIds
+  });
+
+  selectedCards = [];
+
+  renderCards();
+  showGameMessage("Group created.");
+}
+
+// ========================================
+// DRAW FROM DECK
 // ========================================
 
 function drawFromDeck() {
   if (!gameStarted) return;
 
   if (hasDrawnCard) {
-    showGameMessage("पहले अपना एक कार्ड DISCARD कीजिए।");
+    showGameMessage("Discard one card before drawing again.");
     return;
   }
 
   if (gameDeck.length === 0) {
-    showGameMessage("Deck खाली है।");
+    showGameMessage("The deck is empty.");
     return;
   }
 
@@ -1210,19 +1121,23 @@ function drawFromDeck() {
   renderCards();
   updateGameTable();
 
-  showGameMessage("एक कार्ड उठाया गया। अब एक कार्ड DISCARD करें।");
+  showGameMessage("Card drawn. Select one card and discard it.");
 }
+
+// ========================================
+// PICK FROM DISCARD PILE
+// ========================================
 
 function drawFromDiscard() {
   if (!gameStarted) return;
 
   if (hasDrawnCard) {
-    showGameMessage("पहले अपना एक कार्ड DISCARD कीजिए।");
+    showGameMessage("Discard one card before picking again.");
     return;
   }
 
   if (discardPile.length === 0) {
-    showGameMessage("Discard pile खाली है।");
+    showGameMessage("The discard pile is empty.");
     return;
   }
 
@@ -1232,23 +1147,23 @@ function drawFromDiscard() {
   renderCards();
   updateGameTable();
 
-  showGameMessage("Discard pile से कार्ड उठाया गया।");
+  showGameMessage("Card picked. Select one card and discard it.");
 }
 
 // ========================================
-// DISCARD CARD
+// DISCARD SELECTED CARD
 // ========================================
 
 function discardSelectedCard() {
   if (!gameStarted) return;
 
   if (!hasDrawnCard) {
-    showGameMessage("पहले Deck या Discard pile से कार्ड उठाइए।");
+    showGameMessage("Draw a card before discarding.");
     return;
   }
 
   if (selectedCards.length !== 1) {
-    showGameMessage("Discard करने के लिए केवल 1 कार्ड चुनिए।");
+    showGameMessage("Select exactly one card to discard.");
     return;
   }
 
@@ -1259,16 +1174,14 @@ function discardSelectedCard() {
   );
 
   if (index === -1) {
-    showGameMessage("कार्ड नहीं मिला।");
+    showGameMessage("Selected card not found.");
     return;
   }
 
-  const discardedCard = playerHand.splice(index, 1)[0];
-
+  const discardedCard = playerHand.splice(index,1)[0];
   discardPile.push(discardedCard);
 
-  // Discard हुआ कार्ड किसी ग्रुप में हो तो
-  // उसकी group membership हटा दें।
+  // Remove discarded card from any visual group.
   playerGroups.forEach(group => {
     group.cardIds = group.cardIds.filter(
       id => id !== cardId
@@ -1283,14 +1196,13 @@ function discardSelectedCard() {
   hasDrawnCard = false;
 
   renderCards();
-  renderGroups();
   updateGameTable();
 
-  showGameMessage("कार्ड DISCARD हो गया।");
+  showGameMessage("Card discarded.");
 }
 
 // ========================================
-// TABLE UPDATE
+// UPDATE TABLE
 // ========================================
 
 function updateGameTable() {
@@ -1309,19 +1221,21 @@ function updateGameTable() {
       : "EMPTY";
 
     discardBox.style.color =
-      top && top.color === "red" ? "#e44c4c" : "#e7c56b";
+      top && top.color === "red"
+        ? "#e44c4c"
+        : "#e7c56b";
   }
 }
 
 // ========================================
-// DECLARE DEMO
+// DECLARE
 // ========================================
 
 function declareGame() {
   if (!gameStarted) return;
 
   showGameMessage(
-    "यह अभी Practice Demo है। असली Rummy Declaration और नियमों की जाँच अलग से लागू करनी होगी।"
+    "Declaration is not available yet. Full Rummy validation is still required."
   );
 }
 
@@ -1332,6 +1246,7 @@ function declareGame() {
 function exitGame() {
   gameStarted = false;
   hasDrawnCard = false;
+  sortModeActive = false;
 
   gameDeck = [];
   playerHand = [];
@@ -1339,7 +1254,7 @@ function exitGame() {
   selectedCards = [];
   playerGroups = [];
 
-  document.body.classList.remove("game-active");
+  $("sortGroupBtn").textContent = "SORT";
 
   showBox("dashboardBox");
 }
@@ -1348,28 +1263,18 @@ function exitGame() {
 // GAME BUTTON CONNECTIONS
 // ========================================
 
-connectButton(["drawBtn", "tableDrawBtn"], drawFromDeck);
-
-connectButton(["tableDiscardBtn"], drawFromDiscard);
-
-connectButton(["sortBtn"], sortCards);
-
-connectButton(["makeGroupBtn"], makeGroup);
-
-connectButton(["discardBtn"], discardSelectedCard);
-
-connectButton(["declareBtn"], declareGame);
-
-connectButton(["exitGameBtn"], exitGame);
-
-connectButton(["backDashboardBtn2"], openDashboard);
+connectButton(["drawBtn","tableDrawBtn"],drawFromDeck);
+connectButton(["tableDiscardBtn"],drawFromDiscard);
+connectButton(["sortGroupBtn"],handleSortGroupButton);
+connectButton(["discardBtn"],discardSelectedCard);
+connectButton(["declareBtn"],declareGame);
+connectButton(["exitGameBtn"],exitGame);
 
 // Initial display
 renderCards();
-renderGroups();
 updateGameTable();
 
-console.log("13 Cards Club game engine loaded.");
+console.log("13 Cards Club game interface loaded.");
 
 </script>
 </body>
