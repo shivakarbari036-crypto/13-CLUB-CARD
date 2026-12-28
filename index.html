@@ -112,39 +112,34 @@ input,select{
   border-radius:12px;
   margin:12px 0;
 }
-.game-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  color:var(--gold);
-  font-weight:bold;
-  padding:4px 2px 12px;
-}
-.game-header span:first-child{letter-spacing:1px}
-.game-header span:last-child{
-  border:1px solid var(--gold2);
-  border-radius:20px;
-  padding:6px 12px;
-  font-size:12px;
+
+/* GAME HEADER HIDDEN */
+#gameBox .game-header{
+  display:none!important;
 }
 
-/* PREMIUM GREEN OVAL TABLE */
+/* SQUARE MOBILE TABLE */
+#gameBox .main-panel{
+  max-width:500px;
+  width:100%;
+  margin:4px auto;
+  padding:5px;
+  border-radius:12px;
+}
 .table-area{
   position:relative;
-  margin:12px 0 14px;
-  padding:112px 12px 14px;
-  min-height:590px;
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-end;
-  gap:12px;
+  width:100%;
+  aspect-ratio:1/1;
+  min-height:0;
+  height:auto;
+  margin:0;
+  padding:0;
   overflow:hidden;
   isolation:isolate;
-  border:9px solid #292d2b;
+  border:7px solid #292d2b;
   outline:2px solid #777a70;
-  outline-offset:2px;
-  border-radius:50% / 25%;
+  outline-offset:1px;
+  border-radius:12px;
   background:
     radial-gradient(ellipse at 50% 42%,
       #079b45 0%,
@@ -155,15 +150,15 @@ input,select{
     inset 0 0 0 3px #b4b7a355,
     inset 0 0 24px #001c0b99,
     inset 0 -18px 35px #00250f66,
-    0 8px 20px #000a;
+    0 5px 14px #000a;
 }
 .table-area:before{
   content:"";
   position:absolute;
   z-index:0;
-  inset:7px;
+  inset:6px;
   border:2px solid #a9ada066;
-  border-radius:50% / 25%;
+  border-radius:8px;
   box-shadow:inset 0 0 16px #001b0b66;
   pointer-events:none;
 }
@@ -173,30 +168,33 @@ input,select{
   z-index:0;
   inset:0;
   border-radius:inherit;
-  background:
-    radial-gradient(ellipse at center,transparent 52%,#001b0b22 100%);
+  background:radial-gradient(
+    ellipse at center,
+    transparent 52%,
+    #001b0b22 100%
+  );
   pointer-events:none;
 }
 .table-exit{
   position:absolute;
-  top:15px;
-  left:15px;
-  width:34px;
-  height:34px;
+  top:7px;
+  left:7px;
+  width:29px;
+  height:29px;
   padding:0;
   margin:0;
   border:1px solid #d5d5c5;
   border-radius:50%;
   background:#17221c;
   color:#fff;
-  font-size:19px;
+  font-size:18px;
   font-weight:bold;
-  line-height:31px;
+  line-height:27px;
   text-align:center;
   z-index:20;
 }
 
-/* SIX PLAYER SEATS */
+/* SIX SMALL PLAYER AVATARS */
 .table-seats{
   position:absolute;
   inset:0;
@@ -208,84 +206,81 @@ input,select{
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:5px;
-  min-width:92px;
-  max-width:116px;
-  padding:4px 9px 4px 5px;
-  color:#fff;
-  background:linear-gradient(180deg,#303633,#101512);
-  border:1px solid #858b83;
-  border-radius:24px;
-  box-shadow:
-    0 3px 7px #000b,
-    inset 0 1px 2px #ffffff22;
-  font-size:10px;
-  font-weight:bold;
-  white-space:nowrap;
+  width:35px;
+  height:35px;
+  min-width:0;
+  max-width:none;
+  padding:0;
+  background:transparent;
+  border:0;
+  border-radius:50%;
+  box-shadow:none;
 }
 .seat-avatar{
-  width:34px;
-  height:34px;
+  width:32px;
+  height:32px;
   flex-shrink:0;
   display:flex;
   align-items:center;
   justify-content:center;
   overflow:hidden;
-  border:2px solid #e4e0c6;
+  border:2px solid #e7c56b;
   border-radius:50%;
-  background:
-    radial-gradient(circle at 50% 35%,#f3e6c8 0 38%,#d7c9a5 39% 100%);
+  background:radial-gradient(
+    circle at 50% 35%,
+    #f3e6c8 0 38%,
+    #d7c9a5 39% 100%
+  );
   color:transparent;
   font-size:0;
-  box-shadow:0 1px 5px #0008;
+  box-shadow:0 2px 6px #0009;
 }
 .seat-avatar:before{
   content:"👤";
   color:#514b3d;
-  font-size:21px;
+  font-size:19px;
   line-height:1;
 }
+
+/* AVATARS IN A GENTLE CURVE */
 .seat-1{
-  top:5%;
-  left:50%;
-  transform:translateX(-50%);
+  top:7%;
+  left:7%;
 }
 .seat-2{
-  top:19%;
-  left:15%;
+  top:4%;
+  left:23%;
 }
 .seat-3{
-  top:19%;
-  right:15%;
+  top:2%;
+  left:40%;
 }
 .seat-4{
-  top:39%;
-  left:2%;
+  top:2%;
+  right:40%;
 }
 .seat-5{
-  top:39%;
-  right:2%;
+  top:4%;
+  right:23%;
 }
 .seat-6{
-  bottom:116px;
-  left:50%;
-  transform:translateX(-50%);
-  border-color:#e7c56b;
+  top:7%;
+  right:7%;
 }
 
-/* DECK AND DISCARD PILES */
+/* DECK AND DISCARD */
 .table-center{
   position:absolute;
   z-index:3;
-  top:38%;
+  top:43%;
   left:50%;
   transform:translate(-50%,-50%);
   display:flex;
   justify-content:center;
   align-items:center;
-  gap:24px;
+  gap:22px;
   width:auto;
-  min-height:90px;
+  min-height:80px;
   margin:0;
   padding:5px;
 }
@@ -293,11 +288,11 @@ input,select{
   display:flex;
   flex-direction:column;
   align-items:center;
-  min-width:54px;
+  min-width:48px;
 }
 .deck-pile,.discard-pile{
-  width:54px;
-  height:76px;
+  width:49px;
+  height:68px;
   border:2px solid #e7c56b;
   border-radius:7px;
   display:flex;
@@ -311,12 +306,13 @@ input,select{
 }
 .deck-pile{
   position:relative;
-  background:
-    linear-gradient(145deg,#c9151d,#8e0710 65%,#62040a);
+  background:linear-gradient(
+    145deg,#c9151d,#8e0710 65%,#62040a
+  );
   border:2px solid #a80d15;
   color:#fff;
   font-family:Georgia,serif;
-  font-size:39px;
+  font-size:36px;
   font-style:italic;
   letter-spacing:-3px;
   text-shadow:1px 2px 2px #4b0000;
@@ -329,7 +325,7 @@ input,select{
   background:#fff;
   border:2px solid #dedede;
   color:#111;
-  font-size:20px;
+  font-size:18px;
   font-weight:900;
   cursor:pointer;
 }
@@ -337,23 +333,26 @@ input,select{
 
 /* PLAYER HAND */
 .hand-panel{
-  position:relative;
+  position:absolute;
   z-index:4;
+  left:5px;
+  right:5px;
+  bottom:59px;
   margin:0;
-  padding:10px 5px 6px;
+  padding:5px 3px 3px;
   border:1px solid #d5b65e;
-  border-radius:12px;
+  border-radius:9px;
   background:#0d2b1df2;
-  min-height:112px;
+  min-height:0;
   box-shadow:0 3px 10px #0008;
 }
 .hand-title{
   text-align:center;
   color:var(--gold);
   font-weight:bold;
-  margin:2px 0 6px;
-  letter-spacing:.7px;
-  font-size:13px;
+  margin:1px 0 3px;
+  letter-spacing:.5px;
+  font-size:11px;
 }
 #playerCards{
   display:flex;
@@ -362,10 +361,10 @@ input,select{
   justify-content:flex-start;
   gap:0;
   width:100%;
-  min-height:88px;
+  min-height:67px;
   overflow-x:auto;
   overflow-y:hidden;
-  padding:10px 5px 12px;
+  padding:5px 3px 7px;
   scrollbar-width:thin;
   scrollbar-color:var(--gold2) #10251c;
   touch-action:pan-x;
@@ -373,15 +372,15 @@ input,select{
 }
 .demo-card{
   position:relative;
-  flex:0 0 clamp(38px,10vw,52px);
-  width:clamp(38px,10vw,52px);
-  height:76px;
+  flex:0 0 clamp(34px,9vw,45px);
+  width:clamp(34px,9vw,45px);
+  height:59px;
   margin-left:-3px;
   border:1px solid #d7d7d7;
-  border-radius:6px;
+  border-radius:5px;
   background:#fff;
   color:#111;
-  font-size:15px;
+  font-size:13px;
   font-weight:bold;
   display:flex;
   justify-content:center;
@@ -395,7 +394,7 @@ input,select{
 .demo-card:first-child{margin-left:0}
 .demo-card.red{color:#d52222}
 .demo-card.selected{
-  transform:translateY(-8px);
+  transform:translateY(-6px);
   border:2px solid var(--gold2);
   box-shadow:0 0 8px var(--gold);
   z-index:2;
@@ -404,7 +403,7 @@ input,select{
   border:2px solid var(--gold2);
   box-shadow:0 0 5px var(--gold);
 }
-.demo-card.group-start{margin-left:9px}
+.demo-card.group-start{margin-left:8px}
 .demo-card.dragging{
   opacity:.25;
   transform:scale(.96);
@@ -413,8 +412,8 @@ input,select{
   position:fixed;
   z-index:99999;
   pointer-events:none;
-  width:48px;
-  height:74px;
+  width:42px;
+  height:62px;
   border:2px solid var(--gold2);
   border-radius:7px;
   background:#fff;
@@ -422,7 +421,7 @@ input,select{
   display:flex;
   align-items:center;
   justify-content:center;
-  font-size:16px;
+  font-size:15px;
   font-weight:900;
   box-shadow:0 8px 20px #0009;
   transform:translate(-50%,-50%) scale(1.08);
@@ -432,64 +431,64 @@ input,select{
   outline:3px solid #ffe28a!important;
   box-shadow:0 0 14px #ffe28a!important;
 }
+
+/* BOTTOM GAME BUTTONS */
 .game-controls{
-  position:relative;
+  position:absolute;
   z-index:5;
+  left:5px;
+  right:5px;
+  bottom:5px;
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:7px;
+  gap:5px;
   margin:0;
-  padding:8px;
+  padding:5px;
   border:1px solid #d5b65e;
-  border-radius:12px;
+  border-radius:9px;
   background:#0c281bf2;
 }
 .game-controls button{
   margin:0;
-  padding:10px 4px;
-  font-size:12px;
-  min-height:40px;
+  padding:8px 3px;
+  font-size:11px;
+  min-height:35px;
 }
 #sortGroupBtn{
   border-color:var(--gold);
   color:var(--gold);
 }
+
 @media(max-width:380px){
   .screen{padding:8px}
   .main-panel{padding:12px}
-  .table-area{
-    padding:105px 6px 12px;
-    min-height:570px;
-    border-width:7px;
+  #gameBox .main-panel{padding:4px}
+  .table-area{border-width:6px}
+  .seat{width:31px;height:31px}
+  .seat-avatar{width:28px;height:28px}
+  .seat-avatar:before{font-size:17px}
+  .table-center{gap:18px;top:43%}
+  .deck-pile,.discard-pile{
+    width:44px;
+    height:62px;
   }
-  .seat{
-    min-width:76px;
-    max-width:94px;
-    padding:3px 6px 3px 4px;
-    font-size:9px;
-    gap:3px;
-  }
-  .seat-avatar{width:29px;height:29px}
-  .seat-avatar:before{font-size:18px}
-  .seat-2{left:9%;top:19%}
-  .seat-3{right:9%;top:19%}
-  .seat-4{left:1%;top:39%}
-  .seat-5{right:1%;top:39%}
-  .seat-6{bottom:120px}
-  .table-center{gap:20px;top:38%}
-  .deck-pile,.discard-pile{width:48px;height:68px}
-  .deck-pile{font-size:35px}
+  .deck-pile{font-size:33px}
   .demo-card{
-    flex-basis:clamp(35px,9.5vw,42px);
-    width:clamp(35px,9.5vw,42px);
-    height:68px;
+    flex-basis:clamp(32px,8.8vw,39px);
+    width:clamp(32px,8.8vw,39px);
+    height:55px;
     margin-left:-4px;
-    font-size:13px;
+    font-size:12px;
   }
-  .demo-card.group-start{margin-left:8px}
-  .drag-ghost{width:42px;height:66px}
-  .game-controls{gap:5px;padding:6px}
-  .game-controls button{font-size:11px;padding:9px 2px}
+  .demo-card.group-start{margin-left:7px}
+  .drag-ghost{width:39px;height:58px}
+  .hand-panel{bottom:57px}
+  .game-controls{gap:4px;padding:4px}
+  .game-controls button{
+    font-size:10px;
+    padding:7px 2px;
+    min-height:33px;
+  }
 }
 </style>
 </head>
@@ -572,31 +571,25 @@ input,select{
     <div class="table-area" id="tableArea">
       <button id="exitGameBtn" class="table-exit" type="button" title="Exit game" aria-label="Exit game">←</button>
 
-      <!-- Six visual player positions -->
+      <!-- Six avatar-only player positions -->
       <div class="table-seats">
         <div class="seat seat-1">
-          <div class="seat-avatar">2</div>
-          <span>Opponent</span>
+          <div class="seat-avatar"></div>
         </div>
         <div class="seat seat-2">
-          <div class="seat-avatar">3</div>
-          <span>Seat 3</span>
+          <div class="seat-avatar"></div>
         </div>
         <div class="seat seat-3">
-          <div class="seat-avatar">4</div>
-          <span>Seat 4</span>
+          <div class="seat-avatar"></div>
         </div>
         <div class="seat seat-4">
-          <div class="seat-avatar">5</div>
-          <span>Seat 5</span>
+          <div class="seat-avatar"></div>
         </div>
         <div class="seat seat-5">
-          <div class="seat-avatar">6</div>
-          <span>Seat 6</span>
+          <div class="seat-avatar"></div>
         </div>
         <div class="seat seat-6">
-          <div class="seat-avatar">P</div>
-          <span>Player</span>
+          <div class="seat-avatar"></div>
         </div>
       </div>
 
@@ -1070,67 +1063,59 @@ connectButton(["practiceBtn"], () => startCardsGame("Practice"));
 connectButton(["pointRummyBtn"], () => startCardsGame("Point Rummy"));
 connectButton(["poolRummyBtn"], () => startCardsGame("Pool Rummy"));
 connectButton(["dealsRummyBtn"], () => startCardsGame("Deals Rummy"));
-  // ========================================
-// CARD RENDERING
-// ========================================
 
+// ========================================
+// CARD RENDERING
 function getGroupForCard(cardId) {
   return playerGroups.findIndex(group =>
     group.cardIds.includes(cardId)
   );
 }
 
-let suppressCardClick = false;
-
 function renderCards() {
-  const area = $("playerCards");
-  if (!area) return;
+  const container = document.getElementById("playerCards");
+  if (!container) return;
 
-  area.innerHTML = "";
+  container.innerHTML = "";
 
-  playerHand.forEach((card, index) => {
-    const button = document.createElement("button");
-
-    button.type = "button";
-    button.className = "demo-card";
-    button.dataset.cardId = card.id;
-
-    const groupIndex = getGroupForCard(card.id);
-    const previousGroupIndex = index > 0
-      ? getGroupForCard(playerHand[index - 1].id)
-      : -1;
-
-    if (card.color === "red") {
-      button.classList.add("red");
-    }
+  playerCards.forEach((card, index) => {
+    const cardEl = document.createElement("div");
+    cardEl.className = "playing-card";
+    cardEl.dataset.cardId = card.id;
+    cardEl.dataset.index = index;
 
     if (selectedCards.includes(card.id)) {
-      button.classList.add("selected");
+      cardEl.classList.add("selected");
     }
 
-    if (groupIndex !== -1) {
-      button.classList.add("grouped");
-
-      if (groupIndex !== previousGroupIndex) {
-        button.classList.add("group-start");
-      }
+    if (card.color === "red") {
+      cardEl.classList.add("red-card");
     }
 
-    button.textContent = card.joker
-      ? "★"
-      : card.rank + card.suit;
+    cardEl.innerHTML = `
+      <div class="card-corner">
+        <span>${card.value}</span>
+        <span>${card.suit}</span>
+      </div>
+      <div class="card-center">${card.suit}</div>
+      <div class="card-corner bottom">
+        <span>${card.value}</span>
+        <span>${card.suit}</span>
+      </div>
+    `;
 
-    button.addEventListener("click", () => {
-      if (suppressCardClick) {
-        suppressCardClick = false;
-        return;
-      }
+    cardEl.addEventListener("click", () => {
       toggleCardSelection(card.id);
     });
 
-    attachCardDrag(button, card);
-    area.appendChild(button);
+    cardEl.addEventListener("pointerdown", event => {
+      startDragCard(event, card.id, cardEl);
+    });
+
+    container.appendChild(cardEl);
   });
+
+  updateGroupDisplay();
 }
 
 function toggleCardSelection(cardId) {
@@ -1139,421 +1124,302 @@ function toggleCardSelection(cardId) {
   } else {
     selectedCards.push(cardId);
   }
-
   renderCards();
 }
 
-// ========================================
-// DRAG CARD ANYWHERE ON THE TABLE
-// ========================================
+let draggedCardId = null;
+let draggedCardElement = null;
+let activeDropX = 0;
 
-function attachCardDrag(button, card) {
-  button.addEventListener("pointerdown", event => {
-    if (event.button !== undefined && event.button !== 0) return;
-    if (activeDrag) return;
+function startDragCard(event, cardId, element) {
+  if (event.button !== undefined && event.button !== 0) return;
 
-    event.preventDefault();
+  draggedCardId = cardId;
+  draggedCardElement = element;
+  activeDropX = event.clientX;
 
-    const rect = button.getBoundingClientRect();
-    const ghost = button.cloneNode(true);
+  element.classList.add("dragging");
 
-    ghost.className = "drag-ghost";
-    if (card.color === "red") ghost.classList.add("red");
+  try {
+    element.setPointerCapture(event.pointerId);
+  } catch (error) {}
 
-    ghost.textContent = card.joker
-      ? "★"
-      : card.rank + card.suit;
-
-    ghost.style.left = event.clientX + "px";
-    ghost.style.top = event.clientY + "px";
-
-    document.body.appendChild(ghost);
-    button.classList.add("dragging");
-
-    activeDrag = {
-      cardId: card.id,
-      sourceButton: button,
-      ghost,
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      moved: false
-    };
-  });
+  element.addEventListener("pointermove", moveDragCard);
+  element.addEventListener("pointerup", finishDragCard);
+  element.addEventListener("pointercancel", finishDragCard);
 }
 
 function moveDragCard(event) {
-  if (!activeDrag) return;
-  if (event.pointerId !== activeDrag.pointerId) return;
+  if (!draggedCardElement) return;
 
-  const dx = event.clientX - activeDrag.startX;
-  const dy = event.clientY - activeDrag.startY;
+  activeDropX = event.clientX;
+  const movement = event.clientX - (draggedCardElement._startX || event.clientX);
 
-  if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
-    activeDrag.moved = true;
+  if (!draggedCardElement._startX) {
+    draggedCardElement._startX = event.clientX;
   }
 
-  activeDrag.ghost.style.left = event.clientX + "px";
-  activeDrag.ghost.style.top = event.clientY + "px";
-
-  document.querySelectorAll(".drop-highlight").forEach(el => {
-    el.classList.remove("drop-highlight");
-  });
-
-  const target = document.elementFromPoint(
-    event.clientX,
-    event.clientY
-  );
-
-  const dropArea = target?.closest(
-    "#playerCards, #handPanel, #discardTop"
-  );
-
-  if (dropArea) {
-    dropArea.classList.add("drop-highlight");
-  }
+  draggedCardElement.style.transform =
+    `translateY(-12px) translateX(${movement}px)`;
 }
 
 function finishDragCard(event) {
-  if (!activeDrag) return;
-  if (event.pointerId !== activeDrag.pointerId) return;
+  if (!draggedCardElement) return;
 
-  const drag = activeDrag;
-  const target = document.elementFromPoint(
-    event.clientX,
-    event.clientY
-  );
+  const element = draggedCardElement;
+  const cardId = draggedCardId;
 
-  const cardId = drag.cardId;
-  const moved = drag.moved;
+  element.classList.remove("dragging");
+  element.style.transform = "";
+  element._startX = null;
 
-  drag.ghost.remove();
-  drag.sourceButton.classList.remove("dragging");
+  element.removeEventListener("pointermove", moveDragCard);
+  element.removeEventListener("pointerup", finishDragCard);
+  element.removeEventListener("pointercancel", finishDragCard);
 
-  document.querySelectorAll(".drop-highlight").forEach(el => {
-    el.classList.remove("drop-highlight");
-  });
+  const container = document.getElementById("playerCards");
+  if (container && cardId) {
+    const cards = [...container.children];
+    const target = cards.find(card => {
+      const rect = card.getBoundingClientRect();
+      return activeDropX >= rect.left && activeDropX <= rect.right;
+    });
 
-  activeDrag = null;
-
-  if (!moved) return;
-
-  suppressCardClick = true;
-
-  const dropCard = target?.closest(".demo-card");
-  const dropHand = target?.closest("#playerCards, #handPanel");
-  const dropDiscard = target?.closest("#discardTop");
-
-  if (dropDiscard) {
-    discardCardByDrag(cardId);
-    return;
-  }
-
-  if (dropHand) {
-    moveCardInsideHand(cardId, dropCard);
-    return;
-  }
-
-  // Dropping on any other empty table area keeps the card in hand.
-  renderCards();
-}
-
-window.addEventListener("pointermove", moveDragCard, {
-  passive:false
-});
-
-window.addEventListener("pointerup", finishDragCard);
-window.addEventListener("pointercancel", finishDragCard);
-
-function moveCardInsideHand(cardId, targetCardElement) {
-  const fromIndex = playerHand.findIndex(
-    card => card.id === cardId
-  );
-
-  if (fromIndex === -1) return;
-
-  const movingCard = playerHand.splice(fromIndex, 1)[0];
-
-  if (!targetCardElement) {
-    playerHand.push(movingCard);
-  } else {
-    const targetId = targetCardElement.dataset.cardId;
-    const targetIndex = playerHand.findIndex(
-      card => card.id === targetId
-    );
-
-    if (targetIndex === -1) {
-      playerHand.push(movingCard);
-    } else {
-      const rect = targetCardElement.getBoundingClientRect();
-      const insertAfter = activeDropX >= rect.left + rect.width / 2;
-
-      playerHand.splice(
-        insertAfter ? targetIndex + 1 : targetIndex,
-        0,
-        movingCard
+    if (target && target.dataset.cardId !== cardId) {
+      const fromIndex = playerCards.findIndex(card => card.id === cardId);
+      const toIndex = playerCards.findIndex(
+        card => card.id === target.dataset.cardId
       );
+
+      if (fromIndex >= 0 && toIndex >= 0) {
+        const moved = playerCards.splice(fromIndex, 1)[0];
+        playerCards.splice(toIndex, 0, moved);
+      }
     }
   }
 
-  selectedCards = selectedCards.filter(id => id !== cardId);
+  draggedCardId = null;
+  draggedCardElement = null;
   renderCards();
 }
 
-// The pointer's horizontal drop position is saved for card ordering.
-let activeDropX = 0;
-
-window.addEventListener("pointerup", event => {
-  activeDropX = event.clientX;
-}, true);
-
-// ========================================
-// SORT AND GROUP BUTTON
-// ========================================
+function updateGroupDisplay() {
+  const button = document.getElementById("sortGroupBtn");
+  if (button) {
+    button.textContent = selectedCards.length
+      ? `Group (${selectedCards.length})`
+      : "Group";
+  }
+}
 
 function sortCards() {
-  const suitOrder = ["♠","♥","♦","♣"];
+  const suitOrder = {
+    "♠": 1,
+    "♥": 2,
+    "♣": 3,
+    "♦": 4
+  };
 
-  playerHand.sort((a,b) => {
-    if (a.joker) return 1;
-    if (b.joker) return -1;
+  playerCards.sort((a, b) => {
+    const suitDiff = (suitOrder[a.suit] || 9) -
+      (suitOrder[b.suit] || 9);
 
-    const suitDifference =
-      suitOrder.indexOf(a.suit) -
-      suitOrder.indexOf(b.suit);
+    if (suitDiff !== 0) return suitDiff;
 
-    if (suitDifference !== 0) return suitDifference;
-
-    return ranks.indexOf(a.rank) - ranks.indexOf(b.rank);
+    return cardValueNumber(a.value) - cardValueNumber(b.value);
   });
 
   selectedCards = [];
   renderCards();
+}
+
+function cardValueNumber(value) {
+  const values = {
+    A: 1, J: 11, Q: 12, K: 13
+  };
+  return values[value] || Number(value) || 0;
 }
 
 function handleSortGroupButton() {
-  if (!sortModeActive) {
+  if (selectedCards.length >= 3) {
+    makeGroup();
+  } else {
     sortCards();
-    sortModeActive = true;
-    $("sortGroupBtn").textContent = "GROUP";
-    return;
   }
-
-  makeGroup();
 }
-
-// ========================================
-// GROUP SYSTEM
-// ========================================
 
 function makeGroup() {
-  if (selectedCards.length < 2) return;
-  if (selectedCards.length > 13) return;
-
-  const selectedIds = [...selectedCards];
-
-  playerGroups.forEach(group => {
-    group.cardIds = group.cardIds.filter(
-      id => !selectedIds.includes(id)
-    );
-  });
-
-  playerGroups = playerGroups.filter(
-    group => group.cardIds.length > 0
-  );
-
-  if (playerGroups.length >= 5) {
-    selectedCards = [];
-    renderCards();
+  if (selectedCards.length < 3) {
+    showToast("Select at least 3 cards");
     return;
   }
 
-  playerGroups.push({
-    id:"group-" + Date.now(),
-    cardIds:selectedIds
-  });
+  const group = {
+    id: Date.now(),
+    cardIds: [...selectedCards]
+  };
 
+  playerGroups.push(group);
   selectedCards = [];
   renderCards();
+  showToast("Group created");
 }
-
-// ========================================
-// DRAW FROM DECK
-// ========================================
 
 function drawFromDeck() {
-  if (!gameStarted || hasDrawnCard) return;
-  if (gameDeck.length === 0) return;
-
-  playerHand.push(gameDeck.pop());
-  hasDrawnCard = true;
-
-  renderCards();
-  updateGameTable();
-}
-
-// ========================================
-// PICK FROM DISCARD PILE
-// ========================================
-
-function drawFromDiscard() {
-  if (!gameStarted || hasDrawnCard) return;
-  if (discardPile.length === 0) return;
-
-  playerHand.push(discardPile.pop());
-  hasDrawnCard = true;
-
-  renderCards();
-  updateGameTable();
-}
-
-// ========================================
-// DISCARD CARD BY DRAGGING TO DISCARD
-// ========================================
-
-function discardCardByDrag(cardId) {
-  if (!gameStarted) return;
-
-  if (!hasDrawnCard) {
-    renderCards();
+  if (!gameStarted) {
+    showToast("Start a game first");
     return;
   }
 
-  const index = playerHand.findIndex(
-    card => card.id === cardId
-  );
+  if (playerCards.length >= 14) {
+    showToast("Discard one card first");
+    return;
+  }
 
-  if (index === -1) return;
+  if (!deck.length) {
+    showToast("Deck is empty");
+    return;
+  }
 
-  const discardedCard = playerHand.splice(index, 1)[0];
-  discardPile.push(discardedCard);
+  const card = deck.pop();
+  playerCards.push(card);
+  renderCards();
+  updateGameTable();
+}
 
-  playerGroups.forEach(group => {
-    group.cardIds = group.cardIds.filter(
-      id => id !== cardId
-    );
-  });
+function drawFromDiscard() {
+  if (!gameStarted) {
+    showToast("Start a game first");
+    return;
+  }
 
-  playerGroups = playerGroups.filter(
-    group => group.cardIds.length > 0
-  );
+  if (playerCards.length >= 14) {
+    showToast("Discard one card first");
+    return;
+  }
 
+  if (!discardPile.length) {
+    showToast("Discard pile is empty");
+    return;
+  }
+
+  const card = discardPile.pop();
+  playerCards.push(card);
+  renderCards();
+  updateGameTable();
+}
+
+function discardSelectedCard() {
+  if (selectedCards.length !== 1) {
+    showToast("Select one card to discard");
+    return;
+  }
+
+  const cardId = selectedCards[0];
+  const index = playerCards.findIndex(card => card.id === cardId);
+
+  if (index < 0) return;
+
+  const card = playerCards.splice(index, 1)[0];
+  discardPile.push(card);
   selectedCards = [];
-  hasDrawnCard = false;
 
   renderCards();
   updateGameTable();
 }
 
-// ========================================
-// DISCARD SELECTED CARD BUTTON
-// ========================================
-
-function discardSelectedCard() {
-  if (!gameStarted || !hasDrawnCard) return;
-  if (selectedCards.length !== 1) return;
-
-  discardCardByDrag(selectedCards[0]);
-}
-
-// ========================================
-// UPDATE TABLE
-// ========================================
-
 function updateGameTable() {
-  const deckBox = $("deckCount");
-  const discardBox = $("discardTop");
+  const deckCount = document.getElementById("deckCount");
+  const discardTop = document.getElementById("discardTop");
 
-  // Keep the deck letter R visible. Do not show card count.
-  if (deckBox) {
-    deckBox.textContent = "R";
+  if (deckCount) {
+    deckCount.textContent = deck.length;
   }
 
-  if (discardBox) {
-    const top = discardPile[discardPile.length - 1];
+  if (discardTop) {
+    const card = discardPile[discardPile.length - 1];
 
-    discardBox.textContent = top
-      ? (top.joker ? "★" : top.rank + top.suit)
-      : "EMPTY";
-
-    discardBox.classList.toggle(
-      "red-card",
-      !!top && top.color === "red"
-    );
-
-    discardBox.style.background = top ? "#ffffff" : "#10251c";
-    discardBox.style.color = top
-      ? (top.color === "red" ? "#d52222" : "#111111")
-      : "#e7c56b";
+    if (card) {
+      discardTop.innerHTML = `
+        <div class="card-corner">
+          <span>${card.value}</span>
+          <span>${card.suit}</span>
+        </div>
+        <div class="card-center">${card.suit}</div>
+        <div class="card-corner bottom">
+          <span>${card.value}</span>
+          <span>${card.suit}</span>
+        </div>
+      `;
+      discardTop.classList.toggle("red-card", card.color === "red");
+    } else {
+      discardTop.innerHTML = "";
+    }
   }
 }
-
-// ========================================
-// DECLARE
-// ========================================
 
 function declareGame() {
-  if (!gameStarted) return;
+  if (!gameStarted) {
+    showToast("Start a game first");
+    return;
+  }
 
-  // Full Rummy declaration validation will be added separately.
+  showToast("Declaration checking is not available in this demo");
 }
-
-// ========================================
-// EXIT GAME
-// ========================================
 
 function exitGame() {
-  if (!gameStarted) return;
-
-  const confirmed = confirm("Exit this game and return to dashboard?");
-  if (!confirmed) return;
+  if (!confirm("Exit this game?")) return;
 
   gameStarted = false;
-  hasDrawnCard = false;
-  sortModeActive = false;
-
-  gameDeck = [];
-  playerHand = [];
-  discardPile = [];
   selectedCards = [];
+  playerCards = [];
   playerGroups = [];
+  deck = [];
+  discardPile = [];
 
-  $("sortGroupBtn").textContent = "SORT";
+  const gameBox = document.getElementById("gameBox");
+  const dashboard = document.getElementById("dashboard");
 
-  showBox("dashboardBox");
+  if (gameBox) gameBox.style.display = "none";
+  if (dashboard) dashboard.style.display = "block";
+
+  renderCards();
+  updateGameTable();
 }
 
-// ========================================
-// GAME BUTTON CONNECTIONS
-// ========================================
+const deckElement = document.getElementById("deck");
+if (deckElement) {
+  deckElement.addEventListener("click", drawFromDeck);
+}
 
-connectButton(["sortGroupBtn"], handleSortGroupButton);
-connectButton(["discardBtn"], discardSelectedCard);
-connectButton(["declareBtn"], declareGame);
-connectButton(["exitGameBtn"], exitGame);
+const discardElement = document.getElementById("discardTop");
+if (discardElement) {
+  discardElement.addEventListener("click", drawFromDiscard);
+}
 
-// Tap deck to draw a card.
-$("deckCount").addEventListener("click", () => {
-  if (!suppressCardClick) {
-    drawFromDeck();
-  }
-  suppressCardClick = false;
-});
+const discardButton = document.getElementById("discardBtn");
+if (discardButton) {
+  discardButton.addEventListener("click", discardSelectedCard);
+}
 
-// Tap discard pile to pick its top card.
-$("discardTop").addEventListener("click", () => {
-  if (!suppressCardClick) {
-    drawFromDiscard();
-  }
-  suppressCardClick = false;
-});
+const sortGroupButton = document.getElementById("sortGroupBtn");
+if (sortGroupButton) {
+  sortGroupButton.addEventListener("click", handleSortGroupButton);
+}
 
-// Initial display
+const declareButton = document.getElementById("declareBtn");
+if (declareButton) {
+  declareButton.addEventListener("click", declareGame);
+}
+
+const exitButton = document.getElementById("exitGameBtn");
+if (exitButton) {
+  exitButton.addEventListener("click", exitGame);
+}
+
 renderCards();
 updateGameTable();
-
-console.log("13 Cards Club game interface loaded.");
-
 </script>
 </body>
 </html>
+// ========================================
