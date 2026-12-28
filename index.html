@@ -61,7 +61,7 @@ input,select{
   background:var(--panel2);padding:14px;border-radius:12px;margin:12px 0;
 }
 
-/* GAME TABLE */
+/* GAME TABLE - EXISTING FIT PRESERVED */
 #gameBox{padding:0;min-height:100vh}
 #gameBox .main-panel{
   max-width:760px;width:100%;margin:4px auto;padding:5px;
@@ -104,12 +104,16 @@ input,select{
   box-shadow:0 2px 6px #0009;
 }
 .seat-avatar:before{content:"👤";font-size:19px;line-height:1}
+
+/* FIVE OPPONENTS AT THE TOP */
 .seat-1{top:7%;left:7%}
-.seat-2{top:4%;left:23%}
-.seat-3{top:2%;left:40%}
-.seat-4{top:2%;right:40%}
-.seat-5{top:4%;right:23%}
-.seat-6{top:7%;right:7%}
+.seat-2{top:4%;left:25%}
+.seat-3{top:2%;left:50%;transform:translateX(-50%)}
+.seat-4{top:4%;right:25%}
+.seat-5{top:7%;right:7%}
+
+/* YOUR AVATAR BELOW */
+.seat-self{bottom:5%;left:5%}
 
 .table-center{
   position:absolute;z-index:3;top:43%;left:50%;
@@ -142,12 +146,11 @@ input,select{
 .discard-pile .card-face.red{color:#d52222}
 
 .hand-panel{
-  position:absolute;z-index:4;left:5px;right:5px;bottom:59px;
+  position:absolute;z-index:4;left:5%;right:5%;bottom:59px;
   margin:0;padding:5px 3px 3px;border:1px solid #d5b65e;
   border-radius:9px;background:#0d2b1df2;min-height:0;
   box-shadow:0 3px 10px #0008;
 }
-/* No YOUR 13 CARDS heading */
 .hand-title{display:none!important}
 #playerCards{
   display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;
@@ -170,8 +173,12 @@ input,select{
   transform:translateY(-6px);border:2px solid var(--gold2);
   box-shadow:0 0 8px var(--gold);z-index:2;
 }
-.demo-card.grouped{border:2px solid var(--gold2);box-shadow:0 0 5px var(--gold)}
+.demo-card.grouped{
+  border:2px solid var(--gold2);
+  box-shadow:0 0 5px var(--gold);
+}
 .demo-card.group-start{margin-left:8px}
+
 .game-controls{
   position:absolute;z-index:5;left:5px;right:5px;bottom:5px;
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
@@ -202,7 +209,7 @@ input,select{
   .game-controls button{font-size:10px;padding:7px 2px;min-height:33px}
 }
 
-/* LANDSCAPE: TABLE FILLS THE PHONE SCREEN */
+/* LANDSCAPE: SAME FULL-SCREEN TABLE FIT */
 @media (orientation:landscape){
   html,body{width:100%;height:100%;overflow:hidden}
   #gameBox{
@@ -218,14 +225,19 @@ input,select{
     border-width:6px;border-radius:12px;
   }
   .table-exit{top:5px;left:5px;width:27px;height:27px}
-  .seat-1{top:24%;left:5%}
-  .seat-2{top:7%;left:22%}
-  .seat-3{top:4%;left:42%}
-  .seat-4{top:4%;right:42%}
-  .seat-5{top:7%;right:22%}
-  .seat-6{top:24%;right:5%}
+
+  /* Five opponents across the upper side */
+  .seat-1{top:15%;left:8%}
+  .seat-2{top:5%;left:28%}
+  .seat-3{top:3%;left:50%;transform:translateX(-50%)}
+  .seat-4{top:5%;right:28%}
+  .seat-5{top:15%;right:8%}
   .seat,.seat-avatar{width:30px;height:30px}
   .seat-avatar:before{font-size:17px}
+
+  /* Your avatar at lower-left, away from the controls */
+  .seat-self{bottom:5%;left:5%}
+
   .table-center{top:43%;gap:28px}
   .deck-pile,.discard-pile{width:48px;height:66px}
   .hand-panel{
@@ -324,14 +336,16 @@ input,select{
     </div>
     <div class="table-area" id="tableArea">
       <button id="exitGameBtn" class="table-exit" type="button" title="Exit game" aria-label="Exit game">←</button>
+
       <div class="table-seats">
         <div class="seat seat-1"><div class="seat-avatar"></div></div>
         <div class="seat seat-2"><div class="seat-avatar"></div></div>
         <div class="seat seat-3"><div class="seat-avatar"></div></div>
         <div class="seat seat-4"><div class="seat-avatar"></div></div>
         <div class="seat seat-5"><div class="seat-avatar"></div></div>
-        <div class="seat seat-6"><div class="seat-avatar"></div></div>
+        <div class="seat seat-self"><div class="seat-avatar"></div></div>
       </div>
+
       <div class="table-center">
         <div class="pile-column">
           <div class="deck-pile" id="deckPile" role="button" aria-label="Draw card">R</div>
@@ -340,10 +354,12 @@ input,select{
           <div class="discard-pile" id="discardTop" role="button" aria-label="Pick discard card"></div>
         </div>
       </div>
+
       <div class="hand-panel" id="handPanel">
         <div class="hand-title"></div>
         <div id="playerCards"></div>
       </div>
+
       <div class="game-controls">
         <button id="sortGroupBtn" class="dark-btn">SORT</button>
         <button id="discardBtn" class="dark-btn">DISCARD</button>
@@ -414,8 +430,32 @@ function showRoomMessage(message) {
   if (box) box.textContent = message;
 }
 
+function showToast(message) {
+  let toast = $("gameToast");
+
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "gameToast";
+    toast.style.cssText =
+      "position:absolute;z-index:30;left:50%;top:14%;" +
+      "transform:translateX(-50%);background:#10251c;" +
+      "color:#f1d887;border:1px solid #e7c56b;" +
+      "padding:8px 12px;border-radius:8px;font-size:12px;" +
+      "max-width:85%;text-align:center;pointer-events:none;";
+    $("tableArea")?.appendChild(toast);
+  }
+
+  toast.textContent = message;
+  toast.style.display = "block";
+
+  clearTimeout(toast._hideTimer);
+  toast._hideTimer = setTimeout(() => {
+    toast.style.display = "none";
+  }, 2200);
+}
+
 function showGameMessage(message) {
-  console.log(message);
+  showToast(message);
 }
 
 function getEmail() {
@@ -718,8 +758,9 @@ let selectedCards = [];
 let playerGroups = [];
 let gameStarted = false;
 let hasDrawnCard = false;
-let sortModeActive = false;
 let activeDrag = null;
+
+const MAX_GROUPS = 5;
 
 const suits = [
   {symbol:"♠",color:"black"},
@@ -778,7 +819,6 @@ function startCardsGame(gameName = "Practice") {
 
   gameStarted = true;
   hasDrawnCard = false;
-  sortModeActive = false;
 
   for (let i = 0; i < 13; i++) {
     playerHand.push(gameDeck.pop());
@@ -799,11 +839,22 @@ connectButton(["pointRummyBtn"], () => startCardsGame("Point Rummy"));
 connectButton(["poolRummyBtn"], () => startCardsGame("Pool Rummy"));
 connectButton(["dealsRummyBtn"], () => startCardsGame("Deals Rummy"));
 
-// CARD RENDERING
+// CARD GROUP HELPERS
 function getGroupForCard(cardId) {
   return playerGroups.findIndex(group =>
     group.cardIds.includes(cardId)
   );
+}
+
+function updateGroupDisplay() {
+  const button = $("sortGroupBtn");
+  if (!button) return;
+
+  if (selectedCards.length >= 2) {
+    button.textContent = "GROUP (" + selectedCards.length + ")";
+  } else {
+    button.textContent = "SORT";
+  }
 }
 
 function renderCards() {
@@ -827,8 +878,10 @@ function renderCards() {
     }
 
     const groupIndex = getGroupForCard(card.id);
+
     if (groupIndex >= 0) {
       cardEl.classList.add("grouped");
+
       const group = playerGroups[groupIndex];
       if (group.cardIds[0] === card.id) {
         cardEl.classList.add("group-start");
@@ -859,86 +912,13 @@ function toggleCardSelection(cardId) {
   } else {
     selectedCards.push(cardId);
   }
+
   renderCards();
 }
 
-function startDragCard(event, cardId, element) {
-  if (event.button !== undefined && event.button !== 0) return;
-
-  activeDrag = {
-    cardId,
-    element,
-    startX:event.clientX,
-    startY:event.clientY,
-    moved:false
-  };
-
-  element.setPointerCapture?.(event.pointerId);
-  element.addEventListener("pointermove", moveDragCard);
-  element.addEventListener("pointerup", finishDragCard);
-  element.addEventListener("pointercancel", finishDragCard);
-}
-
-function moveDragCard(event) {
-  if (!activeDrag) return;
-
-  const dx = event.clientX - activeDrag.startX;
-  const dy = event.clientY - activeDrag.startY;
-
-  if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
-    activeDrag.moved = true;
-  }
-
-  if (activeDrag.moved) {
-    activeDrag.element.style.transform =
-      `translate(${dx}px,${dy - 10}px)`;
-  }
-}
-
-function finishDragCard(event) {
-  if (!activeDrag) return;
-
-  const drag = activeDrag;
-  const element = drag.element;
-
-  element.style.transform = "";
-  element.removeEventListener("pointermove", moveDragCard);
-  element.removeEventListener("pointerup", finishDragCard);
-  element.removeEventListener("pointercancel", finishDragCard);
-
-  if (drag.moved) {
-    const container = $("playerCards");
-    const target = [...container.children].find(card => {
-      const rect = card.getBoundingClientRect();
-      return event.clientX >= rect.left &&
-        event.clientX <= rect.right &&
-        card.dataset.cardId !== drag.cardId;
-    });
-
-    if (target) {
-      const fromIndex = playerHand.findIndex(card => card.id === drag.cardId);
-      const toIndex = playerHand.findIndex(card =>
-        card.id === target.dataset.cardId
-      );
-
-      if (fromIndex >= 0 && toIndex >= 0) {
-        const movedCard = playerHand.splice(fromIndex,1)[0];
-        playerHand.splice(toIndex,0,movedCard);
-      }
-    }
-  }
-
-  activeDrag = null;
-  renderCards();
-}
-
-function updateGroupDisplay() {
-  const button = $("sortGroupBtn");
-  if (!button) return;
-
-  button.textContent = selectedCards.length >= 3
-    ? "GROUP (" + selectedCards.length + ")"
-    : "SORT";
+function cardValueNumber(value) {
+  const values = {A:1,J:11,Q:12,K:13,JOKER:14};
+  return values[value] || Number(value) || 0;
 }
 
 function sortCards() {
@@ -953,61 +933,145 @@ function sortCards() {
 
   selectedCards = [];
   renderCards();
-}
-
-function cardValueNumber(value) {
-  const values = {A:1,J:11,Q:12,K:13,JOKER:14};
-  return values[value] || Number(value) || 0;
-}
-
-function handleSortGroupButton() {
-  if (selectedCards.length >= 3) {
-    makeGroup();
-  } else {
-    sortCards();
-  }
+  showGameMessage("Cards sorted.");
 }
 
 function makeGroup() {
-  if (selectedCards.length < 3) {
-    showGameMessage("Select at least 3 cards");
+  if (selectedCards.length < 2) {
+    showGameMessage("ग्रुप बनाने के लिए कम से कम 2 कार्ड चुनिए।");
+    return;
+  }
+
+  const alreadyGrouped = selectedCards.some(cardId =>
+    getGroupForCard(cardId) >= 0
+  );
+
+  if (alreadyGrouped) {
+    showGameMessage("चुने हुए कार्ड पहले से किसी ग्रुप में हैं।");
+    return;
+  }
+
+  if (playerGroups.length >= MAX_GROUPS) {
+    showGameMessage("अधिकतम 5 ग्रुप ही बना सकते हैं।");
     return;
   }
 
   playerGroups.push({
-    id:Date.now(),
+    id:"group-" + Date.now(),
     cardIds:[...selectedCards]
   });
 
   selectedCards = [];
   renderCards();
-  showGameMessage("Group created");
+  showGameMessage("ग्रुप बन गया।");
 }
-  function drawFromDeck() {
+
+function handleSortGroupButton() {
+  if (selectedCards.length >= 2) {
+    makeGroup();
+  } else {
+    sortCards();
+  }
+}
+  function startDragCard(event, cardId) {
+  if (event.button !== undefined && event.button !== 0) return;
+
+  activeDrag = {
+    cardId: cardId,
+    startX: event.clientX,
+    startY: event.clientY,
+    moved: false
+  };
+
+  const moveHandler = (e) => moveDragCard(e);
+  const endHandler = () => {
+    finishDragCard();
+    document.removeEventListener("pointermove", moveHandler);
+    document.removeEventListener("pointerup", endHandler);
+    document.removeEventListener("pointercancel", endHandler);
+  };
+
+  document.addEventListener("pointermove", moveHandler);
+  document.addEventListener("pointerup", endHandler);
+  document.addEventListener("pointercancel", endHandler);
+}
+
+function moveDragCard(event) {
+  if (!activeDrag) return;
+
+  const dx = event.clientX - activeDrag.startX;
+  const dy = event.clientY - activeDrag.startY;
+
+  if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
+    activeDrag.moved = true;
+  }
+}
+
+function finishDragCard() {
+  if (!activeDrag) return;
+
+  const drag = activeDrag;
+  activeDrag = null;
+
+  if (!drag.moved) return;
+
+  const index = playerHand.findIndex(card => card.id === drag.cardId);
+  if (index < 0) return;
+
+  const card = playerHand.splice(index, 1)[0];
+
+  const cardsArea = document.getElementById("playerCards");
+  if (cardsArea) {
+    const cardElements = [...cardsArea.querySelectorAll(".playing-card")];
+    const target = cardElements.find(el => {
+      const rect = el.getBoundingClientRect();
+      return drag.startX >= rect.left &&
+             drag.startX <= rect.right &&
+             drag.startY >= rect.top &&
+             drag.startY <= rect.bottom;
+    });
+
+    if (target) {
+      const targetId = target.dataset.cardId;
+      const targetIndex = playerHand.findIndex(c => c.id === targetId);
+      if (targetIndex >= 0) {
+        playerHand.splice(targetIndex, 0, card);
+      } else {
+        playerHand.push(card);
+      }
+    } else {
+      playerHand.push(card);
+    }
+  } else {
+    playerHand.push(card);
+  }
+
+  renderCards();
+}
+
+function drawFromDeck() {
   if (!gameStarted) {
-    showToast("पहले गेम शुरू कीजिए।");
+    showToast("पहले गेम शुरू कीजिए");
     return;
   }
 
   if (hasDrawnCard) {
-    showToast("आप इस टर्न में पहले ही कार्ड उठा चुके हैं।");
+    showToast("इस टर्न में कार्ड पहले ही उठाया जा चुका है");
     return;
   }
 
   if (playerHand.length >= 14) {
-    showToast("पहले एक कार्ड डिस्कार्ड कीजिए।");
+    showToast("पहले एक कार्ड डिस्कार्ड कीजिए");
     return;
   }
 
   if (gameDeck.length === 0) {
-    showToast("डेक खाली है।");
+    showToast("डेक खाली है");
     return;
   }
 
-  const card = gameDeck.pop();
-  playerHand.push(card);
+  playerHand.push(gameDeck.pop());
   hasDrawnCard = true;
-  selectedCards = [];
 
   renderCards();
   updateGameTable();
@@ -1015,29 +1079,27 @@ function makeGroup() {
 
 function drawFromDiscard() {
   if (!gameStarted) {
-    showToast("पहले गेम शुरू कीजिए।");
+    showToast("पहले गेम शुरू कीजिए");
     return;
   }
 
   if (hasDrawnCard) {
-    showToast("आप इस टर्न में पहले ही कार्ड उठा चुके हैं।");
+    showToast("इस टर्न में कार्ड पहले ही उठाया जा चुका है");
     return;
   }
 
   if (playerHand.length >= 14) {
-    showToast("पहले एक कार्ड डिस्कार्ड कीजिए।");
+    showToast("पहले एक कार्ड डिस्कार्ड कीजिए");
     return;
   }
 
   if (discardPile.length === 0) {
-    showToast("डिस्कार्ड पाइल खाली है।");
+    showToast("डिस्कार्ड पाइल खाली है");
     return;
   }
 
-  const card = discardPile.pop();
-  playerHand.push(card);
+  playerHand.push(discardPile.pop());
   hasDrawnCard = true;
-  selectedCards = [];
 
   renderCards();
   updateGameTable();
@@ -1045,22 +1107,27 @@ function drawFromDiscard() {
 
 function discardSelectedCard() {
   if (!gameStarted) {
-    showToast("पहले गेम शुरू कीजिए।");
+    showToast("पहले गेम शुरू कीजिए");
     return;
   }
 
   if (!hasDrawnCard) {
-    showToast("पहले डेक या डिस्कार्ड से कार्ड उठाइए।");
+    showToast("पहले डेक या डिस्कार्ड से कार्ड उठाइए");
     return;
   }
 
   if (selectedCards.length !== 1) {
-    showToast("डिस्कार्ड करने के लिए एक कार्ड चुनिए।");
+    showToast("डिस्कार्ड करने के लिए एक कार्ड चुनिए");
     return;
   }
 
-  const index = selectedCards[0];
-  if (index < 0 || index >= playerHand.length) return;
+  const cardId = selectedCards[0];
+  const index = playerHand.findIndex(card => card.id === cardId);
+
+  if (index < 0) {
+    showToast("चुना हुआ कार्ड नहीं मिला");
+    return;
+  }
 
   const card = playerHand.splice(index, 1)[0];
   discardPile.push(card);
@@ -1073,64 +1140,56 @@ function discardSelectedCard() {
 }
 
 function updateGameTable() {
-  const deckPile = document.getElementById("deckPile");
-  const discardTop = document.getElementById("discardTop");
+  const deckElement = document.getElementById("deckPile");
+  const discardElement = document.getElementById("discardTop");
 
-  if (deckPile) {
-    deckPile.textContent = "R";
-    deckPile.setAttribute(
-      "aria-label",
-      "Deck, " + gameDeck.length + " cards remaining"
-    );
+  if (deckElement) {
+    deckElement.innerHTML = `
+      <div class="card-back">
+        <span>R</span>
+        <strong>${gameDeck.length}</strong>
+      </div>
+    `;
   }
 
-  if (discardTop) {
-    if (discardPile.length === 0) {
-      discardTop.innerHTML = "";
+  if (discardElement) {
+    const topCard = discardPile[discardPile.length - 1];
+
+    if (!topCard) {
+      discardElement.innerHTML = "";
     } else {
-      const card = discardPile[discardPile.length - 1];
+      const isRed = topCard.suit === "♥" || topCard.suit === "♦";
+      const rank = topCard.rank || "JOKER";
+      const suit = topCard.suit || "";
 
-      if (card.joker) {
-        discardTop.innerHTML =
-          '<div class="card-face joker-card">JOKER</div>';
-      } else {
-        const colorClass = card.color === "red" ? "red-card" : "black-card";
-
-        discardTop.innerHTML =
-          '<div class="card-face ' + colorClass + '">' +
-            '<span class="card-rank">' + card.rank + '</span>' +
-            '<span class="card-suit">' + card.suit + '</span>' +
-          '</div>';
-      }
+      discardElement.innerHTML = `
+        <div class="card-face ${isRed ? "red" : ""}">
+          <span class="rank">${rank}</span>
+          <span class="suit">${suit}</span>
+        </div>
+      `;
     }
   }
+
+  const countElement = document.getElementById("deckCount");
+  if (countElement) countElement.textContent = gameDeck.length;
 }
 
 function declareGame() {
-  showToast(
-    "यह अभी कार्ड खेलने का डेमो है। सही रम्मी घोषणा की जाँच अभी उपलब्ध नहीं है।"
-  );
+  showToast("यह अभी कार्ड-प्रैक्टिस डेमो है। वैध रम्मी घोषणा की जाँच अभी उपलब्ध नहीं है।");
 }
 
 function exitGame() {
   gameStarted = false;
   hasDrawnCard = false;
-  sortModeActive = false;
-
   gameDeck = [];
   playerHand = [];
   discardPile = [];
   selectedCards = [];
   playerGroups = [];
+  activeDrag = null;
 
-  const gameBox = document.getElementById("gameBox");
-  const dashboardBox = document.getElementById("dashboardBox");
-
-  if (gameBox) gameBox.classList.add("hidden");
-  if (dashboardBox) dashboardBox.classList.remove("hidden");
-
-  renderCards();
-  updateGameTable();
+  showBox("dashboardBox");
 }
 
 const deckPileElement = document.getElementById("deckPile");
@@ -1138,7 +1197,7 @@ const discardTopElement = document.getElementById("discardTop");
 const discardButton = document.getElementById("discardBtn");
 const sortGroupButton = document.getElementById("sortGroupBtn");
 const declareButton = document.getElementById("declareBtn");
-const exitGameButton = document.getElementById("exitGameBtn");
+const exitButton = document.getElementById("exitGameBtn");
 
 if (deckPileElement) {
   deckPileElement.addEventListener("click", drawFromDeck);
@@ -1153,15 +1212,15 @@ if (discardButton) {
 }
 
 if (sortGroupButton) {
-  sortGroupButton.addEventListener("click", makeGroup);
+  sortGroupButton.addEventListener("click", handleSortGroupButton);
 }
 
 if (declareButton) {
   declareButton.addEventListener("click", declareGame);
 }
 
-if (exitGameButton) {
-  exitGameButton.addEventListener("click", exitGame);
+if (exitButton) {
+  exitButton.addEventListener("click", exitGame);
 }
 
 renderCards();
