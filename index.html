@@ -164,7 +164,7 @@ margin:0;padding:0;border:0;background:transparent;min-height:0
 .hand-title{display:none!important}
 #playerCards{
 display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;
-gap:2px;width:100%;min-height:62px;overflow-x:auto;overflow-y:hidden;
+gap:0;width:100%;min-height:62px;overflow-x:auto;overflow-y:hidden;
 padding:5px 2px 7px;scrollbar-width:thin;
 scrollbar-color:var(--gold2) var(--bg);
 touch-action:pan-x;-webkit-overflow-scrolling:touch
@@ -179,8 +179,8 @@ touch-action:none;box-shadow:0 2px 4px #0005;cursor:grab
 }
 .playing-card.red{color:#d52222!important}
 .playing-card.selected{
-transform:translateY(-6px);border:2px solid var(--gold2);
-box-shadow:0 0 8px var(--gold);z-index:2
+transform:translateY(-8px);border:2px solid var(--gold2);
+box-shadow:0 0 8px var(--gold);z-index:10
 }
 .card-rank{
 position:absolute;top:3px;left:4px;z-index:2;
@@ -190,13 +190,28 @@ font-size:12px;font-weight:900;line-height:1;color:inherit
 position:absolute;inset:0;display:flex;align-items:center;
 justify-content:center;font-size:22px;line-height:1;color:inherit
 }
-.hand-item{display:flex;flex:0 0 auto;align-items:center}
+
+/* CARD OVERLAP AND GROUP SPACING */
+.hand-item{
+display:flex;flex:0 0 auto;align-items:center;
+position:relative
+}
+.hand-item.loose-item + .hand-item.loose-item{
+margin-left:-10px
+}
 .card-group{
 display:flex;flex:0 0 auto;flex-wrap:nowrap;align-items:center;
-gap:4px;padding:3px;border:1px dashed var(--gold);
-border-radius:7px;background:#003f20aa;box-shadow:0 2px 5px #0005
+gap:0;padding:3px;margin-left:12px;margin-right:12px;
+border:1px dashed var(--gold);
+border-radius:7px;background:#003f20aa;
+box-shadow:0 2px 5px #0005
 }
-.card-group .playing-card{margin:0}
+.card-group .playing-card{
+margin:0
+}
+.card-group .playing-card + .playing-card{
+margin-left:-10px
+}
 .card-group.drop-target{outline:2px solid #ffe58a}
 .playing-card.dragging{opacity:.25}
 .drag-ghost{
@@ -322,14 +337,12 @@ width:clamp(34px,5.8vw,49px);height:55px;font-size:12px
 <div class="main-panel">
 <div class="logo-title">13 CARDS CLUB</div>
 <p class="small-text">Welcome to MGP SK</p>
-
 <div class="dashboard-grid">
 <button id="practiceBtn" class="gold-btn" type="button">PRACTICE GAME</button>
 <button id="pointRummyBtn" class="gold-btn" type="button">POINT RUMMY</button>
 <button id="poolRummyBtn" class="gold-btn" type="button">POOL RUMMY</button>
 <button id="dealsRummyBtn" class="gold-btn" type="button">DEALS RUMMY</button>
 </div>
-
 <div class="room-panel">
 <h3>ONLINE ROOM</h3>
 <button id="createRoomBtn" class="gold-btn" type="button">CREATE ROOM</button>
@@ -339,7 +352,6 @@ width:clamp(34px,5.8vw,49px);height:55px;font-size:12px
 <p class="small-text">Players: <span id="roomPlayerCount">1/6</span></p>
 <p class="small-text">Room ID: <span id="currentRoomId">-</span></p>
 </div>
-
 <button id="profileBtn" class="dark-btn" type="button">PROFILE</button>
 <button id="settingsBtn" class="dark-btn" type="button">SETTINGS</button>
 <button id="logoutBtn" class="dark-btn" type="button">LOGOUT</button>
@@ -377,10 +389,8 @@ width:clamp(34px,5.8vw,49px);height:55px;font-size:12px
 <span>13 CARDS CLUB</span>
 <span id="gameModeLabel">Practice</span>
 </div>
-
 <div class="table-area" id="tableArea">
 <button id="exitGameBtn" class="table-exit" type="button" aria-label="Exit game">←</button>
-
 <div class="table-seats">
 <div class="seat seat-1"><div class="seat-avatar"></div></div>
 <div class="seat seat-2"><div class="seat-avatar"></div></div>
@@ -389,7 +399,6 @@ width:clamp(34px,5.8vw,49px);height:55px;font-size:12px
 <div class="seat seat-5"><div class="seat-avatar"></div></div>
 <div class="seat seat-self"><div class="seat-avatar"></div></div>
 </div>
-
 <div class="table-center">
 <div class="pile-column">
 <div class="deck-pile" id="deckPile" role="button" aria-label="Draw card">
@@ -402,16 +411,12 @@ width:clamp(34px,5.8vw,49px);height:55px;font-size:12px
 <div class="discard-pile" id="discardTop" role="button" aria-label="Pick discard card"></div>
 </div>
 </div>
-
 <div id="tableGroups"></div>
-
 <div class="hand-panel" id="handPanel">
 <div class="hand-title"></div>
 <div id="playerCards"></div>
 </div>
-
 <div id="groupHint"></div>
-
 <div class="game-controls">
 <button id="sortGroupBtn" type="button">SORT</button>
 <div id="sortMenu">
@@ -421,7 +426,6 @@ width:clamp(34px,5.8vw,49px);height:55px;font-size:12px
 <button id="actionBtn" type="button">DISCARD</button>
 <button id="finishBtn" type="button">FINISH</button>
 </div>
-
 <p id="gameMessage" class="message"></p>
 </div>
 </div>
@@ -445,18 +449,15 @@ import {
 getDatabase,ref,set,get,onValue,runTransaction
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-/* FIREBASE CONFIGURATION
-   अपना मौजूदा apiKey बिल्कुल वैसा ही रखें।
-   बाकी configuration भी अपने पुराने कोड के अनुसार रखें।
-*/
+/* FIREBASE CONFIGURATION */
 const firebaseConfig = {
 apiKey: "AIzaSyCAtTQn53Ac9-Bc6m3yMcCn_Gje3wxfl1Q",
-  authdomain: "card-club-mgp-sk-9c4a7.firebaseapp.com",
+authdomain: "card-club-mgp-sk-9c4a7.firebaseapp.com",
 databaseURL: "https://card-club-mgp-sk-9c4a7-default-rtdb.asia-southeast1.firebasedatabase.app",
 projectId: "card-club-mgp-sk-9c4a7",
 storageBucket: "card-club-mgp-sk-9c4a7.firebasestorage.app",
 messagingSenderId: "1057727688755",
-appId: "1:105772768875:web:8d5a82490ceca2cbf43346",
+appId: "1:105772768875:8d5a82490ceca2cbf43346",
 measurementId: "G-DYM228WBST"
 };
 
@@ -771,7 +772,8 @@ $("joinRoomBtn").disabled=false;
 });
 
 /* PART 3 STARTS BELOW */
-    /* =========================
+
+/* =========================
    PART 3 — GAME LOGIC
 ========================= */
 
@@ -939,6 +941,8 @@ function cardHTML(card, source, groupId = "") {
     </div>
   `;
 }
+
+/* HAND HELPERS */
 
 function getHandCard(cardId) {
   return playerHand.find(card => card.id === cardId) || null;
