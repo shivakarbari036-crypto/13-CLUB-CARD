@@ -156,7 +156,7 @@ color:#111;font-size:13px;cursor:pointer;touch-action:manipulation
 .discard-pile .card-suit{font-size:22px}
 .discard-pile.drop-ready{outline:3px solid var(--gold);box-shadow:0 0 12px var(--gold)}
 
-/* PLAYER CARDS - ONE ROW WITH OVERLAP */
+/* PLAYER CARDS - ONE ROW */
 .hand-panel{
 position:absolute;z-index:5;left:3%;right:82px;bottom:49px;
 margin:0;padding:0;border:0;background:transparent;min-height:0
@@ -164,8 +164,8 @@ margin:0;padding:0;border:0;background:transparent;min-height:0
 .hand-title{display:none!important}
 #playerCards{
 display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;
-gap:0;width:100%;min-height:62px;overflow-x:auto;overflow-y:hidden;
-padding:12px 5px 7px;scrollbar-width:thin;
+gap:2px;width:100%;min-height:62px;overflow-x:auto;overflow-y:hidden;
+padding:5px 2px 7px;scrollbar-width:thin;
 scrollbar-color:var(--gold2) var(--bg);
 touch-action:pan-x;-webkit-overflow-scrolling:touch
 }
@@ -179,8 +179,8 @@ touch-action:none;box-shadow:0 2px 4px #0005;cursor:grab
 }
 .playing-card.red{color:#d52222!important}
 .playing-card.selected{
-transform:translateY(-7px);border:2px solid var(--gold2);
-box-shadow:0 0 8px var(--gold);z-index:20
+transform:translateY(-6px);border:2px solid var(--gold2);
+box-shadow:0 0 8px var(--gold);z-index:2
 }
 .card-rank{
 position:absolute;top:3px;left:4px;z-index:2;
@@ -191,16 +191,12 @@ position:absolute;inset:0;display:flex;align-items:center;
 justify-content:center;font-size:22px;line-height:1;color:inherit
 }
 .hand-item{display:flex;flex:0 0 auto;align-items:center}
-.hand-item.loose-item{margin-right:-14px}
 .card-group{
 display:flex;flex:0 0 auto;flex-wrap:nowrap;align-items:center;
-gap:0;padding:4px;border:1px dashed var(--gold);
-border-radius:7px;background:#003f20aa;box-shadow:0 2px 5px #0005;
-margin-right:9px
+gap:4px;padding:3px;border:1px dashed var(--gold);
+border-radius:7px;background:#003f20aa;box-shadow:0 2px 5px #0005
 }
 .card-group .playing-card{margin:0}
-.card-group .playing-card + .playing-card{margin-left:-14px}
-.card-group .playing-card.selected{z-index:20}
 .card-group.drop-target{outline:2px solid #ffe58a}
 .playing-card.dragging{opacity:.25}
 .drag-ghost{
@@ -294,7 +290,7 @@ border-width:6px;border-radius:12px
 .hand-panel{left:8%;right:100px;bottom:44px}
 #playerCards{
 min-height:62px;height:64px;justify-content:center;
-overflow-x:auto;padding:12px 5px 4px
+overflow-x:auto;padding:2px 2px 4px
 }
 .playing-card{
 flex:0 0 clamp(34px,5.8vw,49px);
@@ -326,12 +322,14 @@ width:clamp(34px,5.8vw,49px);height:55px;font-size:12px
 <div class="main-panel">
 <div class="logo-title">13 CARDS CLUB</div>
 <p class="small-text">Welcome to MGP SK</p>
+
 <div class="dashboard-grid">
 <button id="practiceBtn" class="gold-btn" type="button">PRACTICE GAME</button>
 <button id="pointRummyBtn" class="gold-btn" type="button">POINT RUMMY</button>
 <button id="poolRummyBtn" class="gold-btn" type="button">POOL RUMMY</button>
 <button id="dealsRummyBtn" class="gold-btn" type="button">DEALS RUMMY</button>
 </div>
+
 <div class="room-panel">
 <h3>ONLINE ROOM</h3>
 <button id="createRoomBtn" class="gold-btn" type="button">CREATE ROOM</button>
@@ -341,6 +339,7 @@ width:clamp(34px,5.8vw,49px);height:55px;font-size:12px
 <p class="small-text">Players: <span id="roomPlayerCount">1/6</span></p>
 <p class="small-text">Room ID: <span id="currentRoomId">-</span></p>
 </div>
+
 <button id="profileBtn" class="dark-btn" type="button">PROFILE</button>
 <button id="settingsBtn" class="dark-btn" type="button">SETTINGS</button>
 <button id="logoutBtn" class="dark-btn" type="button">LOGOUT</button>
@@ -378,8 +377,10 @@ width:clamp(34px,5.8vw,49px);height:55px;font-size:12px
 <span>13 CARDS CLUB</span>
 <span id="gameModeLabel">Practice</span>
 </div>
+
 <div class="table-area" id="tableArea">
 <button id="exitGameBtn" class="table-exit" type="button" aria-label="Exit game">←</button>
+
 <div class="table-seats">
 <div class="seat seat-1"><div class="seat-avatar"></div></div>
 <div class="seat seat-2"><div class="seat-avatar"></div></div>
@@ -388,6 +389,7 @@ width:clamp(34px,5.8vw,49px);height:55px;font-size:12px
 <div class="seat seat-5"><div class="seat-avatar"></div></div>
 <div class="seat seat-self"><div class="seat-avatar"></div></div>
 </div>
+
 <div class="table-center">
 <div class="pile-column">
 <div class="deck-pile" id="deckPile" role="button" aria-label="Draw card">
@@ -400,12 +402,16 @@ width:clamp(34px,5.8vw,49px);height:55px;font-size:12px
 <div class="discard-pile" id="discardTop" role="button" aria-label="Pick discard card"></div>
 </div>
 </div>
+
 <div id="tableGroups"></div>
+
 <div class="hand-panel" id="handPanel">
 <div class="hand-title"></div>
 <div id="playerCards"></div>
 </div>
+
 <div id="groupHint"></div>
+
 <div class="game-controls">
 <button id="sortGroupBtn" type="button">SORT</button>
 <div id="sortMenu">
@@ -415,6 +421,7 @@ width:clamp(34px,5.8vw,49px);height:55px;font-size:12px
 <button id="actionBtn" type="button">DISCARD</button>
 <button id="finishBtn" type="button">FINISH</button>
 </div>
+
 <p id="gameMessage" class="message"></p>
 </div>
 </div>
@@ -423,9 +430,7 @@ width:clamp(34px,5.8vw,49px);height:55px;font-size:12px
 <div id="toast"></div>
 
 <!-- PART 2 STARTS BELOW -->
-  
-<!-- PART 2 STARTS BELOW -->
-<script type="module">
+  <script type="module">
 
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -440,7 +445,10 @@ import {
 getDatabase,ref,set,get,onValue,runTransaction
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-/* FIREBASE CONFIGURATION */
+/* FIREBASE CONFIGURATION
+   अपना मौजूदा apiKey बिल्कुल वैसा ही रखें।
+   बाकी configuration भी अपने पुराने कोड के अनुसार रखें।
+*/
 const firebaseConfig = {
 apiKey: "AIzaSyCAtTQn53Ac9-Bc6m3yMcCn_Gje3wxfl1Q",
   authdomain: "card-club-mgp-sk-9c4a7.firebaseapp.com",
@@ -763,65 +771,336 @@ $("joinRoomBtn").disabled=false;
 });
 
 /* PART 3 STARTS BELOW */
-  /* पुराना क्रम सुरक्षित रखें और नया ग्रुप सही जगह रखें */
+    /* =========================
+   PART 3 — GAME LOGIC
+========================= */
 
-  const affectedOrderIds = new Set();
+let deck = [];
+let playerHand = [];
+let botHands = [];
+let cardGroups = [];
+let handOrder = [];
+let discardCard = null;
+let selectedCards = new Set();
+let hasDrawnCard = false;
+let gameStarted = false;
+let dragState = null;
+let currentGameMode = "Practice Game";
+
+const suits = ["♠", "♥", "♦", "♣"];
+const ranks = [
+  "A", "2", "3", "4", "5", "6", "7",
+  "8", "9", "10", "J", "Q", "K"
+];
+
+/* CARD DECK */
+
+function makeDeck() {
+  const cards = [];
+  let id = 1;
+
+  for (let d = 0; d < 2; d++) {
+    for (const suit of suits) {
+      for (const rank of ranks) {
+        cards.push({
+          id: "card_" + id++,
+          suit,
+          rank,
+          value: rank === "A" ? 1 :
+            ["J", "Q", "K"].includes(rank) ? 10 :
+            Number(rank),
+          joker: false
+        });
+      }
+    }
+
+    cards.push({
+      id: "joker_" + id++,
+      suit: "★",
+      rank: "JOKER",
+      value: 0,
+      joker: true
+    });
+  }
+
+  return cards;
+}
+
+function shuffleCards(cards) {
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  return cards;
+}
+
+/* START GAME */
+
+function startNewGame(mode = "Practice Game") {
+  currentGameMode = mode;
+
+  deck = shuffleCards(makeDeck());
+  playerHand = [];
+  botHands = Array.from({ length: 5 }, () => []);
+  cardGroups = [];
+  handOrder = [];
+  selectedCards.clear();
+  discardCard = null;
+  hasDrawnCard = false;
+  gameStarted = true;
+  dragState = null;
+
+  const modeLabel = $("gameModeLabel");
+  if (modeLabel) modeLabel.textContent = mode;
+
+  for (let i = 0; i < 13; i++) {
+    const card = deck.pop();
+
+    playerHand.push(card);
+    handOrder.push({
+      type: "card",
+      id: card.id
+    });
+
+    for (let b = 0; b < 5; b++) {
+      botHands[b].push(deck.pop());
+    }
+  }
+
+  discardCard = deck.pop();
+
+  renderGame();
+  showToast(mode + " शुरू हो गया। आपको 13 कार्ड मिले हैं।");
+}
+
+/* START BUTTONS — ALL FOUR GAMES */
+
+function launchGame(mode) {
+  if (!currentUser) {
+    showToast("पहले Login कीजिए।");
+    showScreen("loginBox");
+    return;
+  }
+
+  closeSortMenu();
+  showScreen("gameBox");
+  startNewGame(mode);
+}
+
+$("practiceBtn").addEventListener("click", () => {
+  launchGame("Practice Game");
+});
+
+$("pointRummyBtn").addEventListener("click", () => {
+  launchGame("Point Rummy");
+});
+
+$("poolRummyBtn").addEventListener("click", () => {
+  launchGame("Pool Rummy");
+});
+
+$("dealsRummyBtn").addEventListener("click", () => {
+  launchGame("Deals Rummy");
+});
+
+/* EXIT GAME */
+
+$("exitGameBtn").addEventListener("click", () => {
+  gameStarted = false;
+  hasDrawnCard = false;
+  selectedCards.clear();
+  dragState = null;
+  closeSortMenu();
+  showScreen("dashboardBox");
+});
+
+/* CARD HELPERS */
+
+function cardColor(card) {
+  return card.suit === "♥" || card.suit === "♦"
+    ? "red"
+    : "black";
+}
+
+function cardHTML(card, source, groupId = "") {
+  const isSelected = selectedCards.has(card.id);
+  const suit = card.joker ? "★" : card.suit;
+  const rank = card.joker ? "JK" : card.rank;
+
+  return `
+    <div class="playing-card ${cardColor(card)}
+      ${isSelected ? "selected" : ""}
+      ${card.joker ? "joker-card" : ""}"
+      data-card-id="${card.id}"
+      data-source="${source}"
+      data-group-id="${groupId}">
+      <span class="card-rank">${rank}</span>
+      <span class="card-suit">${suit}</span>
+    </div>
+  `;
+}
+
+function getHandCard(cardId) {
+  return playerHand.find(card => card.id === cardId) || null;
+}
+
+function getGroup(groupId) {
+  return cardGroups.find(group => group.id === groupId) || null;
+}
+
+function getGroupCard(cardId, groupId) {
+  const group = getGroup(groupId);
+  if (!group) return null;
+
+  return group.cards.find(card => card.id === cardId) || null;
+}
+
+/* RENDER PLAYER HAND */
+
+function renderHand() {
+  const area = $("playerCards");
+  if (!area) return;
+
+  let html = "";
 
   handOrder.forEach(item => {
-    if (item.type === "card" && selectedSet.has(item.id)) {
-      affectedOrderIds.add("card:" + item.id);
+    if (item.type === "card") {
+      const card = getHandCard(item.id);
+      if (!card) return;
+
+      html += `
+        <div class="hand-item loose-item">
+          ${cardHTML(card, "hand")}
+        </div>
+      `;
     }
 
     if (item.type === "group") {
-      const oldGroup = getGroup(item.id);
+      const group = getGroup(item.id);
+      if (!group || !group.cards.length) return;
 
-      if (
-        oldGroup &&
-        oldGroup.cards.some(card => selectedSet.has(card.id))
-      ) {
-        affectedOrderIds.add("group:" + item.id);
-      }
+      html += `
+        <div class="hand-item card-group"
+          data-group-id="${group.id}">
+          ${group.cards.map(card =>
+            cardHTML(card, "group", group.id)
+          ).join("")}
+        </div>
+      `;
     }
   });
 
-  const newOrder = [];
-  let inserted = false;
+  area.innerHTML = html;
+}
 
-  handOrder.forEach(item => {
-    const affected =
-      affectedOrderIds.has(item.type + ":" + item.id);
+function renderDiscard() {
+  const area = $("discardTop");
+  if (!area) return;
 
-    if (affected && !inserted) {
-      newOrder.push({ type: "group", id: groupId });
-      inserted = true;
-    }
-
-    if (item.type === "card") {
-      if (!selectedSet.has(item.id)) {
-        newOrder.push(item);
-      }
-    } else if (item.type === "group") {
-      if (getGroup(item.id)) {
-        newOrder.push(item);
-      }
-    } else {
-      newOrder.push(item);
-    }
-  });
-
-  if (!inserted) {
-    newOrder.push({ type: "group", id: groupId });
+  if (!discardCard) {
+    area.innerHTML = "";
+    return;
   }
 
-  handOrder = newOrder;
+  area.innerHTML = cardHTML(discardCard, "discard");
+}
+
+function renderGame() {
+  renderHand();
+  renderDiscard();
+}
+
+/* SORT CARDS */
+
+function sortHand() {
+  const positions = new Map();
+
+  handOrder.forEach((item, index) => {
+    if (item.type === "card") {
+      positions.set(item.id, index);
+    }
+  });
+
+  playerHand.sort((a, b) => {
+    const suitA = suits.indexOf(a.suit);
+    const suitB = suits.indexOf(b.suit);
+
+    if (suitA !== suitB) return suitA - suitB;
+    return a.value - b.value;
+  });
+
+  const looseItems = playerHand.map(card => ({
+    type: "card",
+    id: card.id
+  }));
+
+  let next = 0;
+
+  handOrder = handOrder.map(item => {
+    if (item.type === "group") return item;
+    return looseItems[next++] || item;
+  });
+
+  renderGame();
+  showToast("कार्ड सॉर्ट हो गए।");
+}
+
+/* CREATE GROUP */
+
+function createGroupFromSelection() {
+  const ids = [...selectedCards];
+
+  if (ids.length < 2 || ids.length > 13) {
+    showToast("ग्रुप बनाने के लिए 2 से 13 कार्ड चुनें।");
+    return;
+  }
+
+  const selectedSet = new Set(ids);
+  const cards = [];
+  let insertAt = -1;
+
+  handOrder.forEach((item, index) => {
+    if (item.type === "card" && selectedSet.has(item.id)) {
+      if (insertAt === -1) insertAt = index;
+
+      const card = getHandCard(item.id);
+      if (card) cards.push(card);
+    }
+  });
+
+  if (cards.length !== ids.length || insertAt === -1) {
+    showToast("चुने हुए कार्ड फिर से चुनें।");
+    return;
+  }
+
+  const groupId =
+    "group_" + Date.now() + "_" +
+    Math.floor(Math.random() * 1000);
+
+  cardGroups.push({
+    id: groupId,
+    cards: cards
+  });
+
+  playerHand = playerHand.filter(
+    card => !selectedSet.has(card.id)
+  );
+
+  handOrder = handOrder.filter(item =>
+    !(item.type === "card" && selectedSet.has(item.id))
+  );
+
+  handOrder.splice(insertAt, 0, {
+    type: "group",
+    id: groupId
+  });
 
   selectedCards.clear();
   renderGame();
   showToast("ग्रुप बन गया।");
 }
 
-
-/* ग्रुप से कार्ड हटाएँ */
+/* REMOVE CARD FROM GROUP */
 
 function removeCardFromGroup(cardId, groupId) {
   const group = getGroup(groupId);
@@ -835,32 +1114,154 @@ function removeCardFromGroup(cardId, groupId) {
 
   const removedCard = group.cards.splice(index, 1)[0];
 
-  selectedCards.delete(cardId);
-
   if (group.cards.length === 0) {
     cardGroups = cardGroups.filter(
       item => item.id !== groupId
     );
 
-    handOrder = handOrder.filter(
-      item => !(item.type === "group" && item.id === groupId)
+    handOrder = handOrder.filter(item =>
+      !(item.type === "group" && item.id === groupId)
     );
   }
 
   return removedCard;
 }
 
+/* DRAW FROM DECK */
 
-/* कार्ड चुनने और हटाने का काम */
+function drawFromDeck() {
+  if (!gameStarted) {
+    showToast("पहले नया गेम शुरू करें।");
+    return;
+  }
 
-function toggleCardSelection(cardId) {
-  const inHand = Boolean(getHandCard(cardId));
+  if (hasDrawnCard) {
+    showToast("पहले एक कार्ड डिस्कार्ड करें।");
+    return;
+  }
 
-  const inGroup = cardGroups.some(group =>
-    group.cards.some(card => card.id === cardId)
+  if (!deck.length) {
+    showToast("डेक में कार्ड खत्म हो गए।");
+    return;
+  }
+
+  const card = deck.pop();
+
+  playerHand.push(card);
+  handOrder.push({
+    type: "card",
+    id: card.id
+  });
+
+  hasDrawnCard = true;
+  renderGame();
+  showToast("डेक से कार्ड लिया गया।");
+}
+
+/* DRAW FROM DISCARD */
+
+function drawFromDiscard() {
+  if (!gameStarted) {
+    showToast("पहले नया गेम शुरू करें।");
+    return;
+  }
+
+  if (hasDrawnCard) {
+    showToast("पहले एक कार्ड डिस्कार्ड करें।");
+    return;
+  }
+
+  if (!discardCard) {
+    showToast("डिस्कार्ड पाइल खाली है।");
+    return;
+  }
+
+  const card = discardCard;
+  discardCard = null;
+
+  playerHand.push(card);
+  handOrder.push({
+    type: "card",
+    id: card.id
+  });
+
+  hasDrawnCard = true;
+  renderGame();
+  showToast("डिस्कार्ड पाइल से कार्ड लिया गया।");
+}
+
+/* DISCARD SELECTED CARD */
+
+function discardSelectedCard() {
+  if (!gameStarted) {
+    showToast("पहले नया गेम शुरू करें।");
+    return;
+  }
+
+  if (!hasDrawnCard) {
+    showToast("पहले एक कार्ड उठाइए।");
+    return;
+  }
+
+  if (selectedCards.size !== 1) {
+    showToast("डिस्कार्ड करने के लिए एक कार्ड चुनें।");
+    return;
+  }
+
+  const cardId = [...selectedCards][0];
+  const index = playerHand.findIndex(
+    card => card.id === cardId
   );
 
-  if (!inHand && !inGroup) return;
+  if (index === -1) {
+    showToast("अपने हाथ से कार्ड चुनें।");
+    return;
+  }
+
+  discardCard = playerHand.splice(index, 1)[0];
+
+  handOrder = handOrder.filter(item =>
+    !(item.type === "card" && item.id === cardId)
+  );
+
+  selectedCards.clear();
+  hasDrawnCard = false;
+
+  renderGame();
+  showToast("कार्ड डिस्कार्ड हो गया।");
+}
+
+/* FINISH */
+
+function finishGame() {
+  if (!gameStarted) {
+    showToast("पहले नया गेम शुरू करें।");
+    return;
+  }
+
+  showToast(
+    "गेम की जीत और घोषणा के नियम अभी जोड़ने बाकी हैं।"
+  );
+}
+
+/* SORT MENU */
+
+function toggleSortMenu() {
+  const menu = $("sortMenu");
+  if (!menu) return;
+
+  menu.classList.toggle("show");
+}
+
+function closeSortMenu() {
+  const menu = $("sortMenu");
+  if (menu) menu.classList.remove("show");
+}
+
+/* SELECT / UNSELECT CARDS */
+
+function toggleCardSelection(cardId) {
+  if (!getHandCard(cardId)) return;
 
   if (selectedCards.has(cardId)) {
     selectedCards.delete(cardId);
@@ -871,8 +1272,23 @@ function toggleCardSelection(cardId) {
   renderHand();
 }
 
+/* HAND POSITION */
 
-/* हाथ से कार्ड हटाएँ */
+function getHandInsertIndex(clientX, excludeElement = null) {
+  const area = $("playerCards");
+  if (!area) return handOrder.length;
+
+  const items = [
+    ...area.querySelectorAll(":scope > .hand-item")
+  ].filter(element => element !== excludeElement);
+
+  const index = items.findIndex(element => {
+    const rect = element.getBoundingClientRect();
+    return clientX < rect.left + rect.width / 2;
+  });
+
+  return index === -1 ? items.length : index;
+}
 
 function removeHandCard(cardId) {
   const index = playerHand.findIndex(
@@ -883,97 +1299,146 @@ function removeHandCard(cardId) {
 
   const card = playerHand.splice(index, 1)[0];
 
-  selectedCards.delete(cardId);
-
-  handOrder = handOrder.filter(
-    item => !(item.type === "card" && item.id === cardId)
+  handOrder = handOrder.filter(item =>
+    !(item.type === "card" && item.id === cardId)
   );
 
+  selectedCards.delete(cardId);
   return card;
 }
 
+/* DRAG TARGET */
 
-/* ग्रुप में कार्ड डालें */
+function getDragTarget(x, y) {
+  const element = document.elementFromPoint(x, y);
+  if (!element) return null;
 
-function moveCardToGroup(cardId, groupId, source) {
+  const groupElement = element.closest(".card-group");
+
+  if (groupElement) {
+    return {
+      type: "group",
+      id: groupElement.dataset.groupId
+    };
+  }
+
+  if (element.closest("#playerCards")) {
+    return { type: "hand" };
+  }
+
+  if (element.closest("#discardTop")) {
+    return { type: "discard" };
+  }
+
+  return null;
+}
+
+/* MOVE CARD TO GROUP */
+
+function moveCardToGroup(state, targetGroupId) {
+  const targetGroup = getGroup(targetGroupId);
+  if (!targetGroup) return false;
+
+  if (
+    state.source === "group" &&
+    state.sourceGroupId === targetGroupId
+  ) {
+    return false;
+  }
+
   let card = null;
 
-  if (source === "hand") {
-    card = removeHandCard(cardId);
-  } else if (source === "group") {
-    const sourceGroup = cardGroups.find(group =>
-      group.cards.some(item => item.id === cardId)
+  if (state.source === "hand") {
+    card = removeHandCard(state.cardId);
+  } else if (state.source === "group") {
+    card = removeCardFromGroup(
+      state.cardId,
+      state.sourceGroupId
     );
-
-    if (sourceGroup) {
-      card = removeCardFromGroup(cardId, sourceGroup.id);
-    }
   }
 
-  if (!card) return;
-
-  const targetGroup = getGroup(groupId);
-
-  if (!targetGroup) {
-    playerHand.push(card);
-    handOrder.push({ type: "card", id: card.id });
-    renderGame();
-    return;
-  }
+  if (!card) return false;
 
   targetGroup.cards.push(card);
-  selectedCards.delete(cardId);
+  selectedCards.delete(card.id);
 
-  renderGame();
+  return true;
 }
 
+/* POINTER DRAG START */
 
-/* कार्ड को वापस हाथ में लाएँ */
+function handleCardPointerDown(event) {
+  const cardElement = event.target.closest(".playing-card");
+  if (!cardElement) return;
 
-function moveCardToHand(cardId, groupId) {
-  const card = removeCardFromGroup(cardId, groupId);
+  const source = cardElement.dataset.source;
+
+  if (source === "discard") return;
+
+  const cardId = cardElement.dataset.cardId;
+  const sourceGroupId = cardElement.dataset.groupId || "";
+
+  const card = source === "hand"
+    ? getHandCard(cardId)
+    : getGroupCard(cardId, sourceGroupId);
 
   if (!card) return;
 
-  playerHand.push(card);
-  handOrder.push({ type: "card", id: card.id });
-
-  selectedCards.delete(cardId);
-  renderGame();
+  dragState = {
+    card,
+    cardId,
+    source,
+    sourceGroupId,
+    cardElement,
+    sourceItem: cardElement.closest(".hand-item"),
+    startX: event.clientX,
+    startY: event.clientY,
+    moved: false,
+    ghost: null
+  };
 }
 
+/* POINTER DRAG MOVE */
 
-/* चुने हुए कार्ड वापस हाथ में लाएँ */
+function handleCardPointerMove(event) {
+  if (!dragState) return;
 
-function returnSelectedCardsToHand() {
-  const ids = [...selectedCards];
+  const dx = event.clientX - dragState.startX;
+  const dy = event.clientY - dragState.startY;
 
-  if (!ids.length) {
-    showToast("पहले कार्ड चुनें।");
+  if (!dragState.moved && Math.abs(dx) + Math.abs(dy) < 10) {
     return;
   }
 
-  ids.forEach(cardId => {
-    const group = cardGroups.find(item =>
-      item.cards.some(card => card.id === cardId)
-    );
+  dragState.moved = true;
+  dragState.cardElement.classList.add("dragging");
 
-    if (group) {
-      const card = removeCardFromGroup(cardId, group.id);
+  if (!dragState.ghost) {
+    const ghost = document.createElement("div");
+    ghost.className = "drag-ghost";
 
-      if (card) {
-        playerHand.push(card);
-        handOrder.push({ type: "card", id: card.id });
-      }
-    }
-  });
+    ghost.innerHTML = `
+      <div class="playing-card">
+        <span class="card-rank">
+          ${dragState.card.joker ? "JK" : dragState.card.rank}
+        </span>
+        <span class="card-suit">
+          ${dragState.card.joker ? "★" : dragState.card.suit}
+        </span>
+      </div>
+    `;
 
-  selectedCards.clear();
-  renderGame();
+    document.body.appendChild(ghost);
+    dragState.ghost = ghost;
+  }
+
+  dragState.ghost.style.left = "0";
+  dragState.ghost.style.top = "0";
+  dragState.ghost.style.transform =
+    `translate(${event.clientX - 22}px, ${event.clientY - 30}px)`;
 }
 
-
-/* ड्रैग और कार्ड मूवमेंट */
+/* POINTER DRAG END */
 
 function handleCardPointerUp(event) {
   if (!dragState) return;
@@ -981,66 +1446,171 @@ function handleCardPointerUp(event) {
   const state = dragState;
   dragState = null;
 
-  if (state.ghost) {
-    state.ghost.remove();
+  if (state.ghost) state.ghost.remove();
+
+  if (state.cardElement) {
+    state.cardElement.classList.remove("dragging");
   }
 
-  document.body.classList.remove("dragging");
-
   if (!state.moved) {
-    if (state.source === "hand" || state.source === "group") {
+    if (state.source === "hand") {
       toggleCardSelection(state.cardId);
     }
     return;
   }
 
-  const target = document.elementFromPoint(
-    event.clientX,
-    event.clientY
-  );
+  const target = getDragTarget(event.clientX, event.clientY);
 
   if (!target) {
-    renderHand();
+    renderGame();
     return;
   }
 
-  const groupElement = target.closest("[data-group-id]");
-  const handArea = target.closest("#playerCards");
-  const discardArea = target.closest("#discardPile");
+  /* MOVE INSIDE HAND */
 
-  if (groupElement) {
-    const targetGroupId = groupElement.dataset.groupId;
-
-    if (targetGroupId) {
-      moveCardToGroup(
-        state.cardId,
-        targetGroupId,
-        state.source
+  if (target.type === "hand") {
+    if (state.source === "hand") {
+      const insertIndex = getHandInsertIndex(
+        event.clientX,
+        state.sourceItem
       );
+
+      const card = removeHandCard(state.cardId);
+
+      if (card) {
+        handOrder.splice(
+          Math.max(0, Math.min(insertIndex, handOrder.length)),
+          0,
+          { type: "card", id: card.id }
+        );
+
+        playerHand.push(card);
+      }
+    } else if (state.source === "group") {
+      const insertIndex = getHandInsertIndex(
+        event.clientX,
+        state.sourceItem
+      );
+
+      const card = removeCardFromGroup(
+        state.cardId,
+        state.sourceGroupId
+      );
+
+      if (card) {
+        playerHand.push(card);
+
+        handOrder.splice(
+          Math.max(0, Math.min(insertIndex, handOrder.length)),
+          0,
+          { type: "card", id: card.id }
+        );
+      }
+    }
+
+    renderGame();
+    return;
+  }
+
+  /* MOVE INTO GROUP */
+
+  if (target.type === "group") {
+    const moved = moveCardToGroup(state, target.id);
+
+    renderGame();
+
+    if (moved) {
+      showToast("कार्ड ग्रुप में जोड़ दिया गया।");
+    }
+
+    return;
+  }
+
+  /* DROP ON DISCARD */
+
+  if (target.type === "discard") {
+    if (state.source !== "hand") {
+      renderGame();
       return;
     }
-  }
 
-  if (discardArea && state.source === "hand") {
+    if (!hasDrawnCard) {
+      renderGame();
+      showToast("पहले एक कार्ड उठाइए।");
+      return;
+    }
+
     const card = removeHandCard(state.cardId);
 
-    if (card) {
-      discardCard = card;
+    if (!card) {
       renderGame();
+      return;
     }
-    return;
-  }
 
-  if (handArea && state.source === "group") {
-    moveCardToHand(state.cardId, state.groupId);
-    return;
-  }
+    discardCard = card;
+    selectedCards.clear();
+    hasDrawnCard = false;
 
-  renderHand();
+    renderGame();
+    showToast("कार्ड डिस्कार्ड पाइल में गया।");
+  }
 }
 
+/* CANCEL DRAG */
 
-/* बाकी गेम के बटन और शुरुआती रेंडर */
+function cancelCardDrag() {
+  if (!dragState) return;
+
+  if (dragState.ghost) {
+    dragState.ghost.remove();
+  }
+
+  dragState = null;
+  renderGame();
+}
+
+/* EVENT LISTENERS */
+
+document.addEventListener("pointerdown", handleCardPointerDown);
+document.addEventListener("pointermove", handleCardPointerMove);
+document.addEventListener("pointerup", handleCardPointerUp);
+document.addEventListener("pointercancel", cancelCardDrag);
+
+/* DECK AND DISCARD */
+
+$("deckPile").addEventListener("click", drawFromDeck);
+$("discardTop").addEventListener("click", drawFromDiscard);
+
+/* SORT AND GROUP */
+
+$("sortGroupBtn").addEventListener("click", toggleSortMenu);
+
+$("menuSortBtn").addEventListener("click", () => {
+  sortHand();
+  closeSortMenu();
+});
+
+$("menuGroupBtn").addEventListener("click", () => {
+  createGroupFromSelection();
+  closeSortMenu();
+});
+
+/* DISCARD AND FINISH */
+
+$("actionBtn").addEventListener("click", discardSelectedCard);
+$("finishBtn").addEventListener("click", finishGame);
+
+/* PUBLIC FUNCTIONS */
+
+window.startNewGame = startNewGame;
+window.sortHand = sortHand;
+window.createGroupFromSelection = createGroupFromSelection;
+window.drawFromDeck = drawFromDeck;
+window.drawFromDiscard = drawFromDiscard;
+window.discardSelectedCard = discardSelectedCard;
+window.finishGame = finishGame;
+
+/* INITIAL RENDER */
 
 renderGame();
 
