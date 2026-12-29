@@ -196,6 +196,11 @@ display:flex;flex:0 0 auto;flex-wrap:nowrap;align-items:center;
 gap:4px;padding:3px;border:1px dashed var(--gold);
 border-radius:7px;background:#003f20aa;box-shadow:0 2px 5px #0005
 }
+/* ग्रुपों के बीच स्पष्ट जगह */
+.hand-item.card-group{
+margin-left:8px;
+margin-right:8px
+}
 .card-group .playing-card{margin:0}
 .card-group.drop-target{outline:2px solid #ffe58a}
 .playing-card.dragging{opacity:.25}
@@ -771,7 +776,7 @@ $("joinRoomBtn").disabled=false;
 });
 
 /* PART 3 STARTS BELOW */
-    /* =========================
+   /* =========================
    PART 3 — GAME LOGIC
 ========================= */
 
@@ -1466,46 +1471,41 @@ function handleCardPointerUp(event) {
     return;
   }
 
-  /* MOVE INSIDE HAND */
+  /* MOVE INSIDE HAND — UPDATED */
 
   if (target.type === "hand") {
+    let card = null;
+
     if (state.source === "hand") {
-      const insertIndex = getHandInsertIndex(
-        event.clientX,
-        state.sourceItem
-      );
-
-      const card = removeHandCard(state.cardId);
-
-      if (card) {
-        handOrder.splice(
-          Math.max(0, Math.min(insertIndex, handOrder.length)),
-          0,
-          { type: "card", id: card.id }
-        );
-
-        playerHand.push(card);
-      }
+      card = removeHandCard(state.cardId);
     } else if (state.source === "group") {
-      const insertIndex = getHandInsertIndex(
-        event.clientX,
-        state.sourceItem
-      );
-
-      const card = removeCardFromGroup(
+      card = removeCardFromGroup(
         state.cardId,
         state.sourceGroupId
       );
+    }
 
-      if (card) {
-        playerHand.push(card);
+    if (card) {
+      // पहले कार्ड हटाकर हाथ को दोबारा दिखाएँ।
+      // इससे नई जगह की गणना सही तरीके से होगी।
+      renderHand();
 
-        handOrder.splice(
-          Math.max(0, Math.min(insertIndex, handOrder.length)),
-          0,
-          { type: "card", id: card.id }
-        );
-      }
+      const insertIndex = getHandInsertIndex(
+        event.clientX
+      );
+
+      playerHand.push(card);
+
+      handOrder.splice(
+        Math.max(0, Math.min(insertIndex, handOrder.length)),
+        0,
+        {
+          type: "card",
+          id: card.id
+        }
+      );
+
+      selectedCards.delete(card.id);
     }
 
     renderGame();
@@ -1616,4 +1616,4 @@ renderGame();
 
 </script>
 </body>
-</html>
+</html> 
