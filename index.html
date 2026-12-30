@@ -178,7 +178,7 @@ border:1px solid #d7d7d7;border-radius:5px;background:#fff;color:#111;
 font-size:14px;font-weight:bold;display:flex;justify-content:center;
 align-items:center;padding:2px;user-select:none;-webkit-user-select:none;
 touch-action:none;box-shadow:0 2px 4px #0005;cursor:grab;
-transition:transform .16s ease,box-shadow .16s ease;
+transition:transform .16s ease,box-shadow .16s ease
 }
 .playing-card.red{color:#d52222!important}
 .playing-card.selected{
@@ -187,22 +187,16 @@ border:2px solid var(--gold2);
 box-shadow:0 0 10px var(--gold),0 5px 10px #0007;
 z-index:101
 }
-.card-rank{
-position:absolute;top:5px;left:6px;z-index:2;
-font-size:13px;font-weight:900;line-height:1;color:inherit
-}
-.card-suit{
-position:absolute;left:0;right:0;bottom:5px;height:58%;
-display:flex;align-items:center;justify-content:center;
-font-size:24px;line-height:1;color:inherit
-}
 
 /* CARD LAYER FIX */
 .hand-item{
 position:relative;display:flex;flex:0 0 auto;
 align-items:center;z-index:1
 }
-.hand-item.has-selected-card{z-index:100!important}
+/* Selected card's parent stays below its neighboring cards */
+.hand-item.has-selected-card{z-index:20}
+/* Immediate neighboring items are placed above the selected item */
+.hand-item.neighbor-card{z-index:21}
 
 /* LOOSE CARDS - OVERLAP */
 .hand-item.loose-item + .hand-item.loose-item{
@@ -502,7 +496,7 @@ margin-right:12px
 
 <div id="toast"></div>
 
-<!-- PART 2 STARTS BELOW -->
+<!-- PART 2 WILL CONTINUE BELOW -->
   <script type="module">
 
 import { initializeApp }
@@ -1023,7 +1017,7 @@ if (!group) return null;
 return group.cards.find(card => card.id === cardId) || null;
 }
 
-/* RENDER PLAYER HAND — SELECTED CARD ON TOP */
+/* RENDER PLAYER HAND — NEIGHBOR CARD VISIBILITY FIX */
 
 function renderHand() {
 const area = $("playerCards");
@@ -1069,6 +1063,23 @@ cardHTML(card, "group", group.id)
 });
 
 area.innerHTML = html;
+
+/* Selected card के दोनों तरफ के कार्ड ऊपर रखें */
+const items = [
+...area.querySelectorAll(":scope > .hand-item")
+];
+
+items.forEach((item, index) => {
+if (!item.classList.contains("has-selected-card")) return;
+
+if (items[index - 1]) {
+items[index - 1].classList.add("neighbor-card");
+}
+
+if (items[index + 1]) {
+items[index + 1].classList.add("neighbor-card");
+}
+});
 }
 
 function renderDiscard() {
