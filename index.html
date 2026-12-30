@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -117,7 +118,7 @@ box-shadow:0 2px 6px #0009
 
 /* DECK AND DISCARD */
 .table-center{
-position:absolute;z-index:3;top:42%;left:50%;
+position:absolute;z-index:12;top:34%;left:50%;
 transform:translate(-50%,-50%);display:flex;
 justify-content:center;align-items:center;gap:14px
 }
@@ -172,7 +173,7 @@ touch-action:pan-x;-webkit-overflow-scrolling:touch
 
 /* CARD SIZE AND DESIGN */
 .playing-card{
-position:relative;flex:0 0 40px;
+position:relative;z-index:1;flex:0 0 40px;
 width:40px;height:64px;margin:0;
 border:1px solid #d7d7d7;border-radius:5px;background:#fff;color:#111;
 font-size:14px;font-weight:bold;display:flex;justify-content:center;
@@ -182,21 +183,21 @@ transition:transform .16s ease,box-shadow .16s ease
 }
 .playing-card.red{color:#d52222!important}
 .playing-card.selected{
-transform:translateY(-16px);
+transform:translateY(-20px);
 border:2px solid var(--gold2);
 box-shadow:0 0 10px var(--gold),0 5px 10px #0007;
-z-index:101
+z-index:30
 }
 
 /* CARD LAYER FIX */
 .hand-item{
 position:relative;display:flex;flex:0 0 auto;
-align-items:center;z-index:1
+align-items:center;z-index:auto
 }
-/* Selected card's parent stays below its neighboring cards */
-.hand-item.has-selected-card{z-index:20}
-/* Immediate neighboring items are placed above the selected item */
-.hand-item.neighbor-card{z-index:21}
+/* Selected card's own layer is controlled by the card, not its parent */
+.hand-item.has-selected-card,
+.hand-item.neighbor-card{z-index:auto}
+.hand-item.neighbor-card .playing-card{z-index:31}
 
 /* LOOSE CARDS - OVERLAP */
 .hand-item.loose-item + .hand-item.loose-item{
@@ -273,7 +274,7 @@ color:#18271d;background:var(--gold);font-weight:bold
 .seat{width:31px;height:31px}
 .seat-avatar{width:28px;height:28px}
 .seat-avatar:before{font-size:17px}
-.table-center{gap:12px}
+.table-center{gap:12px;top:34%}
 .deck-pile,.discard-pile{width:clamp(32px,8.8vw,39px);height:53px}
 .deck-pile,.deck-back{font-size:27px}
 .playing-card{
@@ -321,9 +322,9 @@ border-width:6px;border-radius:12px
 .seat,.seat-avatar{width:30px;height:30px}
 .seat-avatar:before{font-size:17px}
 .seat-self{bottom:4%;left:50%;transform:translateX(-50%)}
-.table-center{top:42%;gap:16px}
+.table-center{top:34%;gap:16px}
 .deck-pile,.discard-pile{width:clamp(34px,5.8vw,49px);height:55px}
-.hand-panel{left:8%;right:100px;bottom:44px}
+.hand-panel{left:8%;right:100px;bottom:18%}
 #playerCards{
 min-height:calc(clamp(58px,8.15vw,125px)*1.4 + 30px);
 height:calc(clamp(58px,8.15vw,125px)*1.4 + 30px);
@@ -339,8 +340,8 @@ font-size:clamp(18px,2.35vw,36px);
 border-radius:7px
 }
 .playing-card.selected{
-transform:translateY(-18px);
-z-index:101
+transform:translateY(-20px);
+z-index:30
 }
 .card-rank{
 top:7px;left:8px;
@@ -350,14 +351,15 @@ font-size:clamp(18px,2.35vw,36px)
 bottom:7px;height:58%;
 font-size:clamp(35px,5vw,76px)
 }
+/* Show more of every card so its rank and suit remain visible */
 .hand-item.loose-item + .hand-item.loose-item{
-margin-left:calc(clamp(58px,8.15vw,125px)*-0.50)
+margin-left:calc(clamp(58px,8.15vw,125px)*-0.34)
 }
 .card-group .playing-card{
 flex-basis:clamp(58px,8.15vw,125px)
 }
 .card-group .playing-card + .playing-card{
-margin-left:calc(clamp(58px,8.15vw,125px)*-0.50)
+margin-left:calc(clamp(58px,8.15vw,125px)*-0.34)
 }
 .hand-item.card-group{
 margin-left:12px;
@@ -497,7 +499,8 @@ margin-right:12px
 <div id="toast"></div>
 
 <!-- PART 2 WILL CONTINUE BELOW -->
-  <script type="module">
+
+<script type="module">
 
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -837,7 +840,8 @@ $("joinRoomBtn").disabled=false;
 });
 
 /* PART 3 STARTS BELOW */
-   /* PART 3 — GAME LOGIC */
+
+/* PART 3 — GAME LOGIC */
 
 let deck = [];
 let playerHand = [];
@@ -1017,7 +1021,7 @@ if (!group) return null;
 return group.cards.find(card => card.id === cardId) || null;
 }
 
-/* RENDER PLAYER HAND — NEIGHBOR CARD VISIBILITY FIX */
+/* RENDER PLAYER HAND */
 
 function renderHand() {
 const area = $("playerCards");
@@ -1064,7 +1068,7 @@ cardHTML(card, "group", group.id)
 
 area.innerHTML = html;
 
-/* Selected card के दोनों तरफ के कार्ड ऊपर रखें */
+/* Selected card के पड़ोसी कार्ड पहचानें */
 const items = [
 ...area.querySelectorAll(":scope > .hand-item")
 ];
@@ -1765,4 +1769,5 @@ renderGame();
 
 </script>
 </body>
-</html> 
+</html>
+
