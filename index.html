@@ -94,7 +94,7 @@ pointer-events:none
 position:absolute;top:7px;left:7px;width:30px;height:30px;
 padding:0;margin:0;border:1px solid #d5d5c5;border-radius:50%;
 background:#17221c;color:#fff;font-size:18px;font-weight:bold;
-line-height:27px;text-align:center;z-index:20
+line-height:27px;text-align:center;z-index:40
 }
 .table-seats{position:absolute;inset:0;z-index:2;pointer-events:none}
 .seat{
@@ -156,9 +156,9 @@ color:#111;font-size:13px;cursor:pointer;touch-action:manipulation
 .discard-pile .card-suit{font-size:22px}
 .discard-pile.drop-ready{outline:3px solid var(--gold);box-shadow:0 0 12px var(--gold)}
 
-/* PLAYER CARDS - ONE ROW */
+/* PLAYER CARDS */
 .hand-panel{
-position:absolute;z-index:5;left:3%;right:82px;bottom:49px;
+position:absolute;z-index:25;left:3%;right:82px;bottom:49px;
 margin:0;padding:0;border:0;background:transparent;min-height:0
 }
 .hand-title{display:none!important}
@@ -182,7 +182,7 @@ transition:transform .16s ease,box-shadow .16s ease
 }
 .playing-card.red{color:#d52222!important}
 .playing-card.selected{
-transform:translateY(-20px);
+transform:translateY(-18px);
 border:2px solid var(--gold2);
 box-shadow:0 0 10px var(--gold),0 5px 10px #0007;
 z-index:100!important
@@ -193,16 +193,19 @@ z-index:100!important
 position:relative;display:flex;flex:0 0 auto;
 align-items:center;z-index:1
 }
-.hand-item.has-selected-card{z-index:50}
-.hand-item.neighbor-card{z-index:20}
-.hand-item.neighbor-card .playing-card{z-index:21}
+.hand-item.has-selected-card{z-index:80!important}
+.hand-item.has-selected-card .playing-card{
+position:relative;z-index:101!important
+}
+.hand-item.neighbor-card{z-index:30!important}
+.hand-item.neighbor-card .playing-card{z-index:31!important}
 
-/* LOOSE CARDS - OVERLAP */
+/* LOOSE CARDS */
 .hand-item.loose-item + .hand-item.loose-item{
 margin-left:-7px
 }
 
-/* CARD GROUP - NO OUTER BORDER */
+/* CARD GROUP */
 .card-group{
 position:relative;display:flex;flex:0 0 auto;
 flex-wrap:nowrap;align-items:center;
@@ -215,9 +218,7 @@ margin-left:10px;
 margin-right:10px
 }
 .card-group .playing-card{margin:0}
-.card-group .playing-card + .playing-card{
-margin-left:-7px
-}
+.card-group .playing-card + .playing-card{margin-left:-7px}
 .card-group.drop-target{outline:2px solid #ffe58a}
 .playing-card.dragging{opacity:.25}
 .drag-ghost{
@@ -232,7 +233,7 @@ color:#ffe58a;text-align:center;font-size:11px;pointer-events:none
 
 /* SORT MENU */
 #sortMenu{
-position:absolute;z-index:30;right:76px;bottom:43px;width:105px;
+position:absolute;z-index:40;right:76px;bottom:43px;width:105px;
 padding:5px;border:1px solid var(--gold);border-radius:8px;
 background:var(--bg);box-shadow:0 4px 12px #0009;display:none
 }
@@ -245,7 +246,7 @@ background:var(--panel);color:var(--gold);font-size:11px;font-weight:bold
 
 /* GAME BUTTONS */
 .game-controls{
-position:absolute;z-index:35;right:7px;bottom:7px;
+position:absolute;z-index:45;right:7px;bottom:7px;
 display:flex;flex-direction:column;gap:3px;width:69px;
 margin:0;padding:0;border:0;background:transparent
 }
@@ -255,7 +256,7 @@ min-height:27px;border-radius:0;background:transparent;
 border:0;color:var(--gold);font-weight:bold
 }
 #gameMessage{
-position:absolute;z-index:8;top:57%;left:8%;right:8%;
+position:absolute;z-index:20;top:57%;left:8%;right:8%;
 margin:0;pointer-events:none
 }
 #toast{
@@ -275,21 +276,12 @@ color:#18271d;background:var(--gold);font-weight:bold
 .table-center{gap:12px;top:34%}
 .deck-pile,.discard-pile{width:clamp(32px,8.8vw,39px);height:53px}
 .deck-pile,.deck-back{font-size:27px}
-.playing-card{
-flex-basis:38px;width:38px;height:62px;font-size:13px
-}
+.playing-card{flex-basis:38px;width:38px;height:62px;font-size:13px}
 .card-rank{font-size:12px}
 .card-suit{font-size:23px}
-.hand-item.loose-item + .hand-item.loose-item{
-margin-left:-7px
-}
-.card-group .playing-card + .playing-card{
-margin-left:-7px
-}
-.hand-item.card-group{
-margin-left:8px;
-margin-right:8px
-}
+.hand-item.loose-item + .hand-item.loose-item{margin-left:-7px}
+.card-group .playing-card + .playing-card{margin-left:-7px}
+.hand-item.card-group{margin-left:8px;margin-right:8px}
 .hand-panel{bottom:48px;right:77px}
 #playerCards{min-height:100px;padding:28px 3px 8px}
 .game-controls{width:66px;right:5px;bottom:6px;gap:3px}
@@ -322,47 +314,41 @@ border-width:6px;border-radius:12px
 .seat-self{bottom:4%;left:50%;transform:translateX(-50%)}
 .table-center{top:34%;gap:16px}
 .deck-pile,.discard-pile{width:clamp(34px,5.8vw,49px);height:55px}
-.hand-panel{left:8%;right:100px;bottom:18%}
+.hand-panel{left:8%;right:100px;bottom:18%;z-index:25}
 #playerCards{
-min-height:calc(clamp(58px,8.15vw,125px)*1.4 + 30px);
-height:calc(clamp(58px,8.15vw,125px)*1.4 + 30px);
+min-height:calc(clamp(48px,6.5vw,96px)*1.4 + 34px);
+height:calc(clamp(48px,6.5vw,96px)*1.4 + 34px);
 justify-content:flex-start;overflow-x:auto;
 padding:28px 5px 8px
 }
 .playing-card{
---card-width:clamp(58px,8.15vw,125px);
+--card-width:clamp(48px,6.5vw,96px);
 flex:0 0 var(--card-width);
 width:var(--card-width);
 height:calc(var(--card-width)*1.4);
-font-size:clamp(18px,2.35vw,36px);
+font-size:clamp(17px,2vw,30px);
 border-radius:7px
 }
 .playing-card.selected{
-transform:translateY(-20px);
-z-index:100!important
+transform:translateY(-18px);
+z-index:101!important
 }
 .card-rank{
 top:7px;left:8px;
-font-size:clamp(18px,2.35vw,36px)
+font-size:clamp(17px,2vw,30px)
 }
 .card-suit{
 bottom:7px;height:58%;
-font-size:clamp(35px,5vw,76px)
+font-size:clamp(30px,4.2vw,62px)
 }
-/* Show more of every card so its rank and suit remain visible */
 .hand-item.loose-item + .hand-item.loose-item{
-margin-left:calc(clamp(58px,8.15vw,125px)*-0.34)
+margin-left:calc(clamp(48px,6.5vw,96px)*-0.25)
 }
-.card-group .playing-card{
-flex-basis:clamp(58px,8.15vw,125px)
-}
+.card-group .playing-card{flex-basis:clamp(48px,6.5vw,96px)}
 .card-group .playing-card + .playing-card{
-margin-left:calc(clamp(58px,8.15vw,125px)*-0.34)
+margin-left:calc(clamp(48px,6.5vw,96px)*-0.25)
 }
-.hand-item.card-group{
-margin-left:12px;
-margin-right:12px
-}
+.hand-item.card-group{margin-left:12px;margin-right:12px}
 .game-controls{right:9px;bottom:8px;width:76px;gap:4px}
 .game-controls button{min-height:29px;padding:5px 2px;font-size:10px}
 }
@@ -514,7 +500,7 @@ getDatabase,ref,set,get,onValue,runTransaction
 
 const firebaseConfig = {
 apiKey: "AIzaSyCAtTQn53Ac9-Bc6m3yMcCn_Gje3wxfl1Q",
-authdomain: "card-club-mgp-sk-9c4a7.firebaseapp.com",
+authDomain: "card-club-mgp-sk-9c4a7.firebaseapp.com",
 databaseURL: "https://card-club-mgp-sk-9c4a7-default-rtdb.asia-southeast1.firebasedatabase.app",
 projectId: "card-club-mgp-sk-9c4a7",
 storageBucket: "card-club-mgp-sk-9c4a7.firebasestorage.app",
