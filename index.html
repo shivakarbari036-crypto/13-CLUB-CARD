@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -164,8 +165,8 @@ margin:0;padding:0;border:0;background:transparent;min-height:0
 .hand-title{display:none!important}
 #playerCards{
 display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;
-gap:2px;width:100%;min-height:62px;overflow-x:auto;overflow-y:hidden;
-padding:5px 2px 7px;scrollbar-width:thin;
+gap:2px;width:100%;min-height:70px;overflow-x:auto;overflow-y:hidden;
+padding:13px 2px 7px;scrollbar-width:thin;
 scrollbar-color:var(--gold2) var(--bg);
 touch-action:pan-x;-webkit-overflow-scrolling:touch
 }
@@ -181,7 +182,7 @@ transition:transform .16s ease,box-shadow .16s ease
 .playing-card.red{color:#d52222!important}
 .playing-card.selected{
 transform:translateY(-10px);border:2px solid var(--gold2);
-box-shadow:0 0 10px var(--gold);z-index:20
+box-shadow:0 0 10px var(--gold);z-index:60
 }
 .card-rank{
 position:absolute;top:3px;left:4px;z-index:2;
@@ -191,18 +192,24 @@ font-size:12px;font-weight:900;line-height:1;color:inherit
 position:absolute;inset:0;display:flex;align-items:center;
 justify-content:center;font-size:22px;line-height:1;color:inherit
 }
-.hand-item{display:flex;flex:0 0 auto;align-items:center}
+.hand-item{
+position:relative;display:flex;flex:0 0 auto;
+align-items:center;z-index:1
+}
+.hand-item.has-selected-card{z-index:50}
 
 /* LOOSE CARDS - REDUCED OVERLAP */
 .hand-item.loose-item + .hand-item.loose-item{
 margin-left:-9px;
 }
 
-/* CARD GROUP - VISIBLE GAP AROUND EACH GROUP */
+/* CARD GROUP - NO OUTER BORDER */
 .card-group{
-display:flex;flex:0 0 auto;flex-wrap:nowrap;align-items:center;
-gap:0;padding:3px;border:1px dashed var(--gold);
-border-radius:7px;background:#003f20aa;box-shadow:0 2px 5px #0005
+position:relative;display:flex;flex:0 0 auto;
+flex-wrap:nowrap;align-items:center;
+gap:0;padding:3px;border:0;
+border-radius:7px;background:transparent;
+box-shadow:none
 }
 .hand-item.card-group{
 margin-left:10px;
@@ -466,7 +473,8 @@ margin-right:10px
 <div id="toast"></div>
 
 <!-- PART 2 STARTS BELOW -->
-  <script type="module">
+  
+<script type="module">
 
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -805,8 +813,10 @@ $("joinRoomBtn").disabled=false;
 }
 });
 
-/* PART 3 STARTS BELOW */ 
-  /* =========================
+/* PART 3 STARTS BELOW */
+
+
+/* =========================
    PART 3 — GAME LOGIC
 ========================= */
 
@@ -990,7 +1000,7 @@ function getGroupCard(cardId, groupId) {
   return group.cards.find(card => card.id === cardId) || null;
 }
 
-/* RENDER PLAYER HAND */
+/* RENDER PLAYER HAND — SELECTED CARD LAYER FIX */
 
 function renderHand() {
   const area = $("playerCards");
@@ -1003,8 +1013,12 @@ function renderHand() {
       const card = getHandCard(item.id);
       if (!card) return;
 
+      const selectedClass = selectedCards.has(card.id)
+        ? "has-selected-card"
+        : "";
+
       html += `
-        <div class="hand-item loose-item">
+        <div class="hand-item loose-item ${selectedClass}">
           ${cardHTML(card, "hand")}
         </div>
       `;
@@ -1014,8 +1028,12 @@ function renderHand() {
       const group = getGroup(item.id);
       if (!group || !group.cards.length) return;
 
+      const selectedClass = group.cards.some(card =>
+        selectedCards.has(card.id)
+      ) ? "has-selected-card" : "";
+
       html += `
-        <div class="hand-item card-group"
+        <div class="hand-item card-group ${selectedClass}"
           data-group-id="${group.id}">
           ${group.cards.map(card =>
             cardHTML(card, "group", group.id)
@@ -1711,4 +1729,4 @@ renderGame();
 
 </script>
 </body>
-</html>   
+</html>
