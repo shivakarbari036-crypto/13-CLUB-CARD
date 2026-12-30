@@ -192,6 +192,8 @@ font-size:12px;font-weight:900;line-height:1;color:inherit
 position:absolute;inset:0;display:flex;align-items:center;
 justify-content:center;font-size:22px;line-height:1;color:inherit
 }
+
+/* CARD LAYER FIX */
 .hand-item{
 position:relative;display:flex;flex:0 0 auto;
 align-items:center;z-index:1
@@ -471,9 +473,7 @@ margin-right:10px
 </section>
 
 <div id="toast"></div>
-
 <!-- PART 2 STARTS BELOW -->
-  
 <script type="module">
 
 import { initializeApp }
@@ -488,6 +488,14 @@ signOut,onAuthStateChanged
 import {
 getDatabase,ref,set,get,onValue,runTransaction
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+/* SELECTED CARD LAYER FIX */
+const cardLayerFixStyle = document.createElement("style");
+cardLayerFixStyle.textContent = `
+.hand-item.before-selected{z-index:70!important}
+.hand-item.has-selected-card{z-index:50}
+`;
+document.head.appendChild(cardLayerFixStyle);
 
 /* FIREBASE CONFIGURATION */
 
@@ -814,9 +822,7 @@ $("joinRoomBtn").disabled=false;
 });
 
 /* PART 3 STARTS BELOW */
-
-
-/* =========================
+  /* =========================
    PART 3 — GAME LOGIC
 ========================= */
 
@@ -1000,15 +1006,37 @@ function getGroupCard(cardId, groupId) {
   return group.cards.find(card => card.id === cardId) || null;
 }
 
-/* RENDER PLAYER HAND — SELECTED CARD LAYER FIX */
+/* RENDER PLAYER HAND — LEFT CARD VISIBILITY FIX */
 
 function renderHand() {
   const area = $("playerCards");
   if (!area) return;
 
   let html = "";
+  const beforeSelectedIndexes = new Set();
 
-  handOrder.forEach(item => {
+  handOrder.forEach((item, index) => {
+    let itemHasSelected = false;
+
+    if (item.type === "card") {
+      itemHasSelected = selectedCards.has(item.id);
+    } else if (item.type === "group") {
+      const group = getGroup(item.id);
+      itemHasSelected = !!group && group.cards.some(card =>
+        selectedCards.has(card.id)
+      );
+    }
+
+    if (itemHasSelected && index > 0) {
+      beforeSelectedIndexes.add(index - 1);
+    }
+  });
+
+  handOrder.forEach((item, index) => {
+    const beforeSelectedClass = beforeSelectedIndexes.has(index)
+      ? "before-selected"
+      : "";
+
     if (item.type === "card") {
       const card = getHandCard(item.id);
       if (!card) return;
@@ -1018,7 +1046,7 @@ function renderHand() {
         : "";
 
       html += `
-        <div class="hand-item loose-item ${selectedClass}">
+        <div class="hand-item loose-item ${selectedClass} ${beforeSelectedClass}">
           ${cardHTML(card, "hand")}
         </div>
       `;
@@ -1033,7 +1061,7 @@ function renderHand() {
       ) ? "has-selected-card" : "";
 
       html += `
-        <div class="hand-item card-group ${selectedClass}"
+        <div class="hand-item card-group ${selectedClass} ${beforeSelectedClass}"
           data-group-id="${group.id}">
           ${group.cards.map(card =>
             cardHTML(card, "group", group.id)
