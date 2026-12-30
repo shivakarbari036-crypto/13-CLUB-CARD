@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -198,7 +197,8 @@ justify-content:center;font-size:22px;line-height:1;color:inherit
 position:relative;display:flex;flex:0 0 auto;
 align-items:center;z-index:1
 }
-.hand-item.has-selected-card{z-index:50}
+/* Selected card's complete item stays above neighboring items */
+.hand-item.has-selected-card{z-index:100!important}
 
 /* LOOSE CARDS - REDUCED OVERLAP */
 .hand-item.loose-item + .hand-item.loose-item{
@@ -474,6 +474,7 @@ margin-right:10px
 
 <div id="toast"></div>
 <!-- PART 2 STARTS BELOW -->
+  <!-- PART 2 STARTS BELOW -->
 <script type="module">
 
 import { initializeApp }
@@ -488,14 +489,6 @@ signOut,onAuthStateChanged
 import {
 getDatabase,ref,set,get,onValue,runTransaction
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-/* SELECTED CARD LAYER FIX */
-const cardLayerFixStyle = document.createElement("style");
-cardLayerFixStyle.textContent = `
-.hand-item.before-selected{z-index:70!important}
-.hand-item.has-selected-card{z-index:50}
-`;
-document.head.appendChild(cardLayerFixStyle);
 
 /* FIREBASE CONFIGURATION */
 
@@ -924,7 +917,7 @@ function startNewGame(mode = "Practice Game") {
   showToast(mode + " शुरू हो गया। आपको 13 कार्ड मिले हैं।");
 }
 
-/* START BUTTONS — ALL FOUR GAMES */
+/* START BUTTONS */
 
 function launchGame(mode) {
   if (!currentUser) {
@@ -1006,36 +999,15 @@ function getGroupCard(cardId, groupId) {
   return group.cards.find(card => card.id === cardId) || null;
 }
 
-/* RENDER PLAYER HAND — LEFT CARD VISIBILITY FIX */
+/* RENDER PLAYER HAND — SELECTED CARD ON TOP */
 
 function renderHand() {
   const area = $("playerCards");
   if (!area) return;
 
   let html = "";
-  const beforeSelectedIndexes = new Set();
 
-  handOrder.forEach((item, index) => {
-    let itemHasSelected = false;
-
-    if (item.type === "card") {
-      itemHasSelected = selectedCards.has(item.id);
-    } else if (item.type === "group") {
-      const group = getGroup(item.id);
-      itemHasSelected = !!group && group.cards.some(card =>
-        selectedCards.has(card.id)
-      );
-    }
-
-    if (itemHasSelected && index > 0) {
-      beforeSelectedIndexes.add(index - 1);
-    }
-  });
-
-  handOrder.forEach((item, index) => {
-    const beforeSelectedClass = beforeSelectedIndexes.has(index)
-      ? "before-selected"
-      : "";
+  handOrder.forEach(item => {
 
     if (item.type === "card") {
       const card = getHandCard(item.id);
@@ -1046,7 +1018,7 @@ function renderHand() {
         : "";
 
       html += `
-        <div class="hand-item loose-item ${selectedClass} ${beforeSelectedClass}">
+        <div class="hand-item loose-item ${selectedClass}">
           ${cardHTML(card, "hand")}
         </div>
       `;
@@ -1061,7 +1033,7 @@ function renderHand() {
       ) ? "has-selected-card" : "";
 
       html += `
-        <div class="hand-item card-group ${selectedClass} ${beforeSelectedClass}"
+        <div class="hand-item card-group ${selectedClass}"
           data-group-id="${group.id}">
           ${group.cards.map(card =>
             cardHTML(card, "group", group.id)
@@ -1126,7 +1098,7 @@ function sortHand() {
   showToast("कार्ड सॉर्ट हो गए।");
 }
 
-/* CREATE GROUP — SUPPORTS HAND AND EXISTING GROUP CARDS */
+/* CREATE GROUP */
 
 function createGroupFromSelection() {
   const ids = [...selectedCards];
@@ -1398,7 +1370,7 @@ function closeSortMenu() {
   if (menu) menu.classList.remove("show");
 }
 
-/* SELECT / UNSELECT CARDS — HAND AND GROUP */
+/* SELECT / UNSELECT CARDS */
 
 function toggleCardSelection(cardId, source = "hand", groupId = "") {
   const card = source === "group"
