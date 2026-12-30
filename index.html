@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -193,21 +192,25 @@ position:absolute;inset:0;display:flex;align-items:center;
 justify-content:center;font-size:22px;line-height:1;color:inherit
 }
 .hand-item{display:flex;flex:0 0 auto;align-items:center}
+
+/* LOOSE CARDS - REDUCED OVERLAP */
 .hand-item.loose-item + .hand-item.loose-item{
-margin-left: -12px;
+margin-left:-9px;
 }
+
+/* CARD GROUP - VISIBLE GAP AROUND EACH GROUP */
 .card-group{
 display:flex;flex:0 0 auto;flex-wrap:nowrap;align-items:center;
 gap:0;padding:3px;border:1px dashed var(--gold);
 border-radius:7px;background:#003f20aa;box-shadow:0 2px 5px #0005
 }
 .hand-item.card-group{
-margin-left:8px;
-margin-right:8px
+margin-left:10px;
+margin-right:10px
 }
 .card-group .playing-card{margin:0}
 .card-group .playing-card + .playing-card{
-margin-left:-17px
+margin-left:-12px
 }
 .card-group.drop-target{outline:2px solid #ffe58a}
 .playing-card.dragging{opacity:.25}
@@ -270,10 +273,14 @@ color:#18271d;background:var(--gold);font-weight:bold
 flex-basis:33px;width:33px;height:57px;font-size:12px
 }
 .hand-item.loose-item + .hand-item.loose-item{
-margin-left:-16px
+margin-left:-12px
 }
 .card-group .playing-card + .playing-card{
-margin-left:-16px
+margin-left:-12px
+}
+.hand-item.card-group{
+margin-left:8px;
+margin-right:8px
 }
 .hand-panel{bottom:48px;right:77px}
 #playerCards{min-height:77px;padding:13px 2px 7px}
@@ -314,13 +321,17 @@ overflow-x:auto;padding:13px 2px 5px
 flex:0 0 38px;width:38px;height:60px;font-size:12px
 }
 .hand-item.loose-item + .hand-item.loose-item{
-margin-left:-18px
+margin-left:-14px
 }
 .card-group .playing-card{
 flex-basis:38px
 }
 .card-group .playing-card + .playing-card{
-margin-left:-18px
+margin-left:-14px
+}
+.hand-item.card-group{
+margin-left:10px;
+margin-right:10px
 }
 .game-controls{right:9px;bottom:8px;width:76px;gap:4px}
 .game-controls button{min-height:29px;padding:5px 2px;font-size:10px}
@@ -455,8 +466,7 @@ margin-left:-18px
 <div id="toast"></div>
 
 <!-- PART 2 STARTS BELOW -->
-
-<script type="module">
+  <script type="module">
 
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -795,9 +805,8 @@ $("joinRoomBtn").disabled=false;
 }
 });
 
-/* PART 3 STARTS BELOW */
-
-/* =========================
+/* PART 3 STARTS BELOW */ 
+  /* =========================
    PART 3 — GAME LOGIC
 ========================= */
 
@@ -1071,7 +1080,7 @@ function sortHand() {
   showToast("कार्ड सॉर्ट हो गए।");
 }
 
-/* CREATE GROUP */
+/* CREATE GROUP — SUPPORTS HAND AND EXISTING GROUP CARDS */
 
 function createGroupFromSelection() {
   const ids = [...selectedCards];
@@ -1092,12 +1101,75 @@ function createGroupFromSelection() {
       const card = getHandCard(item.id);
       if (card) cards.push(card);
     }
+
+    if (item.type === "group") {
+      const group = getGroup(item.id);
+      if (!group) return;
+
+      const selectedFromGroup = group.cards.filter(
+        card => selectedSet.has(card.id)
+      );
+
+      if (selectedFromGroup.length) {
+        if (insertAt === -1) insertAt = index;
+        cards.push(...selectedFromGroup);
+      }
+    }
   });
 
   if (cards.length !== ids.length || insertAt === -1) {
     showToast("चुने हुए कार्ड फिर से चुनें।");
     return;
   }
+
+  const retainedBeforeCount = handOrder
+    .slice(0, insertAt)
+    .filter(item => {
+      if (item.type === "card") {
+        return !selectedSet.has(item.id);
+      }
+
+      if (item.type === "group") {
+        const group = getGroup(item.id);
+
+        return group &&
+          group.cards.some(card => !selectedSet.has(card.id));
+      }
+
+      return false;
+    }).length;
+
+  playerHand = playerHand.filter(
+    card => !selectedSet.has(card.id)
+  );
+
+  cardGroups.forEach(group => {
+    group.cards = group.cards.filter(
+      card => !selectedSet.has(card.id)
+    );
+  });
+
+  const emptyGroupIds = new Set(
+    cardGroups
+      .filter(group => group.cards.length === 0)
+      .map(group => group.id)
+  );
+
+  cardGroups = cardGroups.filter(
+    group => group.cards.length > 0
+  );
+
+  handOrder = handOrder.filter(item => {
+    if (item.type === "card") {
+      return !selectedSet.has(item.id);
+    }
+
+    if (item.type === "group") {
+      return !emptyGroupIds.has(item.id);
+    }
+
+    return true;
+  });
 
   const groupId =
     "group_" + Date.now() + "_" +
@@ -1108,18 +1180,14 @@ function createGroupFromSelection() {
     cards: cards
   });
 
-  playerHand = playerHand.filter(
-    card => !selectedSet.has(card.id)
+  handOrder.splice(
+    Math.max(0, Math.min(retainedBeforeCount, handOrder.length)),
+    0,
+    {
+      type: "group",
+      id: groupId
+    }
   );
-
-  handOrder = handOrder.filter(item =>
-    !(item.type === "card" && selectedSet.has(item.id))
-  );
-
-  handOrder.splice(insertAt, 0, {
-    type: "group",
-    id: groupId
-  });
 
   selectedCards.clear();
   renderGame();
@@ -1284,10 +1352,14 @@ function closeSortMenu() {
   if (menu) menu.classList.remove("show");
 }
 
-/* SELECT / UNSELECT CARDS */
+/* SELECT / UNSELECT CARDS — HAND AND GROUP */
 
-function toggleCardSelection(cardId) {
-  if (!getHandCard(cardId)) return;
+function toggleCardSelection(cardId, source = "hand", groupId = "") {
+  const card = source === "group"
+    ? getGroupCard(cardId, groupId)
+    : getHandCard(cardId);
+
+  if (!card) return;
 
   if (selectedCards.has(cardId)) {
     selectedCards.delete(cardId);
@@ -1479,8 +1551,12 @@ function handleCardPointerUp(event) {
   }
 
   if (!state.moved) {
-    if (state.source === "hand") {
-      toggleCardSelection(state.cardId);
+    if (state.source === "hand" || state.source === "group") {
+      toggleCardSelection(
+        state.cardId,
+        state.source,
+        state.sourceGroupId
+      );
     }
     return;
   }
@@ -1635,4 +1711,4 @@ renderGame();
 
 </script>
 </body>
-</html>
+</html>   
