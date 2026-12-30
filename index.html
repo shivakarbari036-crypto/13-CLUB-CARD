@@ -214,8 +214,8 @@ border-radius:7px;background:transparent;
 box-shadow:none
 }
 .hand-item.card-group{
-margin-left:10px;
-margin-right:10px
+margin-left:4px;
+margin-right:4px
 }
 .card-group .playing-card{margin:0}
 .card-group .playing-card + .playing-card{margin-left:-7px}
@@ -281,7 +281,7 @@ color:#18271d;background:var(--gold);font-weight:bold
 .card-suit{font-size:23px}
 .hand-item.loose-item + .hand-item.loose-item{margin-left:-7px}
 .card-group .playing-card + .playing-card{margin-left:-7px}
-.hand-item.card-group{margin-left:8px;margin-right:8px}
+.hand-item.card-group{margin-left:3px;margin-right:3px}
 .hand-panel{bottom:48px;right:77px}
 #playerCards{min-height:100px;padding:28px 3px 8px}
 .game-controls{width:66px;right:5px;bottom:6px;gap:3px}
@@ -348,7 +348,7 @@ margin-left:calc(clamp(48px,6.5vw,96px)*-0.25)
 .card-group .playing-card + .playing-card{
 margin-left:calc(clamp(48px,6.5vw,96px)*-0.25)
 }
-.hand-item.card-group{margin-left:12px;margin-right:12px}
+.hand-item.card-group{margin-left:5px;margin-right:5px}
 .game-controls{right:9px;bottom:8px;width:76px;gap:4px}
 .game-controls button{min-height:29px;padding:5px 2px;font-size:10px}
 }
@@ -712,8 +712,7 @@ $("currentRoomId").textContent=roomId;
 setRoomMessage("Room connection error: "+error.message);
 });
 }
-
-/* CREATE ROOM */
+  /* CREATE ROOM */
 
 $("createRoomBtn").addEventListener("click",async()=>{
 if(!currentUser){
@@ -819,7 +818,8 @@ setRoomMessage(friendlyError(error));
 $("joinRoomBtn").disabled=false;
 }
 });
-  /* PART 3 — GAME LOGIC */
+
+/* PART 3 — GAME LOGIC */
 
 let deck = [];
 let playerHand = [];
@@ -1320,7 +1320,7 @@ renderGame();
 showToast("डिस्कार्ड पाइल से कार्ड लिया गया।");
 }
 
-/* DISCARD SELECTED CARD */
+/* DISCARD SELECTED CARD - HAND AND GROUP */
 
 function discardSelectedCard() {
 if (!gameStarted) {
@@ -1339,26 +1339,59 @@ return;
 }
 
 const cardId = [...selectedCards][0];
-const index = playerHand.findIndex(
-card => card.id === cardId
+let card = null;
+
+/* पहले अलग रखे हुए कार्ड में खोजें */
+const handIndex = playerHand.findIndex(
+item => item.id === cardId
 );
 
-if (index === -1) {
-showToast("अपने हाथ से कार्ड चुनें।");
-return;
-}
-
-discardCard = playerHand.splice(index, 1)[0];
+if (handIndex !== -1) {
+card = playerHand.splice(handIndex, 1)[0];
 
 handOrder = handOrder.filter(item =>
 !(item.type === "card" && item.id === cardId)
 );
+}
 
+/* अगर अलग कार्ड में नहीं मिला तो ग्रुप में खोजें */
+if (!card) {
+for (const group of cardGroups) {
+const groupIndex = group.cards.findIndex(
+item => item.id === cardId
+);
+
+if (groupIndex !== -1) {
+card = group.cards.splice(groupIndex, 1)[0];
+
+if (group.cards.length === 0) {
+const emptyGroupId = group.id;
+
+cardGroups = cardGroups.filter(
+item => item.id !== emptyGroupId
+);
+
+handOrder = handOrder.filter(item =>
+!(item.type === "group" && item.id === emptyGroupId)
+);
+}
+
+break;
+}
+}
+}
+
+if (!card) {
+showToast("कृपया अपने हाथ का एक कार्ड चुनें।");
+return;
+}
+
+discardCard = card;
 selectedCards.clear();
 hasDrawnCard = false;
 
 renderGame();
-showToast("कार्ड डिस्कार्ड हो गया।");
+showToast("चुना हुआ कार्ड डिस्कार्ड हो गया।");
 }
 
 /* FINISH */
@@ -1405,8 +1438,7 @@ selectedCards.add(cardId);
 
 renderHand();
 }
-
-/* HAND POSITION */
+ /* HAND POSITION */
 
 function getHandInsertIndex(clientX, excludeElement = null) {
 const area = $("playerCards");
@@ -1747,4 +1779,4 @@ renderGame();
 
 </script>
 </body>
-</html>
+</html> 
