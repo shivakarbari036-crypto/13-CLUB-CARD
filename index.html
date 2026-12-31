@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <link rel="manifest" href="manifest.json">
- <link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10251c">
@@ -66,6 +66,9 @@ overflow-wrap:anywhere;font-size:13px
 .room-panel,.profile-panel,.settings-panel{
 background:var(--panel2);padding:14px;border-radius:12px;margin:12px 0
 }
+
+/* DASHBOARD: ONLINE ROOM PANEL HIDDEN */
+.room-panel{display:none!important}
 
 /* GAME TABLE */
 #gameBox{padding:0;min-height:100vh}
@@ -204,30 +207,21 @@ position:relative;z-index:101!important
 .hand-item.neighbor-card .playing-card{z-index:111!important}
 
 /* LOOSE CARDS */
-.hand-item.loose-item + .hand-item.loose-item{
-margin-left:-7px
-}
-.hand-item.loose-item.neighbor-card{
-margin-left:5px!important
-}
+.hand-item.loose-item + .hand-item.loose-item{margin-left:-7px}
+.hand-item.loose-item.neighbor-card{margin-left:5px!important}
 
 /* CARD GROUP */
 .card-group{
 position:relative;display:flex;flex:0 0 auto;
 flex-wrap:nowrap;align-items:center;
 gap:0;padding:3px;border:0;
-border-radius:7px;background:transparent;
-box-shadow:none
+border-radius:7px;background:transparent;box-shadow:none
 }
-.hand-item.card-group{
-margin-left:4px;
-margin-right:4px
-}
+.hand-item.card-group{margin-left:4px;margin-right:4px}
 .card-group .playing-card{margin:0}
 .card-group .playing-card + .playing-card{margin-left:-7px}
 .hand-item.card-group.neighbor-card{
-margin-left:9px!important;
-margin-right:9px!important
+margin-left:9px!important;margin-right:9px!important
 }
 .card-group.drop-target{outline:2px solid #ffe58a}
 .playing-card.dragging{opacity:.25}
@@ -274,7 +268,7 @@ display:none;position:fixed;z-index:99999;left:10%;right:10%;
 bottom:20px;padding:12px;border-radius:9px;text-align:center;
 color:#18271d;background:var(--gold);font-weight:bold
 }
- @media(max-width:380px) and (orientation:portrait){
+@media(max-width:380px) and (orientation:portrait){
 .screen{padding:8px}
 .main-panel{padding:12px}
 #gameBox .main-panel{padding:4px}
@@ -292,7 +286,9 @@ color:#18271d;background:var(--gold);font-weight:bold
 .hand-item.loose-item.neighbor-card{margin-left:5px!important}
 .card-group .playing-card + .playing-card{margin-left:-7px}
 .hand-item.card-group{margin-left:3px;margin-right:3px}
-.hand-item.card-group.neighbor-card{margin-left:8px!important;margin-right:8px!important}
+.hand-item.card-group.neighbor-card{
+margin-left:8px!important;margin-right:8px!important
+}
 .hand-panel{bottom:48px;right:77px}
 #playerCards{min-height:100px;padding:28px 3px 8px;scroll-behavior:smooth}
 .game-controls{width:66px;right:5px;bottom:6px;gap:3px}
@@ -339,24 +335,17 @@ height:calc(var(--card-width)*1.4);
 font-size:clamp(17px,2vw,30px);
 border-radius:7px
 }
-.playing-card.selected{
-transform:translateY(-18px);
-z-index:101!important
-}
+.playing-card.selected{transform:translateY(-18px);z-index:101!important}
 .card-rank{
-top:7px;left:8px;
-font-size:clamp(17px,2vw,30px)
+top:7px;left:8px;font-size:clamp(17px,2vw,30px)
 }
 .card-suit{
-bottom:7px;height:58%;
-font-size:clamp(30px,4.2vw,62px)
+bottom:7px;height:58%;font-size:clamp(30px,4.2vw,62px)
 }
 .hand-item.loose-item + .hand-item.loose-item{
 margin-left:calc(clamp(48px,6.5vw,96px)*-0.25)
 }
-.hand-item.loose-item.neighbor-card{
-margin-left:8px!important
-}
+.hand-item.loose-item.neighbor-card{margin-left:8px!important}
 .card-group .playing-card{flex-basis:clamp(48px,6.5vw,96px)}
 .card-group .playing-card + .playing-card{
 margin-left:calc(clamp(48px,6.5vw,96px)*-0.25)
@@ -535,8 +524,7 @@ let roomUnsubscribe = null;
 
 const $ = id => document.getElementById(id);
 
-/* SCREEN ORIENTATION - सुधार तीसरे हिस्से में */
- /* SCREEN ORIENTATION */
+/* SCREEN ORIENTATION */
 
 function lockScreenOrientation(id){
 const isGame = id === "gameBox";
@@ -743,8 +731,7 @@ $("saveSettingsBtn").addEventListener("click",()=>{
 showToast("Settings saved.");
 showScreen("dashboardBox");
 });
-
-/* ROOM LISTENER */
+ /* ROOM LISTENER */
 
 function listenToRoom(roomId){
 if(roomUnsubscribe){
@@ -771,7 +758,7 @@ $("currentRoomId").textContent=roomId;
 },error=>{
 setRoomMessage("Room connection error: "+error.message);
 });
-}
+});
 
 /* CREATE ROOM */
 
@@ -1107,7 +1094,6 @@ cardHTML(card, "group", group.id)
 
 area.innerHTML = html;
 
-/* Selected card के पड़ोसी कार्ड पहचानें */
 const items = [
 ...area.querySelectorAll(":scope > .hand-item")
 ];
@@ -1124,7 +1110,6 @@ items[index + 1].classList.add("neighbor-card");
 }
 });
 
-/* नया कार्ड उठाने पर हाथ के सबसे दायें तक स्क्रॉल */
 if (scrollToEnd) {
 requestAnimationFrame(() => {
 area.scrollLeft = area.scrollWidth;
@@ -1352,10 +1337,7 @@ id: card.id
 });
 
 hasDrawnCard = true;
-
-// नया कार्ड सबसे दाईं तरफ दिखेगा
 renderGame(true);
-
 showToast("डेक से कार्ड लिया गया।");
 }
 
@@ -1387,14 +1369,11 @@ id: card.id
 });
 
 hasDrawnCard = true;
-
-// नया कार्ड सबसे दाईं तरफ दिखेगा
 renderGame(true);
-
 showToast("डिस्कार्ड पाइल से कार्ड लिया गया।");
 }
 
-/* DISCARD SELECTED CARD - HAND AND GROUP */
+/* DISCARD SELECTED CARD */
 
 function discardSelectedCard() {
 if (!gameStarted) {
@@ -1415,8 +1394,6 @@ return;
 const cardId = [...selectedCards][0];
 let card = null;
 
-/* पहले अलग रखे हुए कार्ड में खोजें */
-
 const handIndex = playerHand.findIndex(
 item => item.id === cardId
 );
@@ -1428,8 +1405,6 @@ handOrder = handOrder.filter(item =>
 !(item.type === "card" && item.id === cardId)
 );
 }
-
-/* अगर अलग कार्ड में नहीं मिला तो ग्रुप में खोजें */
 
 if (!card) {
 for (const group of cardGroups) {
@@ -1713,8 +1688,6 @@ renderGame();
 return;
 }
 
-/* MOVE INSIDE HAND */
-
 if (target.type === "hand") {
 let card = null;
 
@@ -1752,8 +1725,6 @@ renderGame();
 return;
 }
 
-/* MOVE INTO GROUP */
-
 if (target.type === "group") {
 const moved = moveCardToGroup(state, target.id);
 
@@ -1765,8 +1736,6 @@ showToast("कार्ड ग्रुप में जोड़ दिया �
 
 return;
 }
-
-/* DROP ON DISCARD */
 
 if (target.type === "discard") {
 if (state.source !== "hand") {
@@ -1864,5 +1833,6 @@ navigator.serviceWorker.register("./service-worker.js")
 });
 }
 </script>
+
 </body>
 </html>
