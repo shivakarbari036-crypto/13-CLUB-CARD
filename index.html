@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -731,7 +732,8 @@ $("saveSettingsBtn").addEventListener("click",()=>{
 showToast("Settings saved.");
 showScreen("dashboardBox");
 });
- /* ROOM LISTENER */
+
+/* ROOM LISTENER */
 
 function listenToRoom(roomId){
 if(roomUnsubscribe){
@@ -758,7 +760,7 @@ $("currentRoomId").textContent=roomId;
 },error=>{
 setRoomMessage("Room connection error: "+error.message);
 });
-});
+}
 
 /* CREATE ROOM */
 
