@@ -274,8 +274,7 @@ display:none;position:fixed;z-index:99999;left:10%;right:10%;
 bottom:20px;padding:12px;border-radius:9px;text-align:center;
 color:#18271d;background:var(--gold);font-weight:bold
 }
-
-@media(max-width:380px) and (orientation:portrait){
+ @media(max-width:380px) and (orientation:portrait){
 .screen{padding:8px}
 .main-panel{padding:12px}
 #gameBox .main-panel{padding:4px}
@@ -300,8 +299,7 @@ color:#18271d;background:var(--gold);font-weight:bold
 .game-controls button{font-size:9px;padding:5px 1px;min-height:25px}
 }
 
-/* अगला हिस्सा यहाँ से शुरू होगा */
- /* LANDSCAPE CARD LAYOUT */
+/* LANDSCAPE CARD LAYOUT */
 @media(orientation:landscape){
 #gameBox{
 width:100vw;height:100vh;height:100dvh;min-height:0;
@@ -537,14 +535,47 @@ let roomUnsubscribe = null;
 
 const $ = id => document.getElementById(id);
 
-/* SCREEN ORIENTATION */
+/* SCREEN ORIENTATION - सुधार तीसरे हिस्से में */
+ /* SCREEN ORIENTATION */
 
 function lockScreenOrientation(id){
-if(!screen.orientation || typeof screen.orientation.lock !== "function") return;
+const isGame = id === "gameBox";
 
-const orientation = id === "gameBox" ? "landscape" : "portrait";
+if(isGame){
+const game = $("gameBox");
 
-screen.orientation.lock(orientation).catch(()=>{});
+if(game && typeof game.requestFullscreen === "function" && !document.fullscreenElement){
+const fullScreenRequest = game.requestFullscreen();
+if(fullScreenRequest && typeof fullScreenRequest.catch === "function"){
+fullScreenRequest.catch(()=>{});
+}
+}
+
+if(screen.orientation && typeof screen.orientation.lock === "function"){
+const orientationRequest = screen.orientation.lock("landscape");
+if(orientationRequest && typeof orientationRequest.catch === "function"){
+orientationRequest.catch(()=>{});
+}
+}
+}else{
+if(document.fullscreenElement && typeof document.exitFullscreen === "function"){
+const exitRequest = document.exitFullscreen();
+if(exitRequest && typeof exitRequest.catch === "function"){
+exitRequest.catch(()=>{});
+}
+}
+
+if(screen.orientation && typeof screen.orientation.unlock === "function"){
+screen.orientation.unlock();
+}
+
+if(screen.orientation && typeof screen.orientation.lock === "function"){
+const orientationRequest = screen.orientation.lock("portrait");
+if(orientationRequest && typeof orientationRequest.catch === "function"){
+orientationRequest.catch(()=>{});
+}
+}
+}
 }
 
 function showScreen(id){
@@ -741,7 +772,8 @@ $("currentRoomId").textContent=roomId;
 setRoomMessage("Room connection error: "+error.message);
 });
 }
- /* CREATE ROOM */
+
+/* CREATE ROOM */
 
 $("createRoomBtn").addEventListener("click",async()=>{
 if(!currentUser){
