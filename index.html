@@ -325,13 +325,29 @@ border-width:6px;border-radius:12px
 .seat-self{bottom:4%;left:50%;transform:translateX(-50%)}
 .table-center{top:34%;gap:16px}
 .deck-pile,.discard-pile{width:clamp(34px,5.8vw,49px);height:55px}
-.hand-panel{left:8%;right:100px;bottom:18%;z-index:25}
+
+/* CENTERED PLAYER HAND */
+.hand-panel{
+left:50%;
+right:auto;
+width:calc(100% - 120px);
+max-width:1120px;
+bottom:18%;
+transform:translateX(-50%);
+z-index:25
+}
 #playerCards{
+width:100%;
 min-height:calc(clamp(48px,6.5vw,96px)*1.4 + 34px);
 height:calc(clamp(48px,6.5vw,96px)*1.4 + 34px);
-justify-content:flex-start;overflow-x:auto;
-padding:28px 5px 8px;scroll-behavior:smooth
+justify-content:center;
+align-items:flex-end;
+overflow-x:auto;
+padding:28px 5px 8px;
+scroll-behavior:smooth
 }
+
+/* CARD SIZE */
 .playing-card{
 --card-width:clamp(48px,6.5vw,96px);
 flex:0 0 var(--card-width);
@@ -340,36 +356,51 @@ height:calc(var(--card-width)*1.4);
 font-size:clamp(17px,2vw,30px);
 border-radius:7px
 }
-.playing-card.selected{transform:translateY(-18px);z-index:101!important}
+.playing-card.selected{
+transform:translateY(-18px);
+z-index:101!important
+}
 .card-rank{
-top:7px;left:8px;font-size:clamp(17px,2vw,30px)
+top:7px;left:8px;
+font-size:clamp(17px,2vw,30px)
 }
 .card-suit{
-bottom:7px;height:58%;font-size:clamp(30px,4.2vw,62px)
+bottom:7px;height:58%;
+font-size:clamp(30px,4.2vw,62px)
 }
 
-/* SAME OVERLAP FOR EVERY LOOSE CARD */
+/* EVEN CARD SPACING */
 .hand-item.loose-item + .hand-item.loose-item{
-margin-left:calc(clamp(48px,6.5vw,96px)*-0.25)
+margin-left:calc(clamp(48px,6.5vw,96px)*-0.18)
 }
 .hand-item.loose-item.neighbor-card{
-margin-left:calc(clamp(48px,6.5vw,96px)*-0.25)!important
+margin-left:calc(clamp(48px,6.5vw,96px)*-0.18)!important
 }
 
-/* SAME OVERLAP INSIDE GROUPS */
-.card-group .playing-card{flex-basis:clamp(48px,6.5vw,96px)}
+/* GROUP CARD SPACING */
+.card-group .playing-card{
+flex-basis:clamp(48px,6.5vw,96px)
+}
 .card-group .playing-card + .playing-card{
-margin-left:calc(clamp(48px,6.5vw,96px)*-0.25)
+margin-left:calc(clamp(48px,6.5vw,96px)*-0.18)
 }
-.hand-item.card-group{margin-left:3px;margin-right:3px}
+.hand-item.card-group{
+margin-left:3px;margin-right:3px
+}
 .hand-item.card-group.neighbor-card{
-margin-left:3px!important;margin-right:3px!important
+margin-left:3px!important;
+margin-right:3px!important
 }
-.game-controls{right:9px;bottom:8px;width:76px;gap:4px}
-.game-controls button{min-height:29px;padding:5px 2px;font-size:10px}
+
+.game-controls{
+right:9px;bottom:8px;width:76px;gap:4px
+}
+.game-controls button{
+min-height:29px;padding:5px 2px;font-size:10px
+}
 }
 </style>
-</head>
+    </head>
 <body>
 
 <!-- LOGIN SCREEN -->
@@ -1008,7 +1039,7 @@ launchGame("Pool Rummy");
 $("dealsRummyBtn").addEventListener("click", () => {
 launchGame("Deals Rummy");
 });
-    /* EXIT GAME */
+   /* EXIT GAME */
 
 $("exitGameBtn").addEventListener("click", () => {
 gameStarted = false;
@@ -1846,4 +1877,4 @@ navigator.serviceWorker.register("./service-worker.js")
 </script>
 
 </body>
-</html>
+</html> 
