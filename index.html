@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -207,8 +206,10 @@ position:relative;z-index:101!important
 .hand-item.neighbor-card{z-index:110!important}
 .hand-item.neighbor-card .playing-card{z-index:111!important}
 
-/* LOOSE CARDS */
-.hand-item.loose-item + .hand-item.loose-item{margin-left:-7px}
+/* LOOSE CARDS: STRONG OVERLAP */
+.hand-item.loose-item + .hand-item.loose-item{
+margin-left:-24px
+}
 .hand-item.loose-item.neighbor-card{margin-left:5px!important}
 
 /* CARD GROUP */
@@ -220,7 +221,7 @@ border-radius:7px;background:transparent;box-shadow:none
 }
 .hand-item.card-group{margin-left:4px;margin-right:4px}
 .card-group .playing-card{margin:0}
-.card-group .playing-card + .playing-card{margin-left:-7px}
+.card-group .playing-card + .playing-card{margin-left:-24px}
 .hand-item.card-group.neighbor-card{
 margin-left:9px!important;margin-right:9px!important
 }
@@ -283,9 +284,9 @@ color:#18271d;background:var(--gold);font-weight:bold
 .playing-card{flex-basis:38px;width:38px;height:62px;font-size:13px}
 .card-rank{font-size:12px}
 .card-suit{font-size:23px}
-.hand-item.loose-item + .hand-item.loose-item{margin-left:-7px}
+.hand-item.loose-item + .hand-item.loose-item{margin-left:-23px}
 .hand-item.loose-item.neighbor-card{margin-left:5px!important}
-.card-group .playing-card + .playing-card{margin-left:-7px}
+.card-group .playing-card + .playing-card{margin-left:-23px}
 .hand-item.card-group{margin-left:3px;margin-right:3px}
 .hand-item.card-group.neighbor-card{
 margin-left:8px!important;margin-right:8px!important
@@ -344,12 +345,12 @@ top:7px;left:8px;font-size:clamp(17px,2vw,30px)
 bottom:7px;height:58%;font-size:clamp(30px,4.2vw,62px)
 }
 .hand-item.loose-item + .hand-item.loose-item{
-margin-left:calc(clamp(48px,6.5vw,96px)*-0.25)
+margin-left:calc(clamp(48px,6.5vw,96px)*-0.60)
 }
 .hand-item.loose-item.neighbor-card{margin-left:8px!important}
 .card-group .playing-card{flex-basis:clamp(48px,6.5vw,96px)}
 .card-group .playing-card + .playing-card{
-margin-left:calc(clamp(48px,6.5vw,96px)*-0.25)
+margin-left:calc(clamp(48px,6.5vw,96px)*-0.60)
 }
 .hand-item.card-group{margin-left:5px;margin-right:5px}
 .hand-item.card-group.neighbor-card{
@@ -998,8 +999,7 @@ launchGame("Pool Rummy");
 $("dealsRummyBtn").addEventListener("click", () => {
 launchGame("Deals Rummy");
 });
-
-/* EXIT GAME */
+  /* EXIT GAME */
 
 $("exitGameBtn").addEventListener("click", () => {
 gameStarted = false;
