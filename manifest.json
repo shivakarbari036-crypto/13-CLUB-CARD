@@ -10,7 +10,7 @@
   "display_override": [
     "standalone"
   ],
-  "orientation": "landscape",
+  "orientation": "portrait",
   "background_color": "#10251c",
   "theme_color": "#10251c",
   "icons": [
