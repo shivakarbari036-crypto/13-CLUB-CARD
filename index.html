@@ -163,18 +163,21 @@ color:#111;font-size:13px;cursor:pointer;touch-action:manipulation
 .discard-pile .card-suit{font-size:22px}
 .discard-pile.drop-ready{outline:3px solid var(--gold);box-shadow:0 0 12px var(--gold)}
 
-/* FINISH AREA */
+/* FINISH AREA - WHITE PLAYING CARD STYLE */
 .finish-pile{
 position:relative;overflow:hidden;
-background:linear-gradient(145deg,#173629,#10251c);
-border:2px dashed var(--gold);
-color:var(--gold);font-size:10px;font-weight:900;
+display:flex;justify-content:center;align-items:center;
+background:#fff;
+border:2px solid var(--gold);
+color:#173629;
+font-size:10px;font-weight:900;
 letter-spacing:.5px;cursor:pointer;
 touch-action:manipulation;
-box-shadow:inset 0 0 12px #0005,0 4px 9px #00170799
+box-shadow:0 4px 9px #00170799
 }
 .finish-pile.active{
-border-style:solid;background:#315d3d;
+border-style:solid;
+background:#fff3c4;
 box-shadow:0 0 12px var(--gold)
 }
 .finish-pile span{pointer-events:none}
@@ -519,7 +522,7 @@ margin-left:calc(var(--card-overlap)*-1)
 <div id="toast"></div>
 
 <script type="module">
- import { initializeApp }
+import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
@@ -1262,7 +1265,7 @@ hasDrawnCard = false;
 renderGame();
 showToast("चुना हुआ कार्ड डिस्कार्ड हो गया।");
 }
-/* RUMMY CARD VALIDATION */
+ /* RUMMY CARD VALIDATION */
 
 function getCardSuit(card) {
 return card.suit;
@@ -1721,4 +1724,4 @@ console.log("Service Worker registration failed:", error);
 </script>
 
 </body>
-</html>   
+</html>
