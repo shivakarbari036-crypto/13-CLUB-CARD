@@ -198,32 +198,29 @@ position:absolute;left:2px;right:auto;width:22px;
 bottom:4px;height:55%;display:flex;align-items:center;
 justify-content:center;z-index:2;font-size:25px;line-height:1
 }
+
+/* ONLY SELECTED CARD MOVES UP */
 .playing-card.selected{
 transform:translateY(-18px);
 border:2px solid var(--gold2);
 box-shadow:0 0 10px var(--gold),0 5px 10px #0007;
-z-index:100!important
+z-index:101!important
 }
 
-/* CARD LAYER FIX */
+/* STABLE CARD LAYERS - NO NEIGHBOR MOVEMENT */
 .hand-item{
 position:relative;display:flex;flex:0 0 auto;
 align-items:center;z-index:1;
---card-overlap:16px
+--card-overlap:12px
 }
 .hand-item.has-selected-card{z-index:80!important}
-.hand-item.has-selected-card .playing-card{
-position:relative;z-index:101!important
+.hand-item.has-selected-card .playing-card.selected{
+z-index:101!important
 }
-.hand-item.neighbor-card{z-index:110!important}
-.hand-item.neighbor-card .playing-card{z-index:111!important}
 
 /* UNIFORM CARD OVERLAP */
 .hand-item.loose-item + .hand-item.loose-item{
 margin-left:calc(var(--card-overlap)*-1)
-}
-.hand-item.loose-item.neighbor-card{
-margin-left:calc(var(--card-overlap)*-1)!important
 }
 
 /* CARD GROUP */
@@ -237,9 +234,6 @@ border-radius:7px;background:transparent;box-shadow:none
 .card-group .playing-card{margin:0}
 .card-group .playing-card + .playing-card{
 margin-left:calc(var(--card-overlap)*-1)
-}
-.hand-item.card-group.neighbor-card{
-margin-left:2px!important;margin-right:2px!important
 }
 .card-group.drop-target{outline:2px solid #ffe58a}
 .playing-card.dragging{opacity:.25}
@@ -301,11 +295,8 @@ color:#18271d;background:var(--gold);font-weight:bold
 .playing-card{flex-basis:38px;width:38px;height:62px;font-size:13px}
 .playing-card .card-rank{font-size:12px}
 .playing-card .card-suit{font-size:23px;width:20px;left:2px}
-.hand-item{--card-overlap:15px}
+.hand-item{--card-overlap:11px}
 .hand-item.card-group{margin-left:2px;margin-right:2px}
-.hand-item.card-group.neighbor-card{
-margin-left:2px!important;margin-right:2px!important
-}
 .hand-panel{bottom:48px;right:77px}
 #playerCards{min-height:100px;padding:28px 3px 8px;scroll-behavior:smooth}
 }
@@ -384,15 +375,12 @@ font-size:clamp(34px,3.2vw,47px);
 justify-content:center
 }
 
-/* CARD OVERLAP: KEEP RANK AND SUIT VISIBLE */
+/* REDUCED OVERLAP: RANK AND SUIT STAY VISIBLE */
 .hand-item{
---card-overlap:calc(clamp(52px,5.8vw,90px)*0.47)
+--card-overlap:calc(clamp(52px,5.8vw,90px)*0.34)
 }
 .hand-item.loose-item + .hand-item.loose-item{
 margin-left:calc(var(--card-overlap)*-1)
-}
-.hand-item.loose-item.neighbor-card{
-margin-left:calc(var(--card-overlap)*-1)!important
 }
 
 /* GROUP CARDS */
@@ -405,10 +393,6 @@ margin-left:calc(var(--card-overlap)*-1)
 .hand-item.card-group{
 margin-left:5px;margin-right:5px
 }
-.hand-item.card-group.neighbor-card{
-margin-left:5px!important;
-margin-right:5px!important
-}
 
 .game-controls{
 right:9px;bottom:8px;width:76px;gap:4px
@@ -420,7 +404,7 @@ min-height:29px;padding:5px 2px;font-size:10px
 </style>
 </head>
 <body>
-  <!-- LOGIN SCREEN -->
+    <!-- LOGIN SCREEN -->
 <section id="loginBox" class="screen">
 <div class="main-panel">
 <p class="welcome-title">WELCOME TO 13 CARDS CLUB MGP SK</p>
@@ -1153,22 +1137,6 @@ cardHTML(card, "group", group.id)
 
 area.innerHTML = html;
 
-const items = [
-...area.querySelectorAll(":scope > .hand-item")
-];
-
-items.forEach((item, index) => {
-if (!item.classList.contains("has-selected-card")) return;
-
-if (items[index - 1]) {
-items[index - 1].classList.add("neighbor-card");
-}
-
-if (items[index + 1]) {
-items[index + 1].classList.add("neighbor-card");
-}
-});
-
 if (scrollToEnd) {
 requestAnimationFrame(() => {
 area.scrollLeft = area.scrollWidth;
@@ -1516,8 +1484,7 @@ showToast(
 "गेम की जीत और घोषणा के नियम अभी जोड़ने बाकी हैं।"
 );
 }
-
-/* SORT MENU */
+ /* SORT MENU */
 
 function toggleSortMenu() {
 const menu = $("sortMenu");
@@ -1531,7 +1498,7 @@ const menu = $("sortMenu");
 if (menu) menu.classList.remove("show");
 }
 
-/* SELECT / UNSELECT CARDS */
+/* SELECT / UNSELECT CARDS - STABLE POSITION FIX */
 
 function toggleCardSelection(cardId, source = "hand", groupId = "") {
 const card = source === "group"
@@ -1546,7 +1513,36 @@ selectedCards.delete(cardId);
 selectedCards.add(cardId);
 }
 
+/* Update only the clicked card, without rebuilding the hand */
+const cardElement = [
+...document.querySelectorAll(".playing-card")
+].find(element =>
+element.dataset.cardId === cardId &&
+element.dataset.source === source
+);
+
+if (!cardElement) {
 renderHand();
+return;
+}
+
+cardElement.classList.toggle(
+"selected",
+selectedCards.has(cardId)
+);
+
+const itemElement = cardElement.closest(".hand-item");
+
+if (itemElement) {
+const hasSelected = itemElement.querySelector(
+".playing-card.selected"
+);
+
+itemElement.classList.toggle(
+"has-selected-card",
+Boolean(hasSelected)
+);
+}
 }
 
 /* HAND POSITION */
