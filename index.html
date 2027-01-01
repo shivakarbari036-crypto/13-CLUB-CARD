@@ -197,7 +197,8 @@ z-index:100!important
 /* CARD LAYER FIX */
 .hand-item{
 position:relative;display:flex;flex:0 0 auto;
-align-items:center;z-index:1
+align-items:center;z-index:1;
+--card-overlap:29px
 }
 .hand-item.has-selected-card{z-index:80!important}
 .hand-item.has-selected-card .playing-card{
@@ -208,10 +209,10 @@ position:relative;z-index:101!important
 
 /* UNIFORM CARD OVERLAP */
 .hand-item.loose-item + .hand-item.loose-item{
-margin-left:-10px
+margin-left:calc(var(--card-overlap)*-1)
 }
 .hand-item.loose-item.neighbor-card{
-margin-left:-10px!important
+margin-left:calc(var(--card-overlap)*-1)!important
 }
 
 /* CARD GROUP */
@@ -223,7 +224,9 @@ border-radius:7px;background:transparent;box-shadow:none
 }
 .hand-item.card-group{margin-left:2px;margin-right:2px}
 .card-group .playing-card{margin:0}
-.card-group .playing-card + .playing-card{margin-left:-10px}
+.card-group .playing-card + .playing-card{
+margin-left:calc(var(--card-overlap)*-1)
+}
 .hand-item.card-group.neighbor-card{
 margin-left:2px!important;margin-right:2px!important
 }
@@ -287,9 +290,7 @@ color:#18271d;background:var(--gold);font-weight:bold
 .playing-card{flex-basis:38px;width:38px;height:62px;font-size:13px}
 .card-rank{font-size:12px}
 .card-suit{font-size:23px}
-.hand-item.loose-item + .hand-item.loose-item{margin-left:-9px}
-.hand-item.loose-item.neighbor-card{margin-left:-9px!important}
-.card-group .playing-card + .playing-card{margin-left:-9px}
+.hand-item{--card-overlap:27.36px}
 .hand-item.card-group{margin-left:2px;margin-right:2px}
 .hand-item.card-group.neighbor-card{
 margin-left:2px!important;margin-right:2px!important
@@ -370,11 +371,12 @@ font-size:clamp(30px,4.2vw,62px)
 }
 
 /* EVEN CARD SPACING */
+.hand-item{--card-overlap:calc(clamp(48px,6.5vw,96px)*0.72)}
 .hand-item.loose-item + .hand-item.loose-item{
-margin-left:calc(clamp(48px,6.5vw,96px)*-0.18)
+margin-left:calc(var(--card-overlap)*-1)
 }
 .hand-item.loose-item.neighbor-card{
-margin-left:calc(clamp(48px,6.5vw,96px)*-0.18)!important
+margin-left:calc(var(--card-overlap)*-1)!important
 }
 
 /* GROUP CARD SPACING */
@@ -382,7 +384,7 @@ margin-left:calc(clamp(48px,6.5vw,96px)*-0.18)!important
 flex-basis:clamp(48px,6.5vw,96px)
 }
 .card-group .playing-card + .playing-card{
-margin-left:calc(clamp(48px,6.5vw,96px)*-0.18)
+margin-left:calc(var(--card-overlap)*-1)
 }
 .hand-item.card-group{
 margin-left:3px;margin-right:3px
@@ -400,7 +402,7 @@ min-height:29px;padding:5px 2px;font-size:10px
 }
 }
 </style>
-    </head>
+</head>
 <body>
 
 <!-- LOGIN SCREEN -->
@@ -1039,7 +1041,8 @@ launchGame("Pool Rummy");
 $("dealsRummyBtn").addEventListener("click", () => {
 launchGame("Deals Rummy");
 });
-   /* EXIT GAME */
+
+/* EXIT GAME */
 
 $("exitGameBtn").addEventListener("click", () => {
 gameStarted = false;
@@ -1877,4 +1880,4 @@ navigator.serviceWorker.register("./service-worker.js")
 </script>
 
 </body>
-</html> 
+</html>
