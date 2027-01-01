@@ -1014,7 +1014,39 @@ showToast(mode + " शुरू हो गया। आपको 13 कार्
 /* START BUTTONS - FIRST LOAD LAYOUT FIX */
 
 async function launchGame(mode) {
-    
+
+  if (!currentUser) {
+    showToast("पहले Login कीजिए।");
+    showScreen("loginBox");
+    return;
+  }
+
+  closeSortMenu();
+
+  showScreen("gameBox");
+
+  // Wait for fullscreen and screen orientation layout
+  await new Promise(resolve => setTimeout(resolve, 350));
+
+  // Allow browser to calculate card dimensions
+  await new Promise(resolve => {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(resolve);
+    });
+  });
+
+  // Start game after layout is ready
+  startNewGame(mode);
+
+  // Render once more after layout calculation
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      renderGame();
+    });
+  });
+}
+
+
 /* CONNECT ALL FOUR GAME BUTTONS */
 
 $("practiceBtn").addEventListener("click", () => {
@@ -1033,37 +1065,8 @@ $("pointRummyBtn").addEventListener("click", () => {
   launchGame("Point Rummy");
 });
 
-if (!currentUser) {
-showToast("पहले Login कीजिए।");
-showScreen("loginBox");
-return;
-}
 
-closeSortMenu();
 
-showScreen("gameBox");
-
-// Wait for fullscreen and screen orientation layout
-await new Promise(resolve => setTimeout(resolve, 350));
-
-// Allow browser to calculate card dimensions
-await new Promise(resolve => {
-requestAnimationFrame(() => {
-requestAnimationFrame(resolve);
-});
-});
-
-// Start game after layout is ready
-startNewGame(mode);
-
-// Render once more after layout calculation
-requestAnimationFrame(() => {
-requestAnimationFrame(() => {
-renderGame();
-});
-});
-}
-  
 
 
 /* EXIT GAME */
