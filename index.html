@@ -1500,7 +1500,181 @@ hasDrawnCard = false;
 renderGame();
 showToast("चुना हुआ कार्ड डिस्कार्ड हो गया।");
 }
+/* RUMMY ENGINE - VALIDATION */
 
+/* Card identity */
+function getCardSuit(card){
+  return card.joker ? "JOKER" : card.suit;
+}
+
+function getCardRankValue(card){
+  if(card.joker) return 0;
+
+  if(card.rank === "A") return 1;
+  if(card.rank === "J") return 11;
+  if(card.rank === "Q") return 12;
+  if(card.rank === "K") return 13;
+
+  return Number(card.rank);
+}
+
+/* Check pure sequence */
+function isPureSequence(cards){
+  if(!Array.isArray(cards) || cards.length < 3){
+    return false;
+  }
+
+  if(cards.some(card => card.joker)){
+    return false;
+  }
+
+  const suit = cards[0].suit;
+
+  if(!cards.every(card => card.suit === suit)){
+    return false;
+  }
+
+  const values = cards
+    .map(getCardRankValue)
+    .sort((a,b) => a-b);
+
+  for(let i=1;i<values.length;i++){
+    if(values[i] !== values[i-1]+1){
+      return false;
+    }
+  }
+
+  return true;
+}
+
+/* Check sequence with jokers */
+function isValidSequence(cards){
+  if(!Array.isArray(cards) || cards.length < 3){
+    return false;
+  }
+
+  if(isPureSequence(cards)){
+    return true;
+  }
+
+  const normalCards = cards.filter(card => !card.joker);
+  const jokerCount = cards.filter(card => card.joker).length;
+
+  if(normalCards.length < 2){
+    return false;
+  }
+
+  const suit = normalCards[0].suit;
+
+  if(!normalCards.every(card => card.suit === suit)){
+    return false;
+  }
+
+  const values = normalCards
+    .map(getCardRankValue)
+    .sort((a,b) => a-b);
+
+  const unique = new Set(values);
+
+  if(unique.size !== values.length){
+    return false;
+  }
+
+  let gaps = 0;
+
+  for(let i=1;i<values.length;i++){
+    gaps += values[i]-values[i-1]-1;
+  }
+
+  return gaps <= jokerCount;
+}
+
+/* Check valid set */
+function isValidSet(cards){
+  if(!Array.isArray(cards) || cards.length < 3 || cards.length > 4){
+    return false;
+  }
+
+  const normalCards = cards.filter(card => !card.joker);
+
+  if(normalCards.length < 2){
+    return false;
+  }
+
+  const rank = normalCards[0].rank;
+
+  if(!normalCards.every(card => card.rank === rank)){
+    return false;
+  }
+
+  const uniqueSuits = new Set(normalCards.map(card => card.suit));
+
+  return uniqueSuits.size === normalCards.length;
+}
+
+/* Validate one group */
+function validateCardGroup(cards){
+  return {
+    pureSequence: isPureSequence(cards),
+    sequence: isValidSequence(cards),
+    set: isValidSet(cards),
+    valid: isValidSequence(cards) || isValidSet(cards)
+  };
+}
+
+/* Validate all groups */
+function validateAllGroups(){
+  return cardGroups.map(group => ({
+    id: group.id,
+    cards: group.cards,
+    result: validateCardGroup(group.cards)
+  }));
+}
+
+/* Check declaration */
+function checkRummyDeclaration(){
+
+  const allCards = [
+    ...playerHand,
+    ...cardGroups.flatMap(group => group.cards)
+  ];
+
+  if(allCards.length !== 13){
+    return {
+      valid:false,
+      message:"घोषणा के लिए कुल 13 कार्ड होने चाहिए।"
+    };
+  }
+
+  const results = validateAllGroups();
+
+  const hasPureSequence = results.some(
+    item => item.result.pureSequence
+  );
+
+  if(!hasPureSequence){
+    return {
+      valid:false,
+      message:"कम से कम एक शुद्ध सीक्वेंस जरूरी है।"
+    };
+  }
+
+  const allValid = results.every(
+    item => item.result.valid
+  );
+
+  if(!allValid){
+    return {
+      valid:false,
+      message:"कुछ ग्रुप वैध सीक्वेंस या सेट नहीं हैं।"
+    };
+  }
+
+  return {
+    valid:true,
+    message:"कार्ड की जाँच सफल हुई।"
+  };
+}
 /* FINISH */
 
 function finishGame() {
