@@ -1010,9 +1010,10 @@ discardCard = deck.pop();
 renderGame();
 showToast(mode + " शुरू हो गया। आपको 13 कार्ड मिले हैं।");
 }
-  /* START BUTTONS */
 
-function launchGame(mode) {
+/* START BUTTONS - FIRST LOAD LAYOUT FIX */
+
+async function launchGame(mode) {
 if (!currentUser) {
 showToast("पहले Login कीजिए।");
 showScreen("loginBox");
@@ -1020,25 +1021,31 @@ return;
 }
 
 closeSortMenu();
+
 showScreen("gameBox");
+
+// Wait for fullscreen and screen orientation layout
+await new Promise(resolve => setTimeout(resolve, 350));
+
+// Allow browser to calculate card dimensions
+await new Promise(resolve => {
+requestAnimationFrame(() => {
+requestAnimationFrame(resolve);
+});
+});
+
+// Start game after layout is ready
 startNewGame(mode);
+
+// Render once more after layout calculation
+requestAnimationFrame(() => {
+requestAnimationFrame(() => {
+renderGame();
+});
+});
 }
+  
 
-$("practiceBtn").addEventListener("click", () => {
-launchGame("Practice Game");
-});
-
-$("pointRummyBtn").addEventListener("click", () => {
-launchGame("Point Rummy");
-});
-
-$("poolRummyBtn").addEventListener("click", () => {
-launchGame("Pool Rummy");
-});
-
-$("dealsRummyBtn").addEventListener("click", () => {
-launchGame("Deals Rummy");
-});
 
 /* EXIT GAME */
 
