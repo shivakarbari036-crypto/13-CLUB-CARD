@@ -1014,6 +1014,25 @@ showToast(mode + " शुरू हो गया। आपको 13 कार्
 /* START BUTTONS - FIRST LOAD LAYOUT FIX */
 
 async function launchGame(mode) {
+    
+/* CONNECT ALL FOUR GAME BUTTONS */
+
+$("practiceBtn").addEventListener("click", () => {
+  launchGame("Practice Game");
+});
+
+$("poolRummyBtn").addEventListener("click", () => {
+  launchGame("Pool Rummy");
+});
+
+$("dealsRummyBtn").addEventListener("click", () => {
+  launchGame("Deals Rummy");
+});
+
+$("pointRummyBtn").addEventListener("click", () => {
+  launchGame("Point Rummy");
+});
+
 if (!currentUser) {
 showToast("पहले Login कीजिए।");
 showScreen("loginBox");
