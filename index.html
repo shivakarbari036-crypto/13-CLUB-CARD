@@ -452,7 +452,6 @@ font-size:clamp(34px,3.2vw,47px);justify-content:center
 
 <div class="table-area" id="tableArea">
 
-<!-- TOP STATUS BAR -->
 <div class="table-status">
 <span class="table-status-mode" id="tableStatusMode">PRACTICE GAME</span>
 <span class="table-status-divider">•</span>
@@ -462,7 +461,6 @@ font-size:clamp(34px,3.2vw,47px);justify-content:center
 </span>
 </div>
 
-<!-- EXIT ICON -->
 <button id="exitGameBtn" class="table-exit" type="button" aria-label="Exit game">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
@@ -508,7 +506,6 @@ aria-hidden="true">
 </div>
 <div id="groupHint"></div>
 
-<!-- DROP BUTTON AT BOTTOM CENTER -->
 <button id="actionBtn" class="drop-button" type="button" aria-label="Drop selected card">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -687,7 +684,7 @@ setLoginMessage(friendlyError(error));
 /* LOGOUT */
 $("logoutBtn").addEventListener("click",async()=>{
 try{
-leaveOnlineLobby(false);
+await leaveOnlineLobby(false);
 await signOut(auth);
 }catch(error){
 showToast(friendlyError(error));
@@ -764,44 +761,56 @@ $("pointRummyBtn").addEventListener("click",()=>selectOnlineMode("Point Rummy"))
 $("poolRummyBtn").addEventListener("click",()=>selectOnlineMode("Pool Rummy"));
 $("dealsRummyBtn").addEventListener("click",()=>selectOnlineMode("Deals Rummy"));
 
-/* ONLINE MATCHMAKING */
+/* ONLINE MATCHMAKING - MINIMUM 3, MAXIMUM 6 */
 async function findOrCreateOnlineLobby(){
 if(!currentUser)throw new Error("पहले Login कीजिए।");
 if(!selectedOnlineMode)throw new Error("पहले गेम मोड चुनिए।");
 
+const uid=currentUser.uid;
 const roomsSnapshot=await get(ref(db,"rooms"));
 const rooms=roomsSnapshot.exists()?roomsSnapshot.val():{};
-const roomEntries=Object.entries(rooms||{});
 
-for(const [roomId,roomData] of roomEntries){
-if(!roomData||roomData.mode!==selectedOnlineMode)continue;
+for(const [roomId,roomData] of Object.entries(rooms||{})){
+if(!roomData)continue;
+if(roomData.mode!==selectedOnlineMode)continue;
 if(roomData.status!=="waiting")continue;
 
-const players=roomData.players||{};
-const playerCount=Object.keys(players).length;
-if(playerCount>=6)continue;
-
 const roomRef=ref(db,"rooms/"+roomId);
+
 const result=await runTransaction(roomRef,room=>{
-if(!room||room.mode!==selectedOnlineMode||room.status!=="waiting")return;
+if(!room)return;
+if(room.mode!==selectedOnlineMode)return;
+if(room.status!=="waiting")return;
+
 room.players=room.players||{};
 const count=Object.keys(room.players).length;
 
-if(!room.players[currentUser.uid]&&count>=6)return;
+/* एक UID की एक ही सीट */
+if(room.players[uid])return room;
 
-room.players[currentUser.uid]={
-uid:currentUser.uid,
+/* अधिकतम 6 खिलाड़ी */
+if(count>=6)return;
+
+room.players[uid]={
+uid:uid,
 joinedAt:Date.now()
 };
+
+room.minPlayers=3;
+room.maxPlayers=6;
+
 return room;
 });
 
-if(result.committed){
+if(result.committed&&result.snapshot.exists()){
+const joinedRoom=result.snapshot.val();
+if(joinedRoom.players&&joinedRoom.players[uid]){
 return roomId;
 }
 }
+}
 
-/* CREATE NEW INTERNAL LOBBY */
+/* नया यूनिक रूम बनाना */
 let newRoomId="";
 for(let attempt=0;attempt<8;attempt++){
 const candidate=String(Math.floor(100000+Math.random()*900000));
@@ -811,20 +820,25 @@ newRoomId=candidate;
 break;
 }
 }
-if(!newRoomId)throw new Error("अभी ऑनलाइन लॉबी नहीं बन पाई। फिर कोशिश कीजिए।");
+
+if(!newRoomId){
+throw new Error("अभी ऑनलाइन लॉबी नहीं बन पाई। फिर कोशिश कीजिए।");
+}
+
+const now=Date.now();
 
 const roomData={
 roomId:newRoomId,
-hostUid:currentUser.uid,
+hostUid:uid,
 mode:selectedOnlineMode,
 maxPlayers:6,
-minPlayers:2,
-createdAt:Date.now(),
+minPlayers:3,
+createdAt:now,
 status:"waiting",
 players:{
-[currentUser.uid]:{
-uid:currentUser.uid,
-joinedAt:Date.now()
+[uid]:{
+uid:uid,
+joinedAt:now
 }
 }
 };
@@ -841,6 +855,7 @@ activeRoomId=roomId;
 $("cancelOnlineRoomBtn").style.display="block";
 
 const roomRef=ref(db,"rooms/"+roomId);
+
 roomUnsubscribe=onValue(roomRef,snapshot=>{
 if(!snapshot.exists()){
 activeRoomId="";
@@ -857,12 +872,20 @@ const count=Object.keys(players).length;
 $("roomPlayerCount").textContent=count+"/6";
 $("selectedModeText").textContent="Selected Mode: "+(room.mode||selectedOnlineMode);
 
+if(room.status==="closed"){
+$("roomMessage").textContent="यह लॉबी बंद हो चुकी है। नई लॉबी के लिए PLAY ONLINE दबाएँ।";
+$("cancelOnlineRoomBtn").style.display="none";
+activeRoomId="";
+return;
+}
+
 if(room.status==="started"){
-$("roomMessage").textContent="2 खिलाड़ी मिल गए हैं। लॉबी तैयार है; असली कार्ड-सिंक अभी उपलब्ध नहीं है।";
-}else if(count<2){
-$("roomMessage").textContent="आप ऑनलाइन कतार में हैं। "+(2-count)+" और खिलाड़ी आने का इंतजार है।";
+$("roomMessage").textContent="लॉबी शुरू होने की स्थिति में है। असली कार्ड-सिंक अभी तैयार नहीं है।";
+}else if(count<3){
+const needed=3-count;
+$("roomMessage").textContent="आप ऑनलाइन कतार में हैं। "+needed+" और खिलाड़ी आने का इंतजार है।";
 }else{
-$("roomMessage").textContent="कम-से-कम 2 खिलाड़ी मिल गए हैं। ऑनलाइन लॉबी तैयार है। कार्ड-सिंक अगला चरण है।";
+$("roomMessage").textContent="3 या अधिक खिलाड़ी मिल गए हैं। लॉबी तैयार है। गेम शुरू और कार्ड-सिंक अगला चरण है।";
 }
 },error=>{
 $("roomMessage").textContent=friendlyError(error);
@@ -872,10 +895,12 @@ $("roomMessage").textContent=friendlyError(error);
 /* PLAY ONLINE */
 $("playOnlineBtn").addEventListener("click",async()=>{
 if(onlineSearchBusy)return;
+
 if(!currentUser){
 showScreen("loginBox");
 return;
 }
+
 if(!selectedOnlineMode){
 $("roomMessage").textContent="पहले Practice, Point, Pool या Deals में से मोड चुनिए।";
 return;
@@ -899,31 +924,52 @@ $("playOnlineBtn").disabled=false;
 }
 });
 
-/* LEAVE ONLINE LOBBY */
-function leaveOnlineLobby(showMessage=true){
+/* LEAVE ONLINE LOBBY - KEEP ROOM HISTORY */
+async function leaveOnlineLobby(showMessage=true){
 if(roomUnsubscribe){
 roomUnsubscribe();
 roomUnsubscribe=null;
 }
 
 const roomId=activeRoomId;
+const uid=currentUser?.uid||"";
 activeRoomId="";
 
-if(roomId&&currentUser){
+if(roomId&&uid){
 const roomRef=ref(db,"rooms/"+roomId);
-runTransaction(roomRef,room=>{
+
+try{
+await runTransaction(roomRef,room=>{
 if(!room||!room.players)return room;
-delete room.players[currentUser.uid];
 
-const count=Object.keys(room.players).length;
-if(count===0)return null;
+/* केवल वर्तमान खिलाड़ी को हटाएँ */
+delete room.players[uid];
 
-if(room.hostUid===currentUser.uid){
-const nextHost=Object.keys(room.players)[0];
-room.hostUid=nextHost;
-}
+const remainingUIDs=Object.keys(room.players);
+const count=remainingUIDs.length;
+
+/* खाली रूम को डिलीट नहीं करना */
+if(count===0){
+room.status="closed";
+room.closedAt=Date.now();
+room.playerCount=0;
 return room;
-}).catch(error=>console.warn("Leave lobby:",error));
+}
+
+/* होस्ट बाहर जाए तो नया होस्ट */
+if(room.hostUid===uid){
+room.hostUid=remainingUIDs[0];
+}
+
+room.playerCount=count;
+room.minPlayers=3;
+room.maxPlayers=6;
+
+return room;
+});
+}catch(error){
+console.warn("Leave lobby:",error);
+}
 }
 
 $("roomPlayerCount").textContent="0/6";
@@ -1007,7 +1053,6 @@ turnNumber=0;
 
 $("gameModeLabel").textContent=mode;
 
-/* UPDATE TOP STATUS BAR */
 $("tableStatusMode").textContent=mode.toUpperCase();
 $("tableStatusText").textContent="GAME IN PROGRESS";
 
@@ -1670,7 +1715,6 @@ createGroupFromSelection();
 closeSortMenu();
 });
 
-/* DROP BUTTON USES EXISTING DISCARD FUNCTION */
 $("actionBtn").addEventListener("click",discardSelectedCard);
 
 $("finishBtn").addEventListener("click",finishGame);
