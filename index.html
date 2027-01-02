@@ -100,12 +100,41 @@ content:"";position:absolute;z-index:0;inset:0;border-radius:inherit;
 background:radial-gradient(ellipse at center,transparent 52%,#001b0b22 100%);
 pointer-events:none
 }
-.table-exit{
-position:absolute;top:7px;left:7px;width:30px;height:30px;
-padding:0;margin:0;border:1px solid #d5d5c5;border-radius:50%;
-background:#17221c;color:#fff;font-size:18px;font-weight:bold;
-line-height:27px;text-align:center;z-index:40
+
+/* TOP BLACK GAME STATUS BAR */
+.table-status{
+position:absolute;z-index:35;
+top:5px;left:42px;right:42px;height:29px;
+display:flex;align-items:center;justify-content:center;gap:9px;
+padding:3px 10px;
+border:1px solid #293c32;border-radius:18px;
+background:linear-gradient(180deg,#101c17,#07110c);
+box-shadow:0 2px 7px #0009;
+color:#fff;font-size:clamp(9px,2vw,12px);
+font-weight:bold;white-space:nowrap;overflow:hidden
 }
+.table-status-mode{color:#e7c56b}
+.table-status-divider{color:#89968c}
+.table-status-live{
+color:#a9e6b7;display:flex;align-items:center;gap:5px
+}
+.status-dot{
+width:7px;height:7px;border-radius:50%;
+background:#38d66b;box-shadow:0 0 7px #38d66b;
+flex:0 0 7px
+}
+
+/* EXIT BUTTON */
+.table-exit{
+position:absolute;top:5px;left:5px;width:29px;height:29px;
+padding:0;margin:0;border:1px solid #aeb9ae;border-radius:50%;
+background:linear-gradient(145deg,#25372d,#101a14);
+color:#fff;display:flex;align-items:center;justify-content:center;
+z-index:45;box-shadow:0 2px 6px #0009
+}
+.table-exit svg{width:19px;height:19px;display:block}
+
+/* PLAYER SEATS */
 .table-seats{position:absolute;inset:0;z-index:2;pointer-events:none}
 .seat{
 position:absolute;display:flex;align-items:center;justify-content:center;
@@ -119,9 +148,9 @@ box-shadow:0 2px 6px #0009
 }
 .seat-avatar:before{content:"👤";font-size:19px;line-height:1}
 .seat-1{top:7%;left:7%}
-.seat-2{top:4%;left:25%}
-.seat-3{top:2%;left:50%;transform:translateX(-50%)}
-.seat-4{top:4%;right:25%}
+.seat-2{top:12%;left:25%}
+.seat-3{top:12%;left:50%;transform:translateX(-50%)}
+.seat-4{top:12%;right:25%}
 .seat-5{top:7%;right:7%}
 .seat-self{bottom:5%;left:50%;transform:translateX(-50%)}
 
@@ -235,7 +264,7 @@ position:absolute;z-index:9;top:58%;left:8%;right:8%;
 color:#ffe58a;text-align:center;font-size:11px;pointer-events:none
 }
 #sortMenu{
-position:absolute;z-index:40;right:76px;bottom:43px;width:105px;
+position:absolute;z-index:50;right:76px;bottom:43px;width:105px;
 padding:5px;border:1px solid var(--gold);border-radius:8px;
 background:var(--bg);box-shadow:0 4px 12px #0009;display:none
 }
@@ -245,6 +274,22 @@ display:block;width:100%;min-height:32px;margin:3px 0;
 border:1px solid var(--gold2);border-radius:5px;
 background:var(--panel);color:var(--gold);font-size:11px;font-weight:bold
 }
+
+/* DROP BUTTON: BOTTOM CENTER */
+.drop-button{
+position:absolute;z-index:48;
+left:50%;bottom:8px;transform:translateX(-50%);
+width:112px;min-height:40px;margin:0;padding:7px 15px;
+display:flex;align-items:center;justify-content:center;gap:7px;
+border:2px solid #e4e9df;border-radius:24px;
+background:linear-gradient(145deg,#173b2a,#0d2419);
+color:#fff;font-size:14px;font-weight:900;
+letter-spacing:.5px;box-shadow:0 3px 9px #0008;
+touch-action:manipulation
+}
+.drop-button:active{transform:translateX(-50%) scale(.96)}
+.drop-button svg{width:18px;height:18px;flex:0 0 18px}
+
 .game-controls{
 position:absolute;z-index:45;right:7px;bottom:7px;
 display:flex;flex-direction:column;gap:3px;width:69px;
@@ -276,8 +321,10 @@ background:var(--gold);font-weight:bold
 .hand-panel{bottom:48px;right:77px}
 #playerCards{min-height:100px;padding:28px 3px 8px;scroll-behavior:smooth}
 #tableGroups{top:49%;left:3%;right:3%;gap:5px}
+.drop-button{width:102px;min-height:37px;font-size:12px;bottom:7px}
 }
 
+/* LANDSCAPE GAME TABLE */
 @media(orientation:landscape){
 #gameBox{width:100vw;height:100vh;height:100dvh;min-height:0;padding:3px;overflow:hidden}
 #gameBox .main-panel{
@@ -286,9 +333,9 @@ border:0;border-radius:0;background:transparent
 }
 .table-area{width:100%;height:100%;aspect-ratio:auto;border-width:6px;border-radius:12px}
 .table-exit{top:5px;left:5px;width:27px;height:27px}
-.seat-1{top:15%;left:8%}.seat-2{top:5%;left:28%}
-.seat-3{top:3%;left:50%;transform:translateX(-50%)}
-.seat-4{top:5%;right:28%}.seat-5{top:15%;right:8%}
+.seat-1{top:15%;left:8%}.seat-2{top:12%;left:28%}
+.seat-3{top:12%;left:50%;transform:translateX(-50%)}
+.seat-4{top:12%;right:28%}.seat-5{top:15%;right:8%}
 .seat,.seat-avatar{width:30px;height:30px}.seat-avatar:before{font-size:17px}
 .seat-self{bottom:4%;left:50%;transform:translateX(-50%)}
 .table-center{top:34%;gap:16px}
@@ -327,7 +374,9 @@ font-size:clamp(34px,3.2vw,47px);justify-content:center
 #tableGroups{top:49%;left:8%;right:8%;gap:8px}
 .game-controls{right:9px;bottom:8px;width:76px;gap:4px}
 .game-controls button{min-height:29px;padding:5px 2px;font-size:10px}
+.drop-button{bottom:8px;width:125px;min-height:42px;font-size:14px}
 }
+
 </style>
 </head>
 <body>
@@ -400,8 +449,31 @@ font-size:clamp(34px,3.2vw,47px);justify-content:center
 <span>13 CARDS CLUB</span>
 <span id="gameModeLabel">Practice</span>
 </div>
+
 <div class="table-area" id="tableArea">
-<button id="exitGameBtn" class="table-exit" type="button" aria-label="Exit game">←</button>
+
+<!-- TOP STATUS BAR -->
+<div class="table-status">
+<span class="table-status-mode" id="tableStatusMode">PRACTICE GAME</span>
+<span class="table-status-divider">•</span>
+<span class="table-status-live">
+<span class="status-dot"></span>
+<span id="tableStatusText">WAITING FOR GAME</span>
+</span>
+</div>
+
+<!-- EXIT ICON -->
+<button id="exitGameBtn" class="table-exit" type="button" aria-label="Exit game">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+aria-hidden="true">
+<path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/>
+<path d="M13 8l5 4-5 4"/>
+<path d="M18 12H8"/>
+<path d="M10 2v4"/>
+</svg>
+</button>
+
 <div class="table-seats">
 <div class="seat seat-1"><div class="seat-avatar"></div></div>
 <div class="seat seat-2"><div class="seat-avatar"></div></div>
@@ -435,13 +507,25 @@ font-size:clamp(34px,3.2vw,47px);justify-content:center
 <div id="playerCards"></div>
 </div>
 <div id="groupHint"></div>
+
+<!-- DROP BUTTON AT BOTTOM CENTER -->
+<button id="actionBtn" class="drop-button" type="button" aria-label="Drop selected card">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+aria-hidden="true">
+<path d="M12 3v11"/>
+<path d="m8 10 4 4 4-4"/>
+<path d="M5 16v4h14v-4"/>
+</svg>
+<span>DROP</span>
+</button>
+
 <div class="game-controls">
 <button id="sortGroupBtn" type="button">SORT</button>
 <div id="sortMenu">
 <button id="menuSortBtn" type="button">SORT</button>
 <button id="menuGroupBtn" type="button">GROUP</button>
 </div>
-<button id="actionBtn" type="button">DISCARD</button>
 <button id="finishBtn" type="button">FINISH</button>
 </div>
 <p id="gameMessage" class="message"></p>
@@ -452,8 +536,7 @@ font-size:clamp(34px,3.2vw,47px);justify-content:center
 <div id="toast"></div>
 
 <!-- PART 2 CONTINUES HERE -->
- 
-<script type="module">
+ <script type="module">
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
@@ -681,10 +764,7 @@ $("pointRummyBtn").addEventListener("click",()=>selectOnlineMode("Point Rummy"))
 $("poolRummyBtn").addEventListener("click",()=>selectOnlineMode("Pool Rummy"));
 $("dealsRummyBtn").addEventListener("click",()=>selectOnlineMode("Deals Rummy"));
 
-/* ONLINE MATCHMAKING
-   Uses the existing Firebase rooms path.
-   Room IDs are internal and are not shown to players.
-*/
+/* ONLINE MATCHMAKING */
 async function findOrCreateOnlineLobby(){
 if(!currentUser)throw new Error("पहले Login कीजिए।");
 if(!selectedOnlineMode)throw new Error("पहले गेम मोड चुनिए।");
@@ -721,7 +801,7 @@ return roomId;
 }
 }
 
-/* No waiting lobby found: create a new internal lobby. */
+/* CREATE NEW INTERNAL LOBBY */
 let newRoomId="";
 for(let attempt=0;attempt<8;attempt++){
 const candidate=String(Math.floor(100000+Math.random()*900000));
@@ -855,16 +935,13 @@ $("roomMessage").textContent="आप ऑनलाइन कतार से ब�
 }
 }
 
-/* LEAVE ONLINE LOBBY BUTTON */
 $("cancelOnlineRoomBtn").addEventListener("click",()=>{
 leaveOnlineLobby(true);
 });
 
-/* PART 3: RUMMY GAME SCRIPT CONTINUES */
-
-/* RUMMY GAME STATE */
+/* PART 3 CONTINUES */
+  /* RUMMY GAME STATE */
 const suits=["♠","♥","♦","♣"];
-const ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
 
 let deck=[];
 let playerHand=[];
@@ -887,7 +964,7 @@ let id=1;
 
 for(let d=0;d<2;d++){
 for(const suit of suits){
-for(const rank of ranks){
+for(const rank of ["A","2","3","4","5","6","7","8","9","10","J","Q","K"]){
 cards.push({
 id:"card_"+id++,suit,rank,
 value:rank==="A"?1:
@@ -930,6 +1007,10 @@ turnNumber=0;
 
 $("gameModeLabel").textContent=mode;
 
+/* UPDATE TOP STATUS BAR */
+$("tableStatusMode").textContent=mode.toUpperCase();
+$("tableStatusText").textContent="GAME IN PROGRESS";
+
 for(let i=0;i<13;i++){
 playerHand.push(deck.pop());
 handOrder.push({type:"card",id:playerHand[playerHand.length-1].id});
@@ -963,6 +1044,9 @@ hasDrawnCard=false;
 selectedCards.clear();
 dragState=null;
 closeSortMenu();
+
+$("tableStatusText").textContent="GAME ENDED";
+
 showScreen("dashboardBox");
 });
 
@@ -1146,7 +1230,7 @@ return;
 }
 
 hint.textContent=hasDrawnCard
-?"एक कार्ड चुनकर DISCARD करें या 13 कार्ड ग्रुप करके आखिरी कार्ड FINISH करें।"
+?"एक कार्ड चुनकर DROP करें या 13 कार्ड ग्रुप करके आखिरी कार्ड FINISH करें।"
 :"डेक या डिस्कार्ड पाइल से एक कार्ड उठाएँ।";
 }
 
@@ -1301,7 +1385,7 @@ if(!gameStarted)return showToast("पहले नया गेम शुरू 
 if(!hasDrawnCard)return showToast("पहले एक कार्ड उठाइए।");
 
 if(selectedCards.size!==1){
-return showToast("डिस्कार्ड करने के लिए एक कार्ड चुनें।");
+return showToast("DROP करने के लिए एक कार्ड चुनें।");
 }
 
 const cardId=[...selectedCards][0];
@@ -1337,7 +1421,7 @@ hasDrawnCard=false;
 turnNumber++;
 
 renderGame();
-showToast("कार्ड डिस्कार्ड हो गया। अब अगली बारी में कार्ड उठाएँ।");
+showToast("कार्ड DROP हो गया। अब अगली बारी में कार्ड उठाएँ।");
 }
 
 /* CHECK ALL GROUPS */
@@ -1426,7 +1510,6 @@ showToast(result.message);
 return;
 }
 
-/* MOVE FINAL CARD TO FINISH PILE */
 finishCard=playerHand[0];
 playerHand=[];
 
@@ -1437,6 +1520,7 @@ hasDrawnCard=false;
 gameStarted=false;
 
 $("gameMessage").textContent="RUMMY DECLARED SUCCESSFULLY!";
+$("tableStatusText").textContent="GAME COMPLETED";
 
 renderGame();
 showToast("RUMMY! आपकी घोषणा सफल हुई।");
@@ -1586,7 +1670,9 @@ createGroupFromSelection();
 closeSortMenu();
 });
 
+/* DROP BUTTON USES EXISTING DISCARD FUNCTION */
 $("actionBtn").addEventListener("click",discardSelectedCard);
+
 $("finishBtn").addEventListener("click",finishGame);
 
 /* CLOSE MENU WHEN CLICKING OUTSIDE */
