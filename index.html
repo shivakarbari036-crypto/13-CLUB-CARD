@@ -67,12 +67,12 @@ overflow-wrap:anywhere;font-size:13px
 background:var(--panel2);padding:14px;border-radius:12px;margin:12px 0
 }
 .room-panel{
-display:block;
-background:var(--panel2);
-padding:14px;
-border:1px solid #42634d;
-border-radius:12px;
-margin:12px 0;
+display:block;background:var(--panel2);padding:14px;
+border:1px solid #42634d;border-radius:12px;margin:12px 0
+}
+.mode-selected{
+outline:2px solid var(--gold);
+box-shadow:0 0 9px #e7c56b66
 }
 
 /* GAME TABLE */
@@ -357,16 +357,12 @@ font-size:clamp(34px,3.2vw,47px);justify-content:center
 </div>
 
 <div class="room-panel" id="onlineRoomPanel">
-<h3>ONLINE ROOM</h3>
+<h3>PLAY ONLINE</h3>
 <p class="small-text" id="selectedModeText">पहले अपना गेम मोड चुनिए।</p>
-<button id="createRoomBtn" class="gold-btn" type="button">CREATE ROOM</button>
-<input id="roomCodeInput" placeholder="Enter 6 Digit Room ID" inputmode="numeric" maxlength="6">
-<button id="joinRoomBtn" class="dark-btn" type="button">JOIN ROOM</button>
-<p id="roomMessage" class="message"></p>
-<p class="small-text">Players: <span id="roomPlayerCount">0/6</span></p>
-<p class="small-text">Room ID: <span id="currentRoomId">-</span></p>
-<button id="startOnlineGameBtn" class="gold-btn" type="button" disabled>START ONLINE GAME</button>
-<button id="cancelOnlineRoomBtn" class="dark-btn" type="button">CANCEL</button>
+<button id="playOnlineBtn" class="gold-btn" type="button" disabled>PLAY ONLINE</button>
+<p id="roomMessage" class="message">गेम मोड चुनने के बाद PLAY ONLINE दबाएँ।</p>
+<p class="small-text">Players found: <span id="roomPlayerCount">0/6</span></p>
+<button id="cancelOnlineRoomBtn" class="dark-btn" type="button" style="display:none">LEAVE ONLINE LOBBY</button>
 </div>
 
 <p class="small-text">Virtual Chips Only · No Money · No Stakes</p>
@@ -455,7 +451,7 @@ font-size:clamp(34px,3.2vw,47px);justify-content:center
 
 <div id="toast"></div>
 
-<!-- PART 2 SCRIPT YAHAN SE JODEIN -->
+<!-- PART 2 CONTINUES HERE -->
  <script type="module">
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -489,9 +485,10 @@ const $=id=>document.getElementById(id);
 
 let currentUser=null;
 let activeRoomId="";
-let selectedOnlineMode="Practice Game";
+let selectedOnlineMode="";
 let roomUnsubscribe=null;
 let toastTimer=null;
+let onlineSearchBusy=false;
 
 /* ORIENTATION AND SCREEN */
 function lockScreenOrientation(id){
@@ -606,9 +603,7 @@ setLoginMessage(friendlyError(error));
 /* LOGOUT */
 $("logoutBtn").addEventListener("click",async()=>{
 try{
-if(roomUnsubscribe)roomUnsubscribe();
-roomUnsubscribe=null;
-activeRoomId="";
+leaveOnlineLobby(false);
 await signOut(auth);
 }catch(error){
 showToast(friendlyError(error));
@@ -624,10 +619,8 @@ $("profileName").textContent=user.displayName||"13 Cards Club Player";
 $("profileEmail").textContent=user.email||"";
 setLoginMessage("");
 }else{
+leaveOnlineLobby(false);
 showScreen("loginBox");
-activeRoomId="";
-if(roomUnsubscribe)roomUnsubscribe();
-roomUnsubscribe=null;
 }
 });
 
@@ -652,26 +645,34 @@ showScreen("dashboardBox");
 const savedSound=localStorage.getItem("mgpsk_sound");
 if(savedSound!==null)$("soundSetting").checked=savedSound==="on";
 
-/* SELECT GAME MODE */
+/* SELECT ONLINE MODE */
 function selectOnlineMode(mode){
 if(!currentUser){
 showToast("पहले Login कीजिए।");
 showScreen("loginBox");
 return;
 }
-if(roomUnsubscribe){
-roomUnsubscribe();
-roomUnsubscribe=null;
+
+if(activeRoomId){
+leaveOnlineLobby(false);
 }
-activeRoomId="";
+
 selectedOnlineMode=mode;
 $("selectedModeText").textContent="Selected Mode: "+mode;
-$("roomMessage").textContent="अब CREATE ROOM दबाएँ या Room ID डालकर JOIN ROOM करें।";
-$("roomCodeInput").value="";
+$("roomMessage").textContent="अब PLAY ONLINE दबाइए।";
 $("roomPlayerCount").textContent="0/6";
-$("currentRoomId").textContent="-";
-$("startOnlineGameBtn").disabled=true;
-showScreen("dashboardBox");
+$("playOnlineBtn").disabled=false;
+
+["practiceBtn","pointRummyBtn","poolRummyBtn","dealsRummyBtn"]
+.forEach(id=>$(id).classList.remove("mode-selected"));
+
+const buttonMap={
+"Practice Game":"practiceBtn",
+"Point Rummy":"pointRummyBtn",
+"Pool Rummy":"poolRummyBtn",
+"Deals Rummy":"dealsRummyBtn"
+};
+$(buttonMap[mode]).classList.add("mode-selected");
 }
 
 $("practiceBtn").addEventListener("click",()=>selectOnlineMode("Practice Game"));
@@ -679,73 +680,60 @@ $("pointRummyBtn").addEventListener("click",()=>selectOnlineMode("Point Rummy"))
 $("poolRummyBtn").addEventListener("click",()=>selectOnlineMode("Pool Rummy"));
 $("dealsRummyBtn").addEventListener("click",()=>selectOnlineMode("Deals Rummy"));
 
-/* LISTEN TO ROOM */
-function listenToRoom(roomId){
-if(roomUnsubscribe)roomUnsubscribe();
-activeRoomId=roomId;
-$("currentRoomId").textContent=roomId;
+/* ONLINE MATCHMAKING
+   Uses the existing Firebase rooms path.
+   Room IDs are internal and are not shown to players.
+*/
+async function findOrCreateOnlineLobby(){
+if(!currentUser)throw new Error("पहले Login कीजिए।");
+if(!selectedOnlineMode)throw new Error("पहले गेम मोड चुनिए।");
+
+const roomsSnapshot=await get(ref(db,"rooms"));
+const rooms=roomsSnapshot.exists()?roomsSnapshot.val():{};
+const roomEntries=Object.entries(rooms||{});
+
+for(const [roomId,roomData] of roomEntries){
+if(!roomData||roomData.mode!==selectedOnlineMode)continue;
+if(roomData.status!=="waiting")continue;
+
+const players=roomData.players||{};
+const playerCount=Object.keys(players).length;
+if(playerCount>=6)continue;
 
 const roomRef=ref(db,"rooms/"+roomId);
-roomUnsubscribe=onValue(roomRef,snapshot=>{
-if(!snapshot.exists()){
-$("roomPlayerCount").textContent="0/6";
-$("roomMessage").textContent="यह Room अब उपलब्ध नहीं है।";
-$("startOnlineGameBtn").disabled=true;
-return;
-}
+const result=await runTransaction(roomRef,room=>{
+if(!room||room.mode!==selectedOnlineMode||room.status!=="waiting")return;
+room.players=room.players||{};
+const count=Object.keys(room.players).length;
 
-const room=snapshot.val();
-const players=room.players||{};
-const count=Object.keys(players).length;
-const maxPlayers=room.maxPlayers||6;
-const isHost=room.hostUid===currentUser?.uid;
+if(!room.players[currentUser.uid]&&count>=6)return;
 
-$("roomPlayerCount").textContent=count+"/"+maxPlayers;
-$("selectedModeText").textContent="Selected Mode: "+(room.mode||"Practice Game");
-$("startOnlineGameBtn").disabled=!(isHost&&count>=3&&count<=6&&room.status==="waiting");
-
-if(room.status==="started"){
-$("roomMessage").textContent="Room शुरू हो चुका है। कार्ड-सिंक वाला मल्टीप्लेयर चरण अभी बाकी है।";
-}else if(count<3){
-$("roomMessage").textContent="शुरू करने के लिए कम-से-कम 3 खिलाड़ी चाहिए।";
-}else if(!isHost){
-$("roomMessage").textContent="होस्ट के शुरू करने का इंतजार करें।";
-}else{
-$("roomMessage").textContent="कम-से-कम 3 खिलाड़ी जुड़ गए हैं। होस्ट START दबा सकता है।";
-}
-},error=>{
-$("roomMessage").textContent=friendlyError(error);
+room.players[currentUser.uid]={
+uid:currentUser.uid,
+joinedAt:Date.now()
+};
+return room;
 });
+
+if(result.committed){
+return roomId;
+}
 }
 
-/* CREATE ROOM */
-$("createRoomBtn").addEventListener("click",async()=>{
-if(!currentUser){
-showScreen("loginBox");
-return;
-}
-
-if(roomUnsubscribe){
-roomUnsubscribe();
-roomUnsubscribe=null;
-}
-activeRoomId="";
-$("createRoomBtn").disabled=true;
-
-try{
-let roomId="";
-for(let i=0;i<8;i++){
+/* No waiting lobby found: create a new internal lobby. */
+let newRoomId="";
+for(let attempt=0;attempt<8;attempt++){
 const candidate=String(Math.floor(100000+Math.random()*900000));
 const existing=await get(ref(db,"rooms/"+candidate));
 if(!existing.exists()){
-roomId=candidate;
+newRoomId=candidate;
 break;
 }
 }
-if(!roomId)throw new Error("Room ID नहीं बन पाया।");
+if(!newRoomId)throw new Error("अभी ऑनलाइन लॉबी नहीं बन पाई। फिर कोशिश कीजिए।");
 
 const roomData={
-roomId,
+roomId:newRoomId,
 hostUid:currentUser.uid,
 mode:selectedOnlineMode,
 maxPlayers:6,
@@ -755,114 +743,122 @@ status:"waiting",
 players:{
 [currentUser.uid]:{
 uid:currentUser.uid,
-email:currentUser.email||"",
 joinedAt:Date.now()
 }
 }
 };
 
-await set(ref(db,"rooms/"+roomId),roomData);
-listenToRoom(roomId);
-$("roomMessage").textContent="Room बन गया है। ID: "+roomId;
-}catch(error){
-$("roomMessage").textContent=friendlyError(error);
-}finally{
-$("createRoomBtn").disabled=false;
+await set(ref(db,"rooms/"+newRoomId),roomData);
+return newRoomId;
 }
-});
 
-/* JOIN ROOM */
-$("joinRoomBtn").addEventListener("click",async()=>{
+/* LISTEN TO MATCHMAKING LOBBY */
+function listenToOnlineLobby(roomId){
+if(roomUnsubscribe)roomUnsubscribe();
+
+activeRoomId=roomId;
+$("cancelOnlineRoomBtn").style.display="block";
+
+const roomRef=ref(db,"rooms/"+roomId);
+roomUnsubscribe=onValue(roomRef,snapshot=>{
+if(!snapshot.exists()){
+activeRoomId="";
+$("roomPlayerCount").textContent="0/6";
+$("roomMessage").textContent="ऑनलाइन लॉबी बंद हो गई। PLAY ONLINE दबाकर फिर कोशिश करें।";
+$("cancelOnlineRoomBtn").style.display="none";
+return;
+}
+
+const room=snapshot.val();
+const players=room.players||{};
+const count=Object.keys(players).length;
+
+$("roomPlayerCount").textContent=count+"/6";
+$("selectedModeText").textContent="Selected Mode: "+(room.mode||selectedOnlineMode);
+
+if(room.status==="started"){
+$("roomMessage").textContent="3 या अधिक खिलाड़ी मिल गए हैं। लॉबी तैयार है; असली कार्ड-सिंक अभी उपलब्ध नहीं है।";
+}else if(count<3){
+$("roomMessage").textContent="आप ऑनलाइन कतार में हैं। "+(3-count)+" और खिलाड़ी आने का इंतजार है।";
+}else{
+$("roomMessage").textContent="कम-से-कम 3 खिलाड़ी मिल गए हैं। ऑनलाइन लॉबी तैयार है। कार्ड-सिंक अगला चरण है।";
+}
+},error=>{
+$("roomMessage").textContent=friendlyError(error);
+});
+}
+
+/* PLAY ONLINE */
+$("playOnlineBtn").addEventListener("click",async()=>{
+if(onlineSearchBusy)return;
 if(!currentUser){
 showScreen("loginBox");
 return;
 }
-
-const roomId=$("roomCodeInput").value.trim();
-if(!/^\d{6}$/.test(roomId)){
-$("roomMessage").textContent="6 अंकों का Room ID लिखिए।";
+if(!selectedOnlineMode){
+$("roomMessage").textContent="पहले Practice, Point, Pool या Deals में से मोड चुनिए।";
 return;
 }
 
-$("joinRoomBtn").disabled=true;
+onlineSearchBusy=true;
+$("playOnlineBtn").disabled=true;
+$("roomMessage").textContent="आपके गेम मोड के खिलाड़ी खोजे जा रहे हैं...";
+$("roomPlayerCount").textContent="खोज जारी है...";
+
 try{
+const roomId=await findOrCreateOnlineLobby();
+listenToOnlineLobby(roomId);
+$("roomMessage").textContent="ऑनलाइन लॉबी मिल गई। दूसरे खिलाड़ियों का इंतजार है।";
+}catch(error){
+$("roomMessage").textContent=friendlyError(error);
+$("roomPlayerCount").textContent="0/6";
+}finally{
+onlineSearchBusy=false;
+$("playOnlineBtn").disabled=false;
+}
+});
+
+/* LEAVE ONLINE LOBBY */
+function leaveOnlineLobby(showMessage=true){
+if(roomUnsubscribe){
+roomUnsubscribe();
+roomUnsubscribe=null;
+}
+
+const roomId=activeRoomId;
+activeRoomId="";
+
+if(roomId&&currentUser){
 const roomRef=ref(db,"rooms/"+roomId);
-const result=await runTransaction(roomRef,room=>{
-if(!room)return;
-room.players=room.players||{};
+runTransaction(roomRef,room=>{
+if(!room||!room.players)return room;
+delete room.players[currentUser.uid];
 
 const count=Object.keys(room.players).length;
-if(room.status!=="waiting")return;
-if(!room.players[currentUser.uid]&&count>=(room.maxPlayers||6))return;
+if(count===0)return null;
 
-room.players[currentUser.uid]={
-uid:currentUser.uid,
-email:currentUser.email||"",
-joinedAt:Date.now()
-};
+if(room.hostUid===currentUser.uid){
+const nextHost=Object.keys(room.players)[0];
+room.hostUid=nextHost;
+}
 return room;
-});
-
-if(!result.committed){
-throw new Error("Room नहीं मिला, शुरू हो चुका है या सभी सीट भर चुकी हैं।");
+}).catch(error=>console.warn("Leave lobby:",error));
 }
 
-listenToRoom(roomId);
-$("roomMessage").textContent="Room में सफलतापूर्वक जुड़ गए।";
-}catch(error){
-$("roomMessage").textContent=friendlyError(error);
-}finally{
-$("joinRoomBtn").disabled=false;
-}
-});
-
-/* START ROOM - HOST ONLY, MINIMUM 3 PLAYERS */
-$("startOnlineGameBtn").addEventListener("click",async()=>{
-if(!currentUser||!activeRoomId)return;
-
-$("startOnlineGameBtn").disabled=true;
-try{
-const roomRef=ref(db,"rooms/"+activeRoomId);
-const result=await runTransaction(roomRef,room=>{
-if(!room)return;
-const players=room.players||{};
-const count=Object.keys(players).length;
-
-if(room.hostUid!==currentUser.uid)return;
-if(count<3||count>6)return;
-if(room.status!=="waiting")return;
-
-room.status="started";
-room.startedAt=Date.now();
-return room;
-});
-
-if(!result.committed){
-throw new Error("होस्ट होना और 3 से 6 खिलाड़ियों का जुड़ना जरूरी है।");
-}
-
-$("roomMessage").textContent="Room शुरू हुआ। असली ऑनलाइन कार्ड-सिंक अगला विकास चरण है।";
-showToast("Room शुरू हो गया।");
-}catch(error){
-$("roomMessage").textContent=friendlyError(error);
-$("startOnlineGameBtn").disabled=false;
-}
-});
-
-/* CANCEL ROOM VIEW */
-$("cancelOnlineRoomBtn").addEventListener("click",()=>{
-if(roomUnsubscribe)roomUnsubscribe();
-roomUnsubscribe=null;
-activeRoomId="";
-$("roomCodeInput").value="";
 $("roomPlayerCount").textContent="0/6";
-$("currentRoomId").textContent="-";
-$("startOnlineGameBtn").disabled=true;
-$("roomMessage").textContent="Room view बंद कर दिया गया।";
-showScreen("dashboardBox");
+$("cancelOnlineRoomBtn").style.display="none";
+$("playOnlineBtn").disabled=!selectedOnlineMode;
+
+if(showMessage){
+$("roomMessage").textContent="आप ऑनलाइन कतार से बाहर आ गए हैं।";
+}
+}
+
+$("cancelOnlineRoomBtn").addEventListener("click",()=>{
+leaveOnlineLobby(true);
 });
 
-/* RUMMY GAME SCRIPT CONTINUES IN PART 3 */
+/* PART 3: RUMMY GAME SCRIPT CONTINUES */
   /* RUMMY GAME STATE */
 const suits=["♠","♥","♦","♣"];
 const ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
