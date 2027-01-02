@@ -452,7 +452,8 @@ font-size:clamp(34px,3.2vw,47px);justify-content:center
 <div id="toast"></div>
 
 <!-- PART 2 CONTINUES HERE -->
- <script type="module">
+ 
+<script type="module">
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
@@ -737,7 +738,7 @@ roomId:newRoomId,
 hostUid:currentUser.uid,
 mode:selectedOnlineMode,
 maxPlayers:6,
-minPlayers:3,
+minPlayers:2,
 createdAt:Date.now(),
 status:"waiting",
 players:{
@@ -777,11 +778,11 @@ $("roomPlayerCount").textContent=count+"/6";
 $("selectedModeText").textContent="Selected Mode: "+(room.mode||selectedOnlineMode);
 
 if(room.status==="started"){
-$("roomMessage").textContent="3 या अधिक खिलाड़ी मिल गए हैं। लॉबी तैयार है; असली कार्ड-सिंक अभी उपलब्ध नहीं है।";
-}else if(count<3){
-$("roomMessage").textContent="आप ऑनलाइन कतार में हैं। "+(3-count)+" और खिलाड़ी आने का इंतजार है।";
+$("roomMessage").textContent="2 खिलाड़ी मिल गए हैं। लॉबी तैयार है; असली कार्ड-सिंक अभी उपलब्ध नहीं है।";
+}else if(count<2){
+$("roomMessage").textContent="आप ऑनलाइन कतार में हैं। "+(2-count)+" और खिलाड़ी आने का इंतजार है।";
 }else{
-$("roomMessage").textContent="कम-से-कम 3 खिलाड़ी मिल गए हैं। ऑनलाइन लॉबी तैयार है। कार्ड-सिंक अगला चरण है।";
+$("roomMessage").textContent="कम-से-कम 2 खिलाड़ी मिल गए हैं। ऑनलाइन लॉबी तैयार है। कार्ड-सिंक अगला चरण है।";
 }
 },error=>{
 $("roomMessage").textContent=friendlyError(error);
@@ -854,12 +855,14 @@ $("roomMessage").textContent="आप ऑनलाइन कतार से ब�
 }
 }
 
+/* LEAVE ONLINE LOBBY BUTTON */
 $("cancelOnlineRoomBtn").addEventListener("click",()=>{
 leaveOnlineLobby(true);
 });
 
 /* PART 3: RUMMY GAME SCRIPT CONTINUES */
-  /* RUMMY GAME STATE */
+
+/* RUMMY GAME STATE */
 const suits=["♠","♥","♦","♣"];
 const ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
 
