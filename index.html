@@ -66,7 +66,14 @@ overflow-wrap:anywhere;font-size:13px
 .room-panel,.profile-panel,.settings-panel{
 background:var(--panel2);padding:14px;border-radius:12px;margin:12px 0
 }
-.room-panel{display:none!important}
+.room-panel{
+display:block;
+background:var(--panel2);
+padding:14px;
+border:1px solid #42634d;
+border-radius:12px;
+margin:12px 0;
+}
 
 /* GAME TABLE */
 #gameBox{padding:0;min-height:100vh}
@@ -341,21 +348,28 @@ font-size:clamp(34px,3.2vw,47px);justify-content:center
 <div class="main-panel">
 <div class="logo-title">13 CARDS CLUB</div>
 <p class="small-text">Welcome to MGP SK</p>
+
 <div class="dashboard-grid">
 <button id="practiceBtn" class="gold-btn" type="button">PRACTICE GAME</button>
 <button id="pointRummyBtn" class="gold-btn" type="button">POINT RUMMY</button>
 <button id="poolRummyBtn" class="gold-btn" type="button">POOL RUMMY</button>
 <button id="dealsRummyBtn" class="gold-btn" type="button">DEALS RUMMY</button>
 </div>
-<div class="room-panel">
+
+<div class="room-panel" id="onlineRoomPanel">
 <h3>ONLINE ROOM</h3>
+<p class="small-text" id="selectedModeText">पहले अपना गेम मोड चुनिए।</p>
 <button id="createRoomBtn" class="gold-btn" type="button">CREATE ROOM</button>
-<input id="roomCodeInput" placeholder="Enter Room ID" inputmode="numeric" maxlength="6">
+<input id="roomCodeInput" placeholder="Enter 6 Digit Room ID" inputmode="numeric" maxlength="6">
 <button id="joinRoomBtn" class="dark-btn" type="button">JOIN ROOM</button>
 <p id="roomMessage" class="message"></p>
-<p class="small-text">Players: <span id="roomPlayerCount">1/6</span></p>
+<p class="small-text">Players: <span id="roomPlayerCount">0/6</span></p>
 <p class="small-text">Room ID: <span id="currentRoomId">-</span></p>
+<button id="startOnlineGameBtn" class="gold-btn" type="button" disabled>START ONLINE GAME</button>
+<button id="cancelOnlineRoomBtn" class="dark-btn" type="button">CANCEL</button>
 </div>
+
+<p class="small-text">Virtual Chips Only · No Money · No Stakes</p>
 <button id="profileBtn" class="dark-btn" type="button">PROFILE</button>
 <button id="settingsBtn" class="dark-btn" type="button">SETTINGS</button>
 <button id="logoutBtn" class="dark-btn" type="button">LOGOUT</button>
@@ -400,6 +414,7 @@ font-size:clamp(34px,3.2vw,47px);justify-content:center
 <div class="seat seat-5"><div class="seat-avatar"></div></div>
 <div class="seat seat-self"><div class="seat-avatar"></div></div>
 </div>
+
 <div class="table-center">
 <div class="pile-column">
 <div class="deck-pile" id="deckPile" role="button" aria-label="Draw card">
@@ -417,6 +432,7 @@ font-size:clamp(34px,3.2vw,47px);justify-content:center
 </div>
 </div>
 </div>
+
 <div id="tableGroups"></div>
 <div class="hand-panel" id="handPanel">
 <div class="hand-title"></div>
@@ -439,7 +455,7 @@ font-size:clamp(34px,3.2vw,47px);justify-content:center
 
 <div id="toast"></div>
 
-<!-- PART 2 CONTINUES WITH THE COMPLETE GAME SCRIPT -->
+<!-- PART 2 SCRIPT YAHAN SE JODEIN -->
  <script type="module">
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -473,6 +489,7 @@ const $=id=>document.getElementById(id);
 
 let currentUser=null;
 let activeRoomId="";
+let selectedOnlineMode="Practice Game";
 let roomUnsubscribe=null;
 let toastTimer=null;
 
@@ -589,10 +606,10 @@ setLoginMessage(friendlyError(error));
 /* LOGOUT */
 $("logoutBtn").addEventListener("click",async()=>{
 try{
-await signOut(auth);
 if(roomUnsubscribe)roomUnsubscribe();
 roomUnsubscribe=null;
 activeRoomId="";
+await signOut(auth);
 }catch(error){
 showToast(friendlyError(error));
 }
@@ -635,39 +652,106 @@ showScreen("dashboardBox");
 const savedSound=localStorage.getItem("mgpsk_sound");
 if(savedSound!==null)$("soundSetting").checked=savedSound==="on";
 
-/* HIDDEN ROOM SUPPORT - NOT USED BY GAME MODES */
+/* SELECT GAME MODE */
+function selectOnlineMode(mode){
+if(!currentUser){
+showToast("पहले Login कीजिए।");
+showScreen("loginBox");
+return;
+}
+if(roomUnsubscribe){
+roomUnsubscribe();
+roomUnsubscribe=null;
+}
+activeRoomId="";
+selectedOnlineMode=mode;
+$("selectedModeText").textContent="Selected Mode: "+mode;
+$("roomMessage").textContent="अब CREATE ROOM दबाएँ या Room ID डालकर JOIN ROOM करें।";
+$("roomCodeInput").value="";
+$("roomPlayerCount").textContent="0/6";
+$("currentRoomId").textContent="-";
+$("startOnlineGameBtn").disabled=true;
+showScreen("dashboardBox");
+}
+
+$("practiceBtn").addEventListener("click",()=>selectOnlineMode("Practice Game"));
+$("pointRummyBtn").addEventListener("click",()=>selectOnlineMode("Point Rummy"));
+$("poolRummyBtn").addEventListener("click",()=>selectOnlineMode("Pool Rummy"));
+$("dealsRummyBtn").addEventListener("click",()=>selectOnlineMode("Deals Rummy"));
+
+/* LISTEN TO ROOM */
 function listenToRoom(roomId){
 if(roomUnsubscribe)roomUnsubscribe();
 activeRoomId=roomId;
 $("currentRoomId").textContent=roomId;
+
 const roomRef=ref(db,"rooms/"+roomId);
 roomUnsubscribe=onValue(roomRef,snapshot=>{
 if(!snapshot.exists()){
 $("roomPlayerCount").textContent="0/6";
+$("roomMessage").textContent="यह Room अब उपलब्ध नहीं है।";
+$("startOnlineGameBtn").disabled=true;
 return;
 }
+
 const room=snapshot.val();
-const count=Object.keys(room.players||{}).length;
-$("roomPlayerCount").textContent=count+"/"+(room.maxPlayers||6);
+const players=room.players||{};
+const count=Object.keys(players).length;
+const maxPlayers=room.maxPlayers||6;
+const isHost=room.hostUid===currentUser?.uid;
+
+$("roomPlayerCount").textContent=count+"/"+maxPlayers;
+$("selectedModeText").textContent="Selected Mode: "+(room.mode||"Practice Game");
+$("startOnlineGameBtn").disabled=!(isHost&&count>=3&&count<=6&&room.status==="waiting");
+
+if(room.status==="started"){
+$("roomMessage").textContent="Room शुरू हो चुका है। कार्ड-सिंक वाला मल्टीप्लेयर चरण अभी बाकी है।";
+}else if(count<3){
+$("roomMessage").textContent="शुरू करने के लिए कम-से-कम 3 खिलाड़ी चाहिए।";
+}else if(!isHost){
+$("roomMessage").textContent="होस्ट के शुरू करने का इंतजार करें।";
+}else{
+$("roomMessage").textContent="कम-से-कम 3 खिलाड़ी जुड़ गए हैं। होस्ट START दबा सकता है।";
+}
 },error=>{
-$("roomMessage").textContent=error.message;
+$("roomMessage").textContent=friendlyError(error);
 });
 }
 
+/* CREATE ROOM */
 $("createRoomBtn").addEventListener("click",async()=>{
-if(!currentUser)return;
+if(!currentUser){
+showScreen("loginBox");
+return;
+}
+
+if(roomUnsubscribe){
+roomUnsubscribe();
+roomUnsubscribe=null;
+}
+activeRoomId="";
 $("createRoomBtn").disabled=true;
+
 try{
 let roomId="";
 for(let i=0;i<8;i++){
 const candidate=String(Math.floor(100000+Math.random()*900000));
 const existing=await get(ref(db,"rooms/"+candidate));
-if(!existing.exists()){roomId=candidate;break;}
+if(!existing.exists()){
+roomId=candidate;
+break;
+}
 }
 if(!roomId)throw new Error("Room ID नहीं बन पाया।");
-await set(ref(db,"rooms/"+roomId),{
-roomId,hostUid:currentUser.uid,maxPlayers:6,
-createdAt:Date.now(),status:"waiting",
+
+const roomData={
+roomId,
+hostUid:currentUser.uid,
+mode:selectedOnlineMode,
+maxPlayers:6,
+minPlayers:3,
+createdAt:Date.now(),
+status:"waiting",
 players:{
 [currentUser.uid]:{
 uid:currentUser.uid,
@@ -675,9 +759,11 @@ email:currentUser.email||"",
 joinedAt:Date.now()
 }
 }
-});
+};
+
+await set(ref(db,"rooms/"+roomId),roomData);
 listenToRoom(roomId);
-$("roomMessage").textContent="Room created: "+roomId;
+$("roomMessage").textContent="Room बन गया है। ID: "+roomId;
 }catch(error){
 $("roomMessage").textContent=friendlyError(error);
 }finally{
@@ -685,21 +771,30 @@ $("createRoomBtn").disabled=false;
 }
 });
 
+/* JOIN ROOM */
 $("joinRoomBtn").addEventListener("click",async()=>{
-if(!currentUser)return;
+if(!currentUser){
+showScreen("loginBox");
+return;
+}
+
 const roomId=$("roomCodeInput").value.trim();
 if(!/^\d{6}$/.test(roomId)){
 $("roomMessage").textContent="6 अंकों का Room ID लिखिए।";
 return;
 }
+
 $("joinRoomBtn").disabled=true;
 try{
 const roomRef=ref(db,"rooms/"+roomId);
 const result=await runTransaction(roomRef,room=>{
 if(!room)return;
 room.players=room.players||{};
+
 const count=Object.keys(room.players).length;
+if(room.status!=="waiting")return;
 if(!room.players[currentUser.uid]&&count>=(room.maxPlayers||6))return;
+
 room.players[currentUser.uid]={
 uid:currentUser.uid,
 email:currentUser.email||"",
@@ -707,9 +802,13 @@ joinedAt:Date.now()
 };
 return room;
 });
-if(!result.committed)throw new Error("Room नहीं मिला या सभी सीट भर चुकी हैं।");
+
+if(!result.committed){
+throw new Error("Room नहीं मिला, शुरू हो चुका है या सभी सीट भर चुकी हैं।");
+}
+
 listenToRoom(roomId);
-$("roomMessage").textContent="Room joined successfully.";
+$("roomMessage").textContent="Room में सफलतापूर्वक जुड़ गए।";
 }catch(error){
 $("roomMessage").textContent=friendlyError(error);
 }finally{
@@ -717,7 +816,54 @@ $("joinRoomBtn").disabled=false;
 }
 });
 
-/* RUMMY GAME STATE */
+/* START ROOM - HOST ONLY, MINIMUM 3 PLAYERS */
+$("startOnlineGameBtn").addEventListener("click",async()=>{
+if(!currentUser||!activeRoomId)return;
+
+$("startOnlineGameBtn").disabled=true;
+try{
+const roomRef=ref(db,"rooms/"+activeRoomId);
+const result=await runTransaction(roomRef,room=>{
+if(!room)return;
+const players=room.players||{};
+const count=Object.keys(players).length;
+
+if(room.hostUid!==currentUser.uid)return;
+if(count<3||count>6)return;
+if(room.status!=="waiting")return;
+
+room.status="started";
+room.startedAt=Date.now();
+return room;
+});
+
+if(!result.committed){
+throw new Error("होस्ट होना और 3 से 6 खिलाड़ियों का जुड़ना जरूरी है।");
+}
+
+$("roomMessage").textContent="Room शुरू हुआ। असली ऑनलाइन कार्ड-सिंक अगला विकास चरण है।";
+showToast("Room शुरू हो गया।");
+}catch(error){
+$("roomMessage").textContent=friendlyError(error);
+$("startOnlineGameBtn").disabled=false;
+}
+});
+
+/* CANCEL ROOM VIEW */
+$("cancelOnlineRoomBtn").addEventListener("click",()=>{
+if(roomUnsubscribe)roomUnsubscribe();
+roomUnsubscribe=null;
+activeRoomId="";
+$("roomCodeInput").value="";
+$("roomPlayerCount").textContent="0/6";
+$("currentRoomId").textContent="-";
+$("startOnlineGameBtn").disabled=true;
+$("roomMessage").textContent="Room view बंद कर दिया गया।";
+showScreen("dashboardBox");
+});
+
+/* RUMMY GAME SCRIPT CONTINUES IN PART 3 */
+  /* RUMMY GAME STATE */
 const suits=["♠","♥","♦","♣"];
 const ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
 
@@ -739,6 +885,7 @@ let turnNumber=0;
 function makeDeck(){
 const cards=[];
 let id=1;
+
 for(let d=0;d<2;d++){
 for(const suit of suits){
 for(const rank of ranks){
@@ -787,13 +934,18 @@ $("gameModeLabel").textContent=mode;
 for(let i=0;i<13;i++){
 playerHand.push(deck.pop());
 handOrder.push({type:"card",id:playerHand[playerHand.length-1].id});
-for(let b=0;b<5;b++)botHands[b].push(deck.pop());
+
+for(let b=0;b<5;b++){
+botHands[b].push(deck.pop());
 }
+}
+
 discardCard=deck.pop();
 renderGame();
 showToast(mode+" शुरू हुआ। आपको 13 कार्ड मिले हैं।");
 }
 
+/* LOCAL GAME LAUNCH */
 function launchGame(mode){
 if(!currentUser){
 showToast("पहले Login कीजिए।");
@@ -805,11 +957,7 @@ showScreen("gameBox");
 requestAnimationFrame(()=>startNewGame(mode));
 }
 
-$("practiceBtn").addEventListener("click",()=>launchGame("Practice Game"));
-$("pointRummyBtn").addEventListener("click",()=>launchGame("Point Rummy"));
-$("poolRummyBtn").addEventListener("click",()=>launchGame("Pool Rummy"));
-$("dealsRummyBtn").addEventListener("click",()=>launchGame("Deals Rummy"));
-
+/* EXIT GAME */
 $("exitGameBtn").addEventListener("click",()=>{
 gameStarted=false;
 hasDrawnCard=false;
@@ -828,6 +976,7 @@ function cardHTML(card,source,groupId=""){
 const isSelected=selectedCards.has(card.id);
 const suit=card.joker?"★":card.suit;
 const rank=card.joker?"JK":card.rank;
+
 return `
 <div class="playing-card ${cardColor(card)} ${isSelected?"selected":""}"
 data-card-id="${card.id}" data-source="${source}"
@@ -840,9 +989,11 @@ data-group-id="${groupId}">
 function getHandCard(id){
 return playerHand.find(card=>card.id===id)||null;
 }
+
 function getGroup(id){
 return cardGroups.find(group=>group.id===id)||null;
 }
+
 function getCardRankValue(card){
 if(card.joker)return 0;
 if(card.rank==="A")return 1;
@@ -855,9 +1006,12 @@ return Number(card.rank);
 /* PURE SEQUENCE */
 function isPureSequence(cards){
 if(!cards||cards.length<3||cards.some(card=>card.joker))return false;
+
 const suit=cards[0].suit;
 if(cards.some(card=>card.suit!==suit))return false;
+
 const values=cards.map(getCardRankValue).sort((a,b)=>a-b);
+
 for(let i=1;i<values.length;i++){
 if(values[i]!==values[i-1]+1)return false;
 }
@@ -867,27 +1021,36 @@ return true;
 /* VALID SEQUENCE WITH JOKER SUBSTITUTION */
 function isValidSequence(cards){
 if(!cards||cards.length<3)return false;
+
 const natural=cards.filter(card=>!card.joker);
 if(natural.length<2)return false;
+
 const suit=natural[0].suit;
 if(natural.some(card=>card.suit!==suit))return false;
+
 const values=natural.map(getCardRankValue).sort((a,b)=>a-b);
 if(new Set(values).size!==values.length)return false;
+
 const jokers=cards.length-natural.length;
 let gaps=0;
+
 for(let i=1;i<values.length;i++){
 gaps+=values[i]-values[i-1]-1;
 }
+
 return gaps<=jokers;
 }
 
 /* VALID SET */
 function isValidSet(cards){
 if(!cards||cards.length<3||cards.length>4)return false;
+
 const natural=cards.filter(card=>!card.joker);
 if(natural.length<2)return false;
+
 const rank=natural[0].rank;
 if(natural.some(card=>card.rank!==rank))return false;
+
 const uniqueSuits=new Set(natural.map(card=>card.suit));
 return uniqueSuits.size===natural.length;
 }
@@ -896,23 +1059,31 @@ function validateCardGroup(cards){
 const pureSequence=isPureSequence(cards);
 const sequence=isValidSequence(cards);
 const set=isValidSet(cards);
-return {valid:pureSequence||sequence||set,pureSequence,sequence,set};
+
+return {
+valid:pureSequence||sequence||set,
+pureSequence,
+sequence,
+set
+};
 }
 
-/* PART 3 CONTINUES: RENDERING, GROUPING, DISCARD AND FINISH */
-  /* RENDER PLAYER HAND */
+/* RENDER PLAYER HAND */
 function renderHand(scrollToEnd=false){
 const area=$("playerCards");
 if(!area)return;
+
 let html="";
 
 handOrder.forEach(item=>{
 if(item.type==="card"){
 const card=getHandCard(item.id);
 if(!card)return;
+
 html+=`<div class="hand-item loose-item ${selectedCards.has(card.id)?"has-selected-card":""}">
 ${cardHTML(card,"hand")}
 </div>`;
+
 }else if(item.type==="group"){
 const group=getGroup(item.id);
 if(!group)return;
@@ -921,6 +1092,7 @@ html+=renderGroupHTML(group);
 });
 
 area.innerHTML=html;
+
 if(scrollToEnd){
 requestAnimationFrame(()=>area.scrollLeft=area.scrollWidth);
 }
@@ -947,6 +1119,7 @@ area.innerHTML=discardCard?cardHTML(discardCard,"discard"):"";
 function renderFinish(){
 const area=$("finishPile");
 if(!area)return;
+
 if(finishCard){
 area.classList.add("active");
 area.innerHTML=cardHTML(finishCard,"finish");
@@ -967,10 +1140,12 @@ updateGroupHint();
 function updateGroupHint(){
 const hint=$("groupHint");
 if(!hint)return;
+
 if(!gameStarted){
 hint.textContent="";
 return;
 }
+
 hint.textContent=hasDrawnCard
 ?"एक कार्ड चुनकर DISCARD करें या 13 कार्ड ग्रुप करके आखिरी कार्ड FINISH करें।"
 :"डेक या डिस्कार्ड पाइल से एक कार्ड उठाएँ।";
@@ -981,15 +1156,18 @@ function sortHand(){
 playerHand.sort((a,b)=>{
 const suitA=suits.indexOf(a.suit);
 const suitB=suits.indexOf(b.suit);
+
 if(suitA!==suitB)return suitA-suitB;
 return getCardRankValue(a)-getCardRankValue(b);
 });
 
 const groupItems=handOrder.filter(item=>item.type==="group");
+
 handOrder=[
 ...playerHand.map(card=>({type:"card",id:card.id})),
 ...groupItems
 ];
+
 renderGame();
 showToast("कार्ड सॉर्ट हो गए।");
 }
@@ -998,6 +1176,7 @@ showToast("कार्ड सॉर्ट हो गए।");
 function closeSortMenu(){
 $("sortMenu")?.classList.remove("show");
 }
+
 function toggleSortMenu(){
 $("sortMenu")?.classList.toggle("show");
 }
@@ -1012,22 +1191,24 @@ selectedCards.add(cardId);
 renderGame();
 }
 
-/* GROUP SELECTED CARDS
-   Minimum 3 cards; only cards from player's hand. */
+/* GROUP SELECTED CARDS */
 function createGroupFromSelection(){
 const ids=[...selectedCards];
+
 if(ids.length<3){
 showToast("ग्रुप बनाने के लिए कम से कम 3 कार्ड चुनें।");
 return;
 }
 
 const chosen=ids.map(id=>getHandCard(id));
+
 if(chosen.some(card=>!card)){
 showToast("ग्रुप बनाने के लिए अपने हाथ के कार्ड चुनें।");
 return;
 }
 
 const selectedSet=new Set(ids);
+
 const firstIndex=handOrder.findIndex(item=>
 item.type==="card"&&selectedSet.has(item.id)
 );
@@ -1038,6 +1219,7 @@ cards:chosen
 };
 
 playerHand=playerHand.filter(card=>!selectedSet.has(card.id));
+
 handOrder=handOrder.filter(item=>
 !(item.type==="card"&&selectedSet.has(item.id))
 );
@@ -1048,6 +1230,7 @@ const position=Math.max(0,Math.min(
 firstIndex<0?handOrder.length:firstIndex,
 handOrder.length
 ));
+
 handOrder.splice(position,0,{type:"group",id:newGroup.id});
 
 selectedCards.clear();
@@ -1062,10 +1245,13 @@ if(hasDrawnCard)return showToast("पहले उठाया हुआ का�
 if(!deck.length)return showToast("डेक में कार्ड खत्म हो गए।");
 
 const card=deck.pop();
+
 playerHand.push(card);
 handOrder.push({type:"card",id:card.id});
+
 hasDrawnCard=true;
 selectedCards.clear();
+
 renderGame(true);
 showToast("डेक से कार्ड लिया गया।");
 }
@@ -1078,10 +1264,13 @@ if(!discardCard)return showToast("डिस्कार्ड पाइल ख�
 
 const card=discardCard;
 discardCard=null;
+
 playerHand.push(card);
 handOrder.push({type:"card",id:card.id});
+
 hasDrawnCard=true;
 selectedCards.clear();
+
 renderGame(true);
 showToast("डिस्कार्ड पाइल से कार्ड लिया गया।");
 }
@@ -1098,10 +1287,12 @@ const card=group.cards.splice(index,1)[0];
 
 if(group.cards.length===0){
 cardGroups=cardGroups.filter(item=>item.id!==groupId);
+
 handOrder=handOrder.filter(item=>
 !(item.type==="group"&&item.id===groupId)
 );
 }
+
 return card;
 }
 
@@ -1109,6 +1300,7 @@ return card;
 function discardSelectedCard(){
 if(!gameStarted)return showToast("पहले नया गेम शुरू करें।");
 if(!hasDrawnCard)return showToast("पहले एक कार्ड उठाइए।");
+
 if(selectedCards.size!==1){
 return showToast("डिस्कार्ड करने के लिए एक कार्ड चुनें।");
 }
@@ -1117,8 +1309,10 @@ const cardId=[...selectedCards][0];
 let card=null;
 
 const handIndex=playerHand.findIndex(item=>item.id===cardId);
+
 if(handIndex>=0){
 card=playerHand.splice(handIndex,1)[0];
+
 handOrder=handOrder.filter(item=>
 !(item.type==="card"&&item.id===cardId)
 );
@@ -1142,6 +1336,7 @@ discardCard=card;
 selectedCards.clear();
 hasDrawnCard=false;
 turnNumber++;
+
 renderGame();
 showToast("कार्ड डिस्कार्ड हो गया। अब अगली बारी में कार्ड उठाएँ।");
 }
@@ -1154,8 +1349,7 @@ result:validateCardGroup(group.cards)
 }));
 }
 
-/* DECLARATION VALIDATION
-   13 cards in valid groups + one final card at FINISH. */
+/* DECLARATION VALIDATION */
 function checkRummyDeclaration(){
 if(playerHand.length!==1){
 return {
@@ -1219,6 +1413,7 @@ if(!gameStarted){
 showToast("पहले नया गेम शुरू करें।");
 return;
 }
+
 if(!hasDrawnCard){
 showToast("पहले एक कार्ड उठाइए।");
 return;
@@ -1232,16 +1427,18 @@ showToast(result.message);
 return;
 }
 
-/* Move the 14th card to FINISH pile.
-   Do not create a group from the final card. */
+/* MOVE FINAL CARD TO FINISH PILE */
 finishCard=playerHand[0];
 playerHand=[];
+
 handOrder=handOrder.filter(item=>item.type==="group");
+
 selectedCards.clear();
 hasDrawnCard=false;
 gameStarted=false;
 
 $("gameMessage").textContent="RUMMY DECLARED SUCCESSFULLY!";
+
 renderGame();
 showToast("RUMMY! आपकी घोषणा सफल हुई।");
 }
@@ -1255,11 +1452,14 @@ const handIndex=playerHand.findIndex(card=>card.id===cardId);
 if(handIndex<0)return;
 
 const card=playerHand.splice(handIndex,1)[0];
+
 handOrder=handOrder.filter(item=>
 !(item.type==="card"&&item.id===cardId)
 );
+
 targetGroup.cards.push(card);
 selectedCards.delete(cardId);
+
 renderGame();
 showToast("कार्ड ग्रुप में जोड़ दिया गया।");
 }
@@ -1268,6 +1468,7 @@ showToast("कार्ड ग्रुप में जोड़ दिया �
 function handlePointerDown(event){
 const element=event.target.closest("[data-card-id]");
 if(!element)return;
+
 if(element.dataset.source==="discard"||element.dataset.source==="finish")return;
 
 dragState={
@@ -1282,23 +1483,31 @@ moved:false
 
 function handlePointerMove(event){
 if(!dragState)return;
+
 const dx=event.clientX-dragState.startX;
 const dy=event.clientY-dragState.startY;
-if(Math.abs(dx)>8||Math.abs(dy)>8)dragState.moved=true;
+
+if(Math.abs(dx)>8||Math.abs(dy)>8){
+dragState.moved=true;
+}
 }
 
 function handlePointerUp(event){
 if(!dragState)return;
+
 const state=dragState;
 dragState=null;
+
 if(!state.moved)return;
 
 const target=document.elementFromPoint(event.clientX,event.clientY);
 if(!target)return;
 
 const groupElement=target.closest("#playerCards .card-group");
+
 if(groupElement){
 const targetGroupId=groupElement.dataset.groupId;
+
 if(targetGroupId&&targetGroupId!==state.groupId){
 moveCardToGroup(state.cardId,targetGroupId);
 }
@@ -1306,6 +1515,7 @@ return;
 }
 
 const finishTarget=target.closest("#finishPile");
+
 if(finishTarget){
 if(playerHand.some(card=>card.id===state.cardId)){
 selectedCards.clear();
@@ -1322,7 +1532,9 @@ if(!area)return;
 area.addEventListener("click",event=>{
 const element=event.target.closest("[data-card-id]");
 if(!element)return;
+
 if(element.dataset.source==="discard"||element.dataset.source==="finish")return;
+
 toggleCardSelection(element.dataset.cardId);
 });
 
@@ -1336,21 +1548,29 @@ attachCardEvents($("playerCards"));
 
 /* DECK AND DISCARD CLICK */
 $("deckPile").addEventListener("click",drawFromDeck);
+
 $("discardTop").addEventListener("click",event=>{
-if(event.target.closest("[data-card-id]"))drawFromDiscard();
+if(event.target.closest("[data-card-id]")){
+drawFromDiscard();
+}
 });
 
 /* FINISH PILE CLICK */
 $("finishPile").addEventListener("click",()=>{
-if(!gameStarted)return showToast("पहले नया गेम शुरू करें।");
+if(!gameStarted){
+return showToast("पहले नया गेम शुरू करें।");
+}
+
 if(playerHand.length!==1){
 showToast("पहले 13 कार्ड ग्रुप में लगाइए और एक कार्ड बचाइए।");
 return;
 }
+
 if(selectedCards.size!==1){
 showToast("आखिरी कार्ड चुनिए, फिर FINISH दबाइए।");
 return;
 }
+
 finishGame();
 });
 
